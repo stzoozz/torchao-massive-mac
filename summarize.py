@@ -66,12 +66,12 @@ def generate():
     fixed = sorted(RESULTS.glob("*-fixed32.json"))
     if fixed:
         lines+=["## Fixed 32-token timing diagnostic","",
-                "Each run repeats the same 12 tokenized prompts twice, in forward and reverse order. An unreachable EOS ID forces equal generation lengths. Each cell reports one block median in milliseconds, excluding tokenization and text decoding.","",
-                "| Backend | Precision | Forward | Reverse |","|---|---|---:|---:|"]
+                "Each run repeats the same tokenized prompts twice, in forward and reverse order. An unreachable EOS ID forces equal generation lengths. Each timing cell reports one block median in milliseconds, excluding tokenization and text decoding.","",
+                "| Backend | Precision | Requests per block | Forward | Reverse |","|---|---|---:|---:|---:|"]
         for p in fixed:
             r=json.loads(p.read_text())
             a,b=r["block_p50_ms"]
-            lines += [f'| {r["backend"]} | {r["mode"]} | {a:.0f} | {b:.0f} |']
+            lines += [f'| {r["backend"]} | {r["mode"]} | {len(r["blocks"][0])} | {a:.0f} | {b:.0f} |']
         lines.append("")
     training = sorted(RESULTS.glob("*-recovery-training.json"))
     if training:

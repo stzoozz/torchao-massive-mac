@@ -1,0 +1,67 @@
+{
+  "backend": "torch",
+  "mode": "bf16",
+  "timing": "token IDs to decoded token IDs, 32 steps",
+  "block_p50_ms": [
+    3143.693042045925,
+    3080.7347079971805
+  ],
+  "block_p95_ms": [
+    3242.672417021822,
+    3109.1843750327826
+  ],
+  "blocks": [
+    [
+      {
+        "id": "3285",
+        "prompt_tokens": 499,
+        "generated_tokens": 32,
+        "ms": 3173.176333948504
+      },
+      {
+        "id": "1791",
+        "prompt_tokens": 504,
+        "generated_tokens": 32,
+        "ms": 3242.672417021822
+      },
+      {
+        "id": "7945",
+        "prompt_tokens": 497,
+        "generated_tokens": 32,
+        "ms": 3137.6937919994816
+      },
+      {
+        "id": "13075",
+        "prompt_tokens": 507,
+        "generated_tokens": 32,
+        "ms": 3143.693042045925
+      }
+    ],
+    [
+      {
+        "id": "13075",
+        "prompt_tokens": 507,
+        "generated_tokens": 32,
+        "ms": 3080.7347079971805
+      },
+      {
+        "id": "7945",
+        "prompt_tokens": 497,
+        "generated_tokens": 32,
+        "ms": 3109.1843750327826
+      },
+      {
+        "id": "1791",
+        "prompt_tokens": 504,
+        "generated_tokens": 32,
+        "ms": 3082.376792037394
+      },
+      {
+        "id": "3285",
+        "prompt_tokens": 499,
+        "generated_tokens": 32,
+        "ms": 3075.4672909970395
+      }
+    ]
+  ]
+}

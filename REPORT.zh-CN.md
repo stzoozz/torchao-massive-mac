@@ -28,6 +28,36 @@ MLX 直接 PTQ 后仅 7/64 个回答的 JSON 结构合格，QAT 后恢复到 63/
 
 torchao 两组恰好在相同的 7 条上答对。MLX 中，QAT 相对常规训练多答对 2 条、少答对 1 条，净增 1 条。小样本中相当一部分恢复也能由普通监督训练实现。[torchao 训练记录](results/torch-recovery-training.json) · [MLX 训练记录](results/mlx-recovery-training.json)
 
+## 换 96 条开发样本后，恢复效果能否重现
+
+固定训练好的权重，用 MLX 在另外 96 条 Work 开发样本上复测。四种方案在四个 24 条样本的区块中轮换运行顺序，每个区块重新加载模型及预热。评测前已固定样本、训练配置和评分规则。[复测计划](results/confirmation-plan.json)
+
+| MLX 方案 | 严格答对 | JSON 结构合格 | 带槽位时严格答对 | 端到端 P95 |
+|---|---:|---:|---:|---:|
+| 原始 BF16 | 13/96 | 92/96 | 0/66 | 2.46 秒 |
+| 直接 INT4 PTQ | 4/96 | 13/96 | 0/66 | 2.60 秒 |
+| 末层投影常规训练后再量化 | 17/96 | 94/96 | 4/66 | 1.58 秒 |
+| 末层投影 QAT 后导出 INT4 | 15/96 | 93/96 | 3/66 | 1.74 秒 |
+
+QAT 比直接 PTQ 多答对 13 条、少答对 2 条，净增 11 条，配对 bootstrap 的正确率差 95% 区间为 +4.17 到 +18.75 个百分点。QAT 相比原始 BF16 净增 2 条，但区间是 −5.21 到 +9.38 个百分点。观察到的 P95 加速比是 1.41 倍，按请求配对重采样的区间为 0.56 到 1.80 倍。这些数字不足以证明精度下降始终在 1 个百分点内，也不足以证明稳定加速。常规训练的点估计在这批请求上同时有更高的正确数和更短的 P95。[配对结果](results/paired-confirm96.json)
+
+如果把这套实验用作研究任务，建议把目标写成在设备和预算约束下找出满足质量要求的最快配置，并把普通监督训练后再量化纳入基线。单独公布带槽位样本的严格正确率也很重要。这次 BF16 在这批 66 条带槽位指令上全部失分，其中有 57 条返回了空槽位数组。例如输入 `do i have any events today`，模型选对了 `calendar_query`，却漏掉了日期 `today`。候选方案即使追平整体正确率，仍可能几乎不会抽取槽位。[BF16 原始输出](results/mlx-bf16-confirm96/requests.jsonl)
+
+## 固定输出 32 个 token 的速度
+
+在相同的 12 个输入上，MLX 每次强制解码 32 个 token，然后倒序再测。两遍的中位耗时分别从 BF16 的 2.14 和 2.18 秒降至直接 INT4 的 1.41 和 1.43 秒。这里记录的是从输入 token 到生成 token 的时间。真实请求按 EOS 停止，直接 PTQ 平均输出 40.5 个 token，BF16 平均为 16.4 个。固定长度的加速与真实请求更长的 P95 可以同时出现。[BF16 固定长度记录](results/mlx-bf16-fixed32.json) · [INT4 固定长度记录](results/mlx-int4-fixed32.json)
+
+torchao 另取同一组输入的前 4 条做正序和倒序两遍，BF16 的中位耗时为 3.14 和 3.08 秒，直接 INT4 为 5.40 和 5.40 秒。这套 MPS 软件组合上的 INT4 即使生成相同数量的 token 也更慢。4 条输入仅用于诊断该设备的计算路径。[torchao BF16 记录](results/torch-bf16-fixed32.json) · [torchao INT4 记录](results/torch-int4-fixed32.json)
+
 ## 如何复核
 
-实验设备是 32 GB 统一内存的 Apple M4。torchao 使用 PyTorch 2.7.1、torchao 0.11.0 及实际的 Metal INT4 计算内核，关闭 MPS 的 CPU 回退。MLX 使用 0.32.5。两套后端各自与自己的 BF16 配对。仓库保留每条原始输出、评分、延迟、所用模型与数据版本、训练预算和量化权重哈希。在训练与开发阶段使用公开的训练和 Work 开发分区，正式 Judge 保留。A100 的 CUDA 内核、显存和速度仍需在目标卡上单独验证。[复现步骤](README.md) · [完整数据表](RESULTS.md) · [样本分区与数据来源](results/data_manifest.json)
+实验设备是 32 GB 统一内存的 Apple M4。torchao 使用 PyTorch 2.7.1、torchao 0.11.0 及实际的 Metal INT4 计算内核，关闭 MPS 的 CPU 回退。MLX 使用 0.32.5。两套后端各自与自己的 BF16 配对。共记录 160 条不同开发指令在各方案下的 1,024 次原始输出，可复算评分和延迟。仓库也保留所用模型与数据版本、训练预算和量化权重哈希。训练和开发阶段使用公开的训练和 Work 开发分区，正式 Judge 保留。A100 的 CUDA 内核、显存和速度仍需在目标卡上单独验证。[复现步骤](README.md) · [完整数据表](RESULTS.md) · [样本分区与数据来源](results/data_manifest.json)
+
+另用 12 条训练指令在 torchao 上实测了全部 56 个注意力或 MLP 组的局部量化误差，共覆盖 96 个答案预测位置。按该误差排名，前 8 组包含 7 个注意力组和第 2 号块的 MLP（块号从 0 开始）。这给出了可供评测的混合精度配置。电脑低电量时保留了校准结果，尚待测量该配置的端到端收益，以及 torchao 在第二批 96 条样本上的四组结果。可在本仓库根目录运行以下命令。[校准与排序](results/torch-sensitivity.json)
+
+```sh
+PYTORCH_ENABLE_MPS_FALLBACK=0 .venv-torch/bin/python benchmark.py --backend torch --mode int4-sensitive --mask results/torch-sensitivity.json --count 64 --out results/torch-sensitive-dev64
+PYTORCH_ENABLE_MPS_FALLBACK=0 .venv-torch/bin/python confirm.py --backend torch
+.venv/bin/python summarize.py
+.venv/bin/python verify_results.py
+```

@@ -1,0 +1,163 @@
+{
+  "backend": "mlx",
+  "mode": "int4",
+  "timing": "token IDs to decoded token IDs, 32 steps",
+  "block_p50_ms": [
+    1414.9796669953503,
+    1430.2599169895984
+  ],
+  "block_p95_ms": [
+    1582.052042009309,
+    1601.968415954616
+  ],
+  "blocks": [
+    [
+      {
+        "id": "3285",
+        "prompt_tokens": 499,
+        "generated_tokens": 32,
+        "ms": 1333.1308329943568
+      },
+      {
+        "id": "1791",
+        "prompt_tokens": 504,
+        "generated_tokens": 32,
+        "ms": 1475.4654999705963
+      },
+      {
+        "id": "7945",
+        "prompt_tokens": 497,
+        "generated_tokens": 32,
+        "ms": 1568.7212910270318
+      },
+      {
+        "id": "13075",
+        "prompt_tokens": 507,
+        "generated_tokens": 32,
+        "ms": 1316.3840000052005
+      },
+      {
+        "id": "12554",
+        "prompt_tokens": 501,
+        "generated_tokens": 32,
+        "ms": 1582.052042009309
+      },
+      {
+        "id": "14971",
+        "prompt_tokens": 498,
+        "generated_tokens": 32,
+        "ms": 1404.7774999635294
+      },
+      {
+        "id": "6952",
+        "prompt_tokens": 495,
+        "generated_tokens": 32,
+        "ms": 1414.9796669953503
+      },
+      {
+        "id": "4741",
+        "prompt_tokens": 499,
+        "generated_tokens": 32,
+        "ms": 1463.2350419997238
+      },
+      {
+        "id": "1948",
+        "prompt_tokens": 495,
+        "generated_tokens": 32,
+        "ms": 1405.2522919955663
+      },
+      {
+        "id": "14450",
+        "prompt_tokens": 498,
+        "generated_tokens": 32,
+        "ms": 1509.8626670078374
+      },
+      {
+        "id": "1625",
+        "prompt_tokens": 498,
+        "generated_tokens": 32,
+        "ms": 1401.7393750254996
+      },
+      {
+        "id": "13842",
+        "prompt_tokens": 503,
+        "generated_tokens": 32,
+        "ms": 1427.8693330124952
+      }
+    ],
+    [
+      {
+        "id": "13842",
+        "prompt_tokens": 503,
+        "generated_tokens": 32,
+        "ms": 1601.968415954616
+      },
+      {
+        "id": "1625",
+        "prompt_tokens": 498,
+        "generated_tokens": 32,
+        "ms": 1381.1242920346558
+      },
+      {
+        "id": "14450",
+        "prompt_tokens": 498,
+        "generated_tokens": 32,
+        "ms": 1595.8000000100583
+      },
+      {
+        "id": "1948",
+        "prompt_tokens": 495,
+        "generated_tokens": 32,
+        "ms": 1379.5720409834757
+      },
+      {
+        "id": "4741",
+        "prompt_tokens": 499,
+        "generated_tokens": 32,
+        "ms": 1552.8907920233905
+      },
+      {
+        "id": "6952",
+        "prompt_tokens": 495,
+        "generated_tokens": 32,
+        "ms": 1430.2599169895984
+      },
+      {
+        "id": "14971",
+        "prompt_tokens": 498,
+        "generated_tokens": 32,
+        "ms": 1410.5491660302505
+      },
+      {
+        "id": "12554",
+        "prompt_tokens": 501,
+        "generated_tokens": 32,
+        "ms": 1594.1770829958841
+      },
+      {
+        "id": "13075",
+        "prompt_tokens": 507,
+        "generated_tokens": 32,
+        "ms": 1393.3500839630142
+      },
+      {
+        "id": "7945",
+        "prompt_tokens": 497,
+        "generated_tokens": 32,
+        "ms": 1545.7081660279073
+      },
+      {
+        "id": "1791",
+        "prompt_tokens": 504,
+        "generated_tokens": 32,
+        "ms": 1360.334791999776
+      },
+      {
+        "id": "3285",
+        "prompt_tokens": 499,
+        "generated_tokens": 32,
+        "ms": 1507.9908749903552
+      }
+    ]
+  ]
+}

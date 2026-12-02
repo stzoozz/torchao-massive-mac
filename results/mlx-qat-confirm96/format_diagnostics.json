@@ -1,0 +1,49 @@
+{
+  "run": "mlx-qat-confirm96",
+  "samples": 96,
+  "raw_parseable_json": 93,
+  "strict_schema_valid": 93,
+  "joint_exact_match": 15,
+  "joint_exact_by_gold_slot_presence": {
+    "no_gold_slots": {
+      "requests": 30,
+      "strict_exact": 12
+    },
+    "one_or_more_gold_slots": {
+      "requests": 66,
+      "strict_exact": 3
+    }
+  },
+  "intent_field_readable_ignoring_schema": 93,
+  "intent_correct_ignoring_schema": 45,
+  "intent_correct_without_valid_schema": 0,
+  "predicted_intent_top5": {
+    "weather_query": 9,
+    "play_music": 8,
+    "general_quirky": 8,
+    "lists_query": 6,
+    "general_greet": 5
+  },
+  "format_failures": {
+    "invalid_json": 3
+  },
+  "example_id_by_format_failure": {
+    "invalid_json": "5057"
+  },
+  "markdown_fenced_outputs": 0,
+  "reached_eos": 93,
+  "input_tokens": {
+    "min": 493,
+    "median": 498.0,
+    "p95": 507,
+    "max": 517,
+    "mean": 499.40625
+  },
+  "output_tokens_including_eos_when_present": {
+    "min": 10,
+    "median": 11.0,
+    "p95": 32,
+    "max": 192,
+    "mean": 19.958333333333332
+  }
+}

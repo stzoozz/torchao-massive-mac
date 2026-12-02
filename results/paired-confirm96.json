@@ -1,0 +1,592 @@
+{
+  "mlx-bf16-confirm96__mlx-int4-confirm96": {
+    "reference": "mlx-bf16-confirm96",
+    "candidate": "mlx-int4-confirm96",
+    "n": 96,
+    "joint_accuracy_change_pp": -9.375,
+    "regained": 1,
+    "lost": 10,
+    "paired_bootstrap_95pct_pp": [
+      -16.666666666666664,
+      -3.125
+    ],
+    "reference_slots": {
+      "correct_slots": 3,
+      "predicted_slots": 13,
+      "gold_slots": 96,
+      "slot_micro_f1": 0.05504587155963303,
+      "missed_all_when_slots_expected": 61
+    },
+    "candidate_slots": {
+      "correct_slots": 0,
+      "predicted_slots": 0,
+      "gold_slots": 96,
+      "slot_micro_f1": 0.0,
+      "missed_all_when_slots_expected": 66
+    },
+    "p95_speedup": 0.9464713570358844,
+    "paired_request_bootstrap_p95_speedup_95pct": [
+      0.522708734177329,
+      1.1119210864014732
+    ],
+    "weight_reduction_pct": 60.151084749938846,
+    "median_paired_latency_ratio": 0.9470489258575433,
+    "examples_changed": [
+      {
+        "text": "how many mega pixel is listed in the description of the canon",
+        "gold": {
+          "intent": "qa_factoid",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_quirky\", \"slots\": []}",
+        "candidate": "{\"intent\": \"qa_factoid\", \"slots\": []}",
+        "regained": true
+      },
+      {
+        "text": "please make a coffee for me",
+        "gold": {
+          "intent": "iot_coffee",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"iot_coffee\", \"slots\": []}",
+        "candidate": "{\n  \"intent\": \"iot_wemo_on\",\n  \"slots\": {\n    \"coffee_type\": \"coffee\",\n    \"device_type\": \"wemo\",\n    \"place_name\": \"coffee\"\n  }\n}",
+        "regained": false
+      },
+      {
+        "text": "turn off the closet light",
+        "gold": {
+          "intent": "iot_hue_lightoff",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"iot_hue_lightoff\", \"slots\": []}",
+        "candidate": "{\n  \"intent\": \"iot_hue_lightoff\",\n  \"slots\": {\n    \"device_type\": \"closet\",\n    \"light_type\": \"light\"\n  }\n}",
+        "regained": false
+      },
+      {
+        "text": "do i have an alarm set",
+        "gold": {
+          "intent": "alarm_query",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"alarm_query\", \"slots\": []}",
+        "candidate": "{\n  \"intent\": \"alarm_query\",\n  \"slots\": {\n    \"alarm_type\": \"set\",\n    \"app_name\": \"unknown\",\n    \"date\": \"unknown\",\n    \"time\": \"unknown\"\n  }\n}",
+        "regained": false
+      },
+      {
+        "text": "what is the weather like now",
+        "gold": {
+          "intent": "weather_query",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"weather_query\", \"slots\": []}",
+        "candidate": "{\n  \"intent\": \"weather_query\",\n  \"slots\": {\n    \"weather\": \"now\"\n  }\n}",
+        "regained": false
+      },
+      {
+        "text": "what does the list contain",
+        "gold": {
+          "intent": "lists_query",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"lists_query\", \"slots\": []}",
+        "candidate": "{\n  \"intent\": \"lists_query\",\n  \"slots\": {\n    \"list_name\": \"list\",\n    \"item\": \"item\"\n  }\n}",
+        "regained": false
+      }
+    ]
+  },
+  "mlx-bf16-confirm96__mlx-control-confirm96": {
+    "reference": "mlx-bf16-confirm96",
+    "candidate": "mlx-control-confirm96",
+    "n": 96,
+    "joint_accuracy_change_pp": 4.166666666666666,
+    "regained": 8,
+    "lost": 4,
+    "paired_bootstrap_95pct_pp": [
+      -3.125,
+      11.458333333333332
+    ],
+    "reference_slots": {
+      "correct_slots": 3,
+      "predicted_slots": 13,
+      "gold_slots": 96,
+      "slot_micro_f1": 0.05504587155963303,
+      "missed_all_when_slots_expected": 61
+    },
+    "candidate_slots": {
+      "correct_slots": 8,
+      "predicted_slots": 42,
+      "gold_slots": 96,
+      "slot_micro_f1": 0.11594202898550725,
+      "missed_all_when_slots_expected": 36
+    },
+    "p95_speedup": 1.5522353222189473,
+    "paired_request_bootstrap_p95_speedup_95pct": [
+      0.6057730270186673,
+      1.886778218624854
+    ],
+    "weight_reduction_pct": 60.151084749938846,
+    "median_paired_latency_ratio": 1.2843743098423825,
+    "examples_changed": [
+      {
+        "text": "how many mega pixel is listed in the description of the canon",
+        "gold": {
+          "intent": "qa_factoid",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_quirky\", \"slots\": []}",
+        "candidate": "{\"intent\":\"qa_factoid\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "please make a coffee for me",
+        "gold": {
+          "intent": "iot_coffee",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"iot_coffee\", \"slots\": []}",
+        "candidate": "{\"intent\":\"iot_up\",\"slots\":[]}",
+        "regained": false
+      },
+      {
+        "text": "alexa play chess with me",
+        "gold": {
+          "intent": "play_game",
+          "slots": [
+            {
+              "name": "game_name",
+              "value": "chess"
+            }
+          ]
+        },
+        "reference": "{\"intent\": \"play_game\", \"slots\": []}",
+        "candidate": "{\"intent\":\"play_game\",\"slots\":[{\"name\":\"game_name\",\"value\":\"chess\"}]}",
+        "regained": true
+      },
+      {
+        "text": "it's very tough one",
+        "gold": {
+          "intent": "general_quirky",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_joke\", \"slots\": []}",
+        "candidate": "{\"intent\":\"general_quirky\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "what is the weather like now",
+        "gold": {
+          "intent": "weather_query",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"weather_query\", \"slots\": []}",
+        "candidate": "{\"intent\":\"weather_query\",\"slots\":[{\"name\":\"weather_descriptor\",\"value\":\"umbrella\"},{\"name\":\"weather_descriptor\",\"value\":\"umbrella\"},{\"name\":\"weather_descriptor\",\"value\":\"umbrella\"}]}",
+        "regained": false
+      },
+      {
+        "text": "is the road in some particular area wide or narrow",
+        "gold": {
+          "intent": "transport_traffic",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"transport_query\", \"slots\": []}",
+        "candidate": "{\"intent\":\"transport_traffic\",\"slots\":[]}",
+        "regained": true
+      }
+    ]
+  },
+  "mlx-int4-confirm96__mlx-control-confirm96": {
+    "reference": "mlx-int4-confirm96",
+    "candidate": "mlx-control-confirm96",
+    "n": 96,
+    "joint_accuracy_change_pp": 13.541666666666666,
+    "regained": 14,
+    "lost": 1,
+    "paired_bootstrap_95pct_pp": [
+      6.25,
+      20.833333333333336
+    ],
+    "reference_slots": {
+      "correct_slots": 0,
+      "predicted_slots": 0,
+      "gold_slots": 96,
+      "slot_micro_f1": 0.0,
+      "missed_all_when_slots_expected": 66
+    },
+    "candidate_slots": {
+      "correct_slots": 8,
+      "predicted_slots": 42,
+      "gold_slots": 96,
+      "slot_micro_f1": 0.11594202898550725,
+      "missed_all_when_slots_expected": 36
+    },
+    "p95_speedup": 1.640023557691346,
+    "paired_request_bootstrap_p95_speedup_95pct": [
+      0.64003313202821,
+      3.1046904824609323
+    ],
+    "weight_reduction_pct": 0.0,
+    "median_paired_latency_ratio": 1.3359316793132503,
+    "examples_changed": [
+      {
+        "text": "alexa play chess with me",
+        "gold": {
+          "intent": "play_game",
+          "slots": [
+            {
+              "name": "game_name",
+              "value": "chess"
+            }
+          ]
+        },
+        "reference": "{\n  \"intent\": \"play_game\",\n  \"slots\": {\n    \"game_name\": \"chess\"\n  }\n}",
+        "candidate": "{\"intent\":\"play_game\",\"slots\":[{\"name\":\"game_name\",\"value\":\"chess\"}]}",
+        "regained": true
+      },
+      {
+        "text": "it's very tough one",
+        "gold": {
+          "intent": "general_quirky",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_joke\", \"slots\": []}",
+        "candidate": "{\"intent\":\"general_quirky\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "turn off the closet light",
+        "gold": {
+          "intent": "iot_hue_lightoff",
+          "slots": []
+        },
+        "reference": "{\n  \"intent\": \"iot_hue_lightoff\",\n  \"slots\": {\n    \"device_type\": \"closet\",\n    \"light_type\": \"light\"\n  }\n}",
+        "candidate": "{\"intent\":\"iot_hue_lightoff\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "do i have an alarm set",
+        "gold": {
+          "intent": "alarm_query",
+          "slots": []
+        },
+        "reference": "{\n  \"intent\": \"alarm_query\",\n  \"slots\": {\n    \"alarm_type\": \"set\",\n    \"app_name\": \"unknown\",\n    \"date\": \"unknown\",\n    \"time\": \"unknown\"\n  }\n}",
+        "candidate": "{\"intent\":\"alarm_query\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "is the road in some particular area wide or narrow",
+        "gold": {
+          "intent": "transport_traffic",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"transport_query\", \"slots\": {\"transport_type\": \"road\", \"timeofday\": \"day\"}}",
+        "candidate": "{\"intent\":\"transport_traffic\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "what does the list contain",
+        "gold": {
+          "intent": "lists_query",
+          "slots": []
+        },
+        "reference": "{\n  \"intent\": \"lists_query\",\n  \"slots\": {\n    \"list_name\": \"list\",\n    \"item\": \"item\"\n  }\n}",
+        "candidate": "{\"intent\":\"lists_query\",\"slots\":[]}",
+        "regained": true
+      }
+    ]
+  },
+  "mlx-bf16-confirm96__mlx-qat-confirm96": {
+    "reference": "mlx-bf16-confirm96",
+    "candidate": "mlx-qat-confirm96",
+    "n": 96,
+    "joint_accuracy_change_pp": 2.083333333333333,
+    "regained": 7,
+    "lost": 5,
+    "paired_bootstrap_95pct_pp": [
+      -5.208333333333334,
+      9.375
+    ],
+    "reference_slots": {
+      "correct_slots": 3,
+      "predicted_slots": 13,
+      "gold_slots": 96,
+      "slot_micro_f1": 0.05504587155963303,
+      "missed_all_when_slots_expected": 61
+    },
+    "candidate_slots": {
+      "correct_slots": 7,
+      "predicted_slots": 33,
+      "gold_slots": 96,
+      "slot_micro_f1": 0.10852713178294573,
+      "missed_all_when_slots_expected": 42
+    },
+    "p95_speedup": 1.4123218558198394,
+    "paired_request_bootstrap_p95_speedup_95pct": [
+      0.5614169601780334,
+      1.799609745704914
+    ],
+    "weight_reduction_pct": 60.151084749938846,
+    "median_paired_latency_ratio": 1.2690732701043275,
+    "examples_changed": [
+      {
+        "text": "how many mega pixel is listed in the description of the canon",
+        "gold": {
+          "intent": "qa_factoid",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_quirky\", \"slots\": []}",
+        "candidate": "{\"intent\":\"qa_factoid\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "please make a coffee for me",
+        "gold": {
+          "intent": "iot_coffee",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"iot_coffee\", \"slots\": []}",
+        "candidate": "{\"intent\":\"coffee_type\",\"slots\":[]}",
+        "regained": false
+      },
+      {
+        "text": "alexa play chess with me",
+        "gold": {
+          "intent": "play_game",
+          "slots": [
+            {
+              "name": "game_name",
+              "value": "chess"
+            }
+          ]
+        },
+        "reference": "{\"intent\": \"play_game\", \"slots\": []}",
+        "candidate": "{\"intent\":\"play_game\",\"slots\":[{\"name\":\"game_name\",\"value\":\"chess\"}]}",
+        "regained": true
+      },
+      {
+        "text": "it's very tough one",
+        "gold": {
+          "intent": "general_quirky",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_joke\", \"slots\": []}",
+        "candidate": "{\"intent\":\"general_quirky\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "what is the weather like now",
+        "gold": {
+          "intent": "weather_query",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"weather_query\", \"slots\": []}",
+        "candidate": "{\"intent\":\"weather_query\",\"slots\":[{\"name\":\"weather_descriptor\",\"value\":\"umbrella\"},{\"name\":\"date\",\"value\":\"morning\"}]}",
+        "regained": false
+      },
+      {
+        "text": "is the road in some particular area wide or narrow",
+        "gold": {
+          "intent": "transport_traffic",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"transport_query\", \"slots\": []}",
+        "candidate": "{\"intent\":\"transport_traffic\",\"slots\":[]}",
+        "regained": true
+      }
+    ]
+  },
+  "mlx-int4-confirm96__mlx-qat-confirm96": {
+    "reference": "mlx-int4-confirm96",
+    "candidate": "mlx-qat-confirm96",
+    "n": 96,
+    "joint_accuracy_change_pp": 11.458333333333332,
+    "regained": 13,
+    "lost": 2,
+    "paired_bootstrap_95pct_pp": [
+      4.166666666666666,
+      18.75
+    ],
+    "reference_slots": {
+      "correct_slots": 0,
+      "predicted_slots": 0,
+      "gold_slots": 96,
+      "slot_micro_f1": 0.0,
+      "missed_all_when_slots_expected": 66
+    },
+    "candidate_slots": {
+      "correct_slots": 7,
+      "predicted_slots": 33,
+      "gold_slots": 96,
+      "slot_micro_f1": 0.10852713178294573,
+      "missed_all_when_slots_expected": 42
+    },
+    "p95_speedup": 1.4921971439715662,
+    "paired_request_bootstrap_p95_speedup_95pct": [
+      0.5932005588206399,
+      2.912071926511244
+    ],
+    "weight_reduction_pct": 0.0,
+    "median_paired_latency_ratio": 1.3146466262691052,
+    "examples_changed": [
+      {
+        "text": "alexa play chess with me",
+        "gold": {
+          "intent": "play_game",
+          "slots": [
+            {
+              "name": "game_name",
+              "value": "chess"
+            }
+          ]
+        },
+        "reference": "{\n  \"intent\": \"play_game\",\n  \"slots\": {\n    \"game_name\": \"chess\"\n  }\n}",
+        "candidate": "{\"intent\":\"play_game\",\"slots\":[{\"name\":\"game_name\",\"value\":\"chess\"}]}",
+        "regained": true
+      },
+      {
+        "text": "it's very tough one",
+        "gold": {
+          "intent": "general_quirky",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_joke\", \"slots\": []}",
+        "candidate": "{\"intent\":\"general_quirky\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "turn off the closet light",
+        "gold": {
+          "intent": "iot_hue_lightoff",
+          "slots": []
+        },
+        "reference": "{\n  \"intent\": \"iot_hue_lightoff\",\n  \"slots\": {\n    \"device_type\": \"closet\",\n    \"light_type\": \"light\"\n  }\n}",
+        "candidate": "{\"intent\":\"iot_hue_lightoff\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "do i have an alarm set",
+        "gold": {
+          "intent": "alarm_query",
+          "slots": []
+        },
+        "reference": "{\n  \"intent\": \"alarm_query\",\n  \"slots\": {\n    \"alarm_type\": \"set\",\n    \"app_name\": \"unknown\",\n    \"date\": \"unknown\",\n    \"time\": \"unknown\"\n  }\n}",
+        "candidate": "{\"intent\":\"alarm_query\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "is the road in some particular area wide or narrow",
+        "gold": {
+          "intent": "transport_traffic",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"transport_query\", \"slots\": {\"transport_type\": \"road\", \"timeofday\": \"day\"}}",
+        "candidate": "{\"intent\":\"transport_traffic\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "what does a banana look like",
+        "gold": {
+          "intent": "qa_definition",
+          "slots": [
+            {
+              "name": "definition_word",
+              "value": "banana"
+            }
+          ]
+        },
+        "reference": "{\n  \"intent\": \"general_query\",\n  \"slots\": {\n    \"definition_word\": \"banana\",\n    \"event_name\": \"look like\",\n    \"place_name\": \"banana\",\n    \"weather_descriptor\": \"look like\",\n    \"weather_query\": \"look like\",\n    \"weather_type\": \"look like\",\n    \"weather_type\": \"look like\",\n    \"weather_type\": \"look like\",\n    \"weather_type\": \"look like\",\n    \"weather_type\": \"look like\",\n    \"weather_type\": \"look like\",\n    \"weather_type\": \"look like\",\n    \"weather_type\": \"look like\",\n    \"weather_type\": \"look like\",\n    \"weather_type\": \"look like\",\n    \"weather_type\": \"look like\",\n    \"weather_type\": \"look like\",\n    \"weather_type\": \"look like\",\n    \"weather_type\": \"look like\",\n    \"weather_type\": \"look like\",\n",
+        "candidate": "{\"intent\":\"qa_definition\",\"slots\":[{\"name\":\"definition_word\",\"value\":\"banana\"}]}",
+        "regained": true
+      }
+    ]
+  },
+  "mlx-control-confirm96__mlx-qat-confirm96": {
+    "reference": "mlx-control-confirm96",
+    "candidate": "mlx-qat-confirm96",
+    "n": 96,
+    "joint_accuracy_change_pp": -2.083333333333333,
+    "regained": 1,
+    "lost": 3,
+    "paired_bootstrap_95pct_pp": [
+      -6.25,
+      2.083333333333333
+    ],
+    "reference_slots": {
+      "correct_slots": 8,
+      "predicted_slots": 42,
+      "gold_slots": 96,
+      "slot_micro_f1": 0.11594202898550725,
+      "missed_all_when_slots_expected": 36
+    },
+    "candidate_slots": {
+      "correct_slots": 7,
+      "predicted_slots": 33,
+      "gold_slots": 96,
+      "slot_micro_f1": 0.10852713178294573,
+      "missed_all_when_slots_expected": 42
+    },
+    "p95_speedup": 0.9098632376184435,
+    "paired_request_bootstrap_p95_speedup_95pct": [
+      0.33910246411481876,
+      1.3094140180001
+    ],
+    "weight_reduction_pct": 0.0,
+    "median_paired_latency_ratio": 0.995669293338896,
+    "examples_changed": [
+      {
+        "text": "what does a banana look like",
+        "gold": {
+          "intent": "qa_definition",
+          "slots": [
+            {
+              "name": "definition_word",
+              "value": "banana"
+            }
+          ]
+        },
+        "reference": "{\"intent\":\"general_quirky\",\"slots\":[{\"name\":\"joke_type\",\"value\":\"food\"}]}",
+        "candidate": "{\"intent\":\"qa_definition\",\"slots\":[{\"name\":\"definition_word\",\"value\":\"banana\"}]}",
+        "regained": true
+      },
+      {
+        "text": "add milk to my grocery list",
+        "gold": {
+          "intent": "lists_createoradd",
+          "slots": [
+            {
+              "name": "list_name",
+              "value": "grocery"
+            }
+          ]
+        },
+        "reference": "{\"intent\":\"lists_createoradd\",\"slots\":[{\"name\":\"list_name\",\"value\":\"grocery\"}]}",
+        "candidate": "{\"intent\":\"lists_updatorset\",\"slots\":[]}",
+        "regained": false
+      },
+      {
+        "text": "olly what are some restaurants near me",
+        "gold": {
+          "intent": "recommendation_locations",
+          "slots": [
+            {
+              "name": "business_type",
+              "value": "restaurants"
+            }
+          ]
+        },
+        "reference": "{\"intent\":\"recommendation_locations\",\"slots\":[{\"name\":\"business_type\",\"value\":\"restaurants\"}]}",
+        "candidate": "{\"intent\":\"recommendation_locations\",\"slots\":[]}",
+        "regained": false
+      },
+      {
+        "text": "do you think time travel is possible",
+        "gold": {
+          "intent": "general_quirky",
+          "slots": []
+        },
+        "reference": "{\"intent\":\"general_quirky\",\"slots\":[]}",
+        "candidate": "{\"intent\":\"qa_maths\",\"slots\":[]}",
+        "regained": false
+      }
+    ]
+  }
+}

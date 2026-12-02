@@ -1,0 +1,33 @@
+{
+  "backend": "mlx",
+  "mode": "bf16",
+  "overlay": null,
+  "overlay_sha256": null,
+  "mask_sha256": null,
+  "packages": {
+    "mlx": "0.32.5",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.25.1",
+    "tokenizers": "0.23.3"
+  },
+  "platform": "macOS-15.7.4-arm64-arm-64bit",
+  "offset": 64,
+  "samples": 24,
+  "warmup": 4,
+  "max_new_tokens": 192,
+  "panel_sha256": "fc5ccbf7d8c3935c7c0f3d2e00aef1faa21957ef6a9d9db1a3036925d01f725f",
+  "load_s": 0.1673701250110753,
+  "weight_bytes": 3441149952,
+  "packed_linear_count": 0,
+  "peak_device_bytes": 3890350160,
+  "memory_method": "MLX Metal peak active memory after warmup",
+  "process_lifetime_peak_rss_bytes": 3683123200,
+  "exact": 2,
+  "intent_correct": 9,
+  "schema_valid": 24,
+  "eos": 24,
+  "output_tokens": 401,
+  "p50_ms": 1439.339500037022,
+  "p95_ms": 2440.802374971099,
+  "mean_ms": 1620.9284652868519
+}

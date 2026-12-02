@@ -1,0 +1,49 @@
+{
+  "run": "mlx-bf16-confirm96",
+  "samples": 96,
+  "raw_parseable_json": 96,
+  "strict_schema_valid": 92,
+  "joint_exact_match": 13,
+  "joint_exact_by_gold_slot_presence": {
+    "no_gold_slots": {
+      "requests": 30,
+      "strict_exact": 13
+    },
+    "one_or_more_gold_slots": {
+      "requests": 66,
+      "strict_exact": 0
+    }
+  },
+  "intent_field_readable_ignoring_schema": 96,
+  "intent_correct_ignoring_schema": 46,
+  "intent_correct_without_valid_schema": 2,
+  "predicted_intent_top5": {
+    "general_quirky": 9,
+    "general_greet": 8,
+    "calendar_remove": 6,
+    "music_play_music": 6,
+    "weather_query": 6
+  },
+  "format_failures": {
+    "invalid_intent_or_slot_items": 4
+  },
+  "example_id_by_format_failure": {
+    "invalid_intent_or_slot_items": "13419"
+  },
+  "markdown_fenced_outputs": 0,
+  "reached_eos": 96,
+  "input_tokens": {
+    "min": 493,
+    "median": 498.0,
+    "p95": 507,
+    "max": 517,
+    "mean": 499.40625
+  },
+  "output_tokens_including_eos_when_present": {
+    "min": 13,
+    "median": 14.0,
+    "p95": 41,
+    "max": 57,
+    "mean": 16.375
+  }
+}

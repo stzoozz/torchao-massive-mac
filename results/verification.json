@@ -1,9 +1,13 @@
 {
   "verified_inference_runs": {
+    "mlx-bf16-confirm96": 96,
     "mlx-bf16-dev64": 64,
+    "mlx-control-confirm96": 96,
     "mlx-control-dev64": 64,
+    "mlx-int4-confirm96": 96,
     "mlx-int4-dev64": 64,
     "mlx-int4-mlp-dev64": 64,
+    "mlx-qat-confirm96": 96,
     "mlx-qat-dev64": 64,
     "torch-bf16-dev64": 64,
     "torch-control-dev64": 64,
@@ -15,6 +19,11 @@
     "mlx",
     "torch"
   ],
-  "verified_fixed_length_timings": [],
-  "unique_records_in_semantic_runs": 64
+  "verified_fixed_length_timings": [
+    "mlx-bf16-fixed32.json",
+    "mlx-int4-fixed32.json",
+    "torch-bf16-fixed32.json",
+    "torch-int4-fixed32.json"
+  ],
+  "unique_records_in_semantic_runs": 160
 }

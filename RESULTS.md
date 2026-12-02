@@ -38,6 +38,39 @@ Batch and concurrency are one. Real request latency includes prompt formatting, 
 
 ² Reference P95 divided by candidate P95. Values above one indicate lower candidate latency. Intervals describe request-sampling uncertainty on this machine. The timing bootstrap pairs requests within each observed block and does not capture repeat-run, power-state or device variance. When no strict outcomes change, the accuracy bootstrap gives a degenerate interval and cannot establish population equivalence.
 
+## 96 confirmation Work-dev requests
+
+| Run | Strict exact | Valid schema | Correct intent¹ | Packed linears | Model GB | Metal peak GB | P50 ms | P95 ms | Mean output tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [mlx-bf16-confirm96](results/mlx-bf16-confirm96/summary.json) | 13/96 | 92/96 | 46/96 | 0 | 3.441 | 3.89 | 1411 | 2458 | 16.4 |
+| [mlx-int4-confirm96](results/mlx-int4-confirm96/summary.json) | 4/96 | 13/96 | 47/96 | 196 | 1.371 | 2.18 | 1522 | 2597 | 40.5 |
+| [mlx-control-confirm96](results/mlx-control-confirm96/summary.json) | 17/96 | 94/96 | 49/96 | 196 | 1.371 | 2.18 | 1089 | 1584 | 19.1 |
+| [mlx-qat-confirm96](results/mlx-qat-confirm96/summary.json) | 15/96 | 93/96 | 45/96 | 196 | 1.371 | 2.18 | 1107 | 1740 | 20.0 |
+
+¹ Diagnostic intent accuracy reads the label independently of whether the slots field has a valid shape. The strict score requires correct intent and every slot in a valid JSON schema.
+
+| Paired comparison | Regained | Lost | Difference, pp | Paired bootstrap 95% interval, pp | P95 speed ratio² | Paired request 95% interval for ratio |
+|---|---:|---:|---:|---:|---:|---:|
+| mlx bf16 → int4 | 1 | 10 | -9.38 | [-16.67, -3.12] | 0.95× | [0.52, 1.11] |
+| mlx bf16 → control | 8 | 4 | +4.17 | [-3.12, +11.46] | 1.55× | [0.61, 1.89] |
+| mlx int4 → control | 14 | 1 | +13.54 | [+6.25, +20.83] | 1.64× | [0.64, 3.10] |
+| mlx bf16 → qat | 7 | 5 | +2.08 | [-5.21, +9.38] | 1.41× | [0.56, 1.80] |
+| mlx int4 → qat | 13 | 2 | +11.46 | [+4.17, +18.75] | 1.49× | [0.59, 2.91] |
+| mlx control → qat | 1 | 3 | -2.08 | [-6.25, +2.08] | 0.91× | [0.34, 1.31] |
+
+² Reference P95 divided by candidate P95. Values above one indicate lower candidate latency. Intervals describe request-sampling uncertainty on this machine. The timing bootstrap pairs requests within each observed block and does not capture repeat-run, power-state or device variance. When no strict outcomes change, the accuracy bootstrap gives a degenerate interval and cannot establish population equivalence.
+
+## Fixed 32-token timing diagnostic
+
+Each run repeats the same tokenized prompts twice, in forward and reverse order. An unreachable EOS ID forces equal generation lengths. Each timing cell reports one block median in milliseconds, excluding tokenization and text decoding.
+
+| Backend | Precision | Requests per block | Forward | Reverse |
+|---|---|---:|---:|---:|
+| mlx | bf16 | 12 | 2135 | 2177 |
+| mlx | int4 | 12 | 1415 | 1430 |
+| torch | bf16 | 4 | 3144 | 3081 |
+| torch | int4 | 4 | 5405 | 5399 |
+
 ## Recovery budget
 
 Both arms optimize answer-token cross-entropy on the same training utterances. The control updates the final MLP output projection in BF16 and packs it afterward. QAT uses a packed INT4 forward and a straight-through gradient on that projection. The remaining 195 decoder projections stay frozen and packed.

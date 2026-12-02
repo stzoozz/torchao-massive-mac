@@ -31,6 +31,16 @@ def check_inference(directory, ordered, gold):
             raise ValueError(f"{field} mismatch in {directory}")
     if report['p95_ms'] != percentile([r['latency_ms'] for r in rows],95):
         raise ValueError(f"P95 mismatch in {directory}")
+    if report.get("blocks"):
+        arm = directory.name.split("-")[1]
+        block_root = directory.parent / "confirmation-blocks" / report["backend"]
+        combined = []
+        for index in range(report["blocks"]):
+            source = block_root / f"block{index}-{arm}"
+            check_inference(source, ordered, gold)
+            combined.extend(raw_jsonl(source / "requests.jsonl"))
+        if rows != combined:
+            raise ValueError(f"Merged confirmation rows disagree with blocks in {directory}")
     if report.get("overlay"):
         artifact = ROOT/"assets"/f"{report['backend']}-recovery48"/report["overlay"]
         if digest(artifact) != report["overlay_sha256"]:
