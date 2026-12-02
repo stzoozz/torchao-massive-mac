@@ -1,0 +1,1250 @@
+{
+  "torch-bf16-dev64__torch-int4-dev64": {
+    "reference": "torch-bf16-dev64",
+    "candidate": "torch-int4-dev64",
+    "n": 64,
+    "joint_accuracy_change_pp": -10.9375,
+    "regained": 1,
+    "lost": 8,
+    "paired_bootstrap_95pct_pp": [
+      -20.3125,
+      -3.125
+    ],
+    "reference_slots": {
+      "correct_slots": 2,
+      "predicted_slots": 5,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.058823529411764705,
+      "missed_all_when_slots_expected": 41
+    },
+    "candidate_slots": {
+      "correct_slots": 1,
+      "predicted_slots": 13,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.02631578947368421,
+      "missed_all_when_slots_expected": 41
+    },
+    "p95_speedup": 0.16005339487760822,
+    "weight_reduction_pct": 60.151084749938846,
+    "median_paired_latency_ratio": 0.3372797993493464,
+    "examples_changed": [
+      {
+        "text": "can i see my work lists",
+        "gold": {
+          "intent": "lists_query",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"lists_query\", \"slots\": []}",
+        "candidate": "{\"intent\": \"general_greet\", \"slots\": []}",
+        "regained": false
+      },
+      {
+        "text": "please start the coffee",
+        "gold": {
+          "intent": "iot_coffee",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"iot_coffee\", \"slots\": []}",
+        "candidate": "{\"intent\": \"general_greet\", \"slots\": []}",
+        "regained": false
+      },
+      {
+        "text": "which was the first satellite to be launched by nasa",
+        "gold": {
+          "intent": "qa_factoid",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"qa_factoid\", \"slots\": []}",
+        "candidate": "{\"intent\": \"general_query\", \"slots\": []}",
+        "regained": false
+      },
+      {
+        "text": "tell a joke",
+        "gold": {
+          "intent": "general_joke",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_joke\", \"slots\": []}",
+        "candidate": "{\"intent\": \"general_quirky\", \"slots\": []}",
+        "regained": false
+      },
+      {
+        "text": "tell me the date today",
+        "gold": {
+          "intent": "datetime_query",
+          "slots": [
+            {
+              "name": "date",
+              "value": "today"
+            }
+          ]
+        },
+        "reference": "{\"intent\": \"datetime_query\", \"slots\": []}",
+        "candidate": "{\"intent\": \"datetime_query\", \"slots\": [{\"name\": \"date\", \"value\": \"today\"}]}",
+        "regained": true
+      },
+      {
+        "text": "remove all the events and schedules",
+        "gold": {
+          "intent": "calendar_remove",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"calendar_remove\", \"slots\": []}",
+        "candidate": "{\"intent\": \"alarm_remove\", \"slots\": []}",
+        "regained": false
+      }
+    ]
+  },
+  "torch-bf16-dev64__torch-int4-mlp-dev64": {
+    "reference": "torch-bf16-dev64",
+    "candidate": "torch-int4-mlp-dev64",
+    "n": 64,
+    "joint_accuracy_change_pp": -10.9375,
+    "regained": 0,
+    "lost": 7,
+    "paired_bootstrap_95pct_pp": [
+      -18.75,
+      -4.6875
+    ],
+    "reference_slots": {
+      "correct_slots": 2,
+      "predicted_slots": 5,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.058823529411764705,
+      "missed_all_when_slots_expected": 41
+    },
+    "candidate_slots": {
+      "correct_slots": 6,
+      "predicted_slots": 38,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.1188118811881188,
+      "missed_all_when_slots_expected": 29
+    },
+    "p95_speedup": 0.22680429738992472,
+    "weight_reduction_pct": 45.11331356245414,
+    "median_paired_latency_ratio": 0.3594449716219921,
+    "examples_changed": [
+      {
+        "text": "can i see my work lists",
+        "gold": {
+          "intent": "lists_query",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"lists_query\", \"slots\": []}",
+        "candidate": "{\"intent\": \"general_greet\", \"slots\": []}",
+        "regained": false
+      },
+      {
+        "text": "please start the coffee",
+        "gold": {
+          "intent": "iot_coffee",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"iot_coffee\", \"slots\": []}",
+        "candidate": "{\"intent\": \"general_greet\", \"slots\": []}",
+        "regained": false
+      },
+      {
+        "text": "which was the first satellite to be launched by nasa",
+        "gold": {
+          "intent": "qa_factoid",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"qa_factoid\", \"slots\": []}",
+        "candidate": "{\"intent\": \"weather_query\", \"slots\": []}",
+        "regained": false
+      },
+      {
+        "text": "tell a joke",
+        "gold": {
+          "intent": "general_joke",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_joke\", \"slots\": []}",
+        "candidate": "{\n  \"intent\": \"general_joke\",\n  \"slots\": [\n    {\n      \"name\": \"joke_type\",\n      \"value\": \"tell a joke\"\n    },\n    {\n      \"name\": \"person\",\n      \"value\": \"person\"\n    },\n    {\n      \"name\": \"personal_info\",\n      \"value\": \"personal_info\"\n    }\n  ]\n}",
+        "regained": false
+      },
+      {
+        "text": "remove all the events and schedules",
+        "gold": {
+          "intent": "calendar_remove",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"calendar_remove\", \"slots\": []}",
+        "candidate": "{\"intent\": \"alarm_remove\", \"slots\": []}",
+        "regained": false
+      },
+      {
+        "text": "add something to my list",
+        "gold": {
+          "intent": "lists_createoradd",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"lists_createoradd\", \"slots\": []}",
+        "candidate": "{\n  \"intent\": \"lists_createoradd\",\n  \"slots\": [\n    {\n      \"name\": \"list_name\",\n      \"value\": \"something\"\n    }\n  ]\n}",
+        "regained": false
+      }
+    ]
+  },
+  "torch-bf16-dev64__torch-control-dev64": {
+    "reference": "torch-bf16-dev64",
+    "candidate": "torch-control-dev64",
+    "n": 64,
+    "joint_accuracy_change_pp": -6.25,
+    "regained": 3,
+    "lost": 7,
+    "paired_bootstrap_95pct_pp": [
+      -15.625,
+      3.125
+    ],
+    "reference_slots": {
+      "correct_slots": 2,
+      "predicted_slots": 5,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.058823529411764705,
+      "missed_all_when_slots_expected": 41
+    },
+    "candidate_slots": {
+      "correct_slots": 0,
+      "predicted_slots": 0,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.0,
+      "missed_all_when_slots_expected": 43
+    },
+    "p95_speedup": 0.5091823253761717,
+    "weight_reduction_pct": 60.151084749938846,
+    "median_paired_latency_ratio": 0.3671625787304853,
+    "examples_changed": [
+      {
+        "text": "show me the last episode",
+        "gold": {
+          "intent": "play_podcasts",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"news_query\", \"slots\": []}",
+        "candidate": "{\"intent\":\"play_podcasts\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "please start the coffee",
+        "gold": {
+          "intent": "iot_coffee",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"iot_coffee\", \"slots\": []}",
+        "candidate": "{\"intent\":\"play_music\",\"slots\":[]}",
+        "regained": false
+      },
+      {
+        "text": "where can i get organic wheat",
+        "gold": {
+          "intent": "recommendation_locations",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"search\", \"slots\": []}",
+        "candidate": "{\"intent\":\"recommendation_locations\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "which was the first satellite to be launched by nasa",
+        "gold": {
+          "intent": "qa_factoid",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"qa_factoid\", \"slots\": []}",
+        "candidate": "{\"intent\":\"weather_query\",\"slots\":[]}",
+        "regained": false
+      },
+      {
+        "text": "tell a joke",
+        "gold": {
+          "intent": "general_joke",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_joke\", \"slots\": []}",
+        "candidate": "{\"intent\":\"general_quirky\",\"slots\":[]}",
+        "regained": false
+      },
+      {
+        "text": "what's been going on",
+        "gold": {
+          "intent": "general_quirky",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_greet\", \"slots\": []}",
+        "candidate": "{\"intent\":\"general_quirky\",\"slots\":[]}",
+        "regained": true
+      }
+    ]
+  },
+  "torch-int4-dev64__torch-control-dev64": {
+    "reference": "torch-int4-dev64",
+    "candidate": "torch-control-dev64",
+    "n": 64,
+    "joint_accuracy_change_pp": 4.6875,
+    "regained": 6,
+    "lost": 3,
+    "paired_bootstrap_95pct_pp": [
+      -4.6875,
+      14.0625
+    ],
+    "reference_slots": {
+      "correct_slots": 1,
+      "predicted_slots": 13,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.02631578947368421,
+      "missed_all_when_slots_expected": 41
+    },
+    "candidate_slots": {
+      "correct_slots": 0,
+      "predicted_slots": 0,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.0,
+      "missed_all_when_slots_expected": 43
+    },
+    "p95_speedup": 3.1813278672754186,
+    "weight_reduction_pct": 0.0,
+    "median_paired_latency_ratio": 1.0977071566475716,
+    "examples_changed": [
+      {
+        "text": "can i see my work lists",
+        "gold": {
+          "intent": "lists_query",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_greet\", \"slots\": []}",
+        "candidate": "{\"intent\":\"lists_query\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "show me the last episode",
+        "gold": {
+          "intent": "play_podcasts",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_joke\", \"slots\": []}",
+        "candidate": "{\"intent\":\"play_podcasts\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "where can i get organic wheat",
+        "gold": {
+          "intent": "recommendation_locations",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_quirky\", \"slots\": []}",
+        "candidate": "{\"intent\":\"recommendation_locations\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "what's been going on",
+        "gold": {
+          "intent": "general_quirky",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_joke\", \"slots\": []}",
+        "candidate": "{\"intent\":\"general_quirky\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "tell me the date today",
+        "gold": {
+          "intent": "datetime_query",
+          "slots": [
+            {
+              "name": "date",
+              "value": "today"
+            }
+          ]
+        },
+        "reference": "{\"intent\": \"datetime_query\", \"slots\": [{\"name\": \"date\", \"value\": \"today\"}]}",
+        "candidate": "{\"intent\":\"datetime_query\",\"slots\":[]}",
+        "regained": false
+      },
+      {
+        "text": "add something to my list",
+        "gold": {
+          "intent": "lists_createoradd",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"lists_createoradd\", \"slots\": []}",
+        "candidate": "{\"intent\":\"lists_query\",\"slots\":[]}",
+        "regained": false
+      }
+    ]
+  },
+  "torch-bf16-dev64__torch-qat-dev64": {
+    "reference": "torch-bf16-dev64",
+    "candidate": "torch-qat-dev64",
+    "n": 64,
+    "joint_accuracy_change_pp": -6.25,
+    "regained": 3,
+    "lost": 7,
+    "paired_bootstrap_95pct_pp": [
+      -15.625,
+      3.125
+    ],
+    "reference_slots": {
+      "correct_slots": 2,
+      "predicted_slots": 5,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.058823529411764705,
+      "missed_all_when_slots_expected": 41
+    },
+    "candidate_slots": {
+      "correct_slots": 0,
+      "predicted_slots": 0,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.0,
+      "missed_all_when_slots_expected": 43
+    },
+    "p95_speedup": 0.488880593436302,
+    "weight_reduction_pct": 60.151084749938846,
+    "median_paired_latency_ratio": 0.3534384680389189,
+    "examples_changed": [
+      {
+        "text": "show me the last episode",
+        "gold": {
+          "intent": "play_podcasts",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"news_query\", \"slots\": []}",
+        "candidate": "{\"intent\":\"play_podcasts\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "please start the coffee",
+        "gold": {
+          "intent": "iot_coffee",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"iot_coffee\", \"slots\": []}",
+        "candidate": "{\"intent\":\"play_music\",\"slots\":[]}",
+        "regained": false
+      },
+      {
+        "text": "where can i get organic wheat",
+        "gold": {
+          "intent": "recommendation_locations",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"search\", \"slots\": []}",
+        "candidate": "{\"intent\":\"recommendation_locations\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "which was the first satellite to be launched by nasa",
+        "gold": {
+          "intent": "qa_factoid",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"qa_factoid\", \"slots\": []}",
+        "candidate": "{\"intent\":\"calendar_set\",\"slots\":[]}",
+        "regained": false
+      },
+      {
+        "text": "tell a joke",
+        "gold": {
+          "intent": "general_joke",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_joke\", \"slots\": []}",
+        "candidate": "{\"intent\":\"general_quirky\",\"slots\":[]}",
+        "regained": false
+      },
+      {
+        "text": "what's been going on",
+        "gold": {
+          "intent": "general_quirky",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_greet\", \"slots\": []}",
+        "candidate": "{\"intent\":\"general_quirky\",\"slots\":[]}",
+        "regained": true
+      }
+    ]
+  },
+  "torch-int4-dev64__torch-qat-dev64": {
+    "reference": "torch-int4-dev64",
+    "candidate": "torch-qat-dev64",
+    "n": 64,
+    "joint_accuracy_change_pp": 4.6875,
+    "regained": 6,
+    "lost": 3,
+    "paired_bootstrap_95pct_pp": [
+      -4.6875,
+      14.0625
+    ],
+    "reference_slots": {
+      "correct_slots": 1,
+      "predicted_slots": 13,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.02631578947368421,
+      "missed_all_when_slots_expected": 41
+    },
+    "candidate_slots": {
+      "correct_slots": 0,
+      "predicted_slots": 0,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.0,
+      "missed_all_when_slots_expected": 43
+    },
+    "p95_speedup": 3.0544843726066904,
+    "weight_reduction_pct": 0.0,
+    "median_paired_latency_ratio": 1.0534934368591466,
+    "examples_changed": [
+      {
+        "text": "can i see my work lists",
+        "gold": {
+          "intent": "lists_query",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_greet\", \"slots\": []}",
+        "candidate": "{\"intent\":\"lists_query\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "show me the last episode",
+        "gold": {
+          "intent": "play_podcasts",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_joke\", \"slots\": []}",
+        "candidate": "{\"intent\":\"play_podcasts\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "where can i get organic wheat",
+        "gold": {
+          "intent": "recommendation_locations",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_quirky\", \"slots\": []}",
+        "candidate": "{\"intent\":\"recommendation_locations\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "what's been going on",
+        "gold": {
+          "intent": "general_quirky",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_joke\", \"slots\": []}",
+        "candidate": "{\"intent\":\"general_quirky\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "tell me the date today",
+        "gold": {
+          "intent": "datetime_query",
+          "slots": [
+            {
+              "name": "date",
+              "value": "today"
+            }
+          ]
+        },
+        "reference": "{\"intent\": \"datetime_query\", \"slots\": [{\"name\": \"date\", \"value\": \"today\"}]}",
+        "candidate": "{\"intent\":\"datetime_query\",\"slots\":[]}",
+        "regained": false
+      },
+      {
+        "text": "add something to my list",
+        "gold": {
+          "intent": "lists_createoradd",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"lists_createoradd\", \"slots\": []}",
+        "candidate": "{\"intent\":\"lists_query\",\"slots\":[]}",
+        "regained": false
+      }
+    ]
+  },
+  "torch-control-dev64__torch-qat-dev64": {
+    "reference": "torch-control-dev64",
+    "candidate": "torch-qat-dev64",
+    "n": 64,
+    "joint_accuracy_change_pp": 0,
+    "regained": 0,
+    "lost": 0,
+    "paired_bootstrap_95pct_pp": [
+      0,
+      0
+    ],
+    "reference_slots": {
+      "correct_slots": 0,
+      "predicted_slots": 0,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.0,
+      "missed_all_when_slots_expected": 43
+    },
+    "candidate_slots": {
+      "correct_slots": 0,
+      "predicted_slots": 0,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.0,
+      "missed_all_when_slots_expected": 43
+    },
+    "p95_speedup": 0.9601287575626839,
+    "weight_reduction_pct": 0.0,
+    "median_paired_latency_ratio": 0.9621567872789845,
+    "examples_changed": []
+  },
+  "mlx-bf16-dev64__mlx-int4-dev64": {
+    "reference": "mlx-bf16-dev64",
+    "candidate": "mlx-int4-dev64",
+    "n": 64,
+    "joint_accuracy_change_pp": -12.5,
+    "regained": 0,
+    "lost": 8,
+    "paired_bootstrap_95pct_pp": [
+      -20.3125,
+      -4.6875
+    ],
+    "reference_slots": {
+      "correct_slots": 3,
+      "predicted_slots": 6,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.08695652173913043,
+      "missed_all_when_slots_expected": 40
+    },
+    "candidate_slots": {
+      "correct_slots": 0,
+      "predicted_slots": 1,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.0,
+      "missed_all_when_slots_expected": 42
+    },
+    "p95_speedup": 0.4267520677542229,
+    "weight_reduction_pct": 60.151084749938846,
+    "median_paired_latency_ratio": 0.9445256112465095,
+    "examples_changed": [
+      {
+        "text": "can i see my work lists",
+        "gold": {
+          "intent": "lists_query",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"lists_query\", \"slots\": []}",
+        "candidate": "{\n  \"intent\": \"lists_query\",\n  \"slots\": {\n    \"list_name\": \"work\"\n  }\n}",
+        "regained": false
+      },
+      {
+        "text": "define swerving",
+        "gold": {
+          "intent": "qa_definition",
+          "slots": [
+            {
+              "name": "definition_word",
+              "value": "swerving"
+            }
+          ]
+        },
+        "reference": "{\"intent\": \"qa_definition\", \"slots\": [{\"name\": \"definition_word\", \"value\": \"swerving\"}]}",
+        "candidate": "{\n  \"intent\": \"qa_definition\",\n  \"slots\": {\n    \"definition_word\": \"swerving\"\n  }\n}",
+        "regained": false
+      },
+      {
+        "text": "tell a joke",
+        "gold": {
+          "intent": "general_joke",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_joke\", \"slots\": []}",
+        "candidate": "{\n  \"intent\": \"general_joke\",\n  \"slots\": {\n    \"joke_type\": \"general\",\n    \"joke_type\": \"general\",\n    \"joke_type\": \"general\"\n  }\n}",
+        "regained": false
+      },
+      {
+        "text": "remove all the events and schedules",
+        "gold": {
+          "intent": "calendar_remove",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"calendar_remove\", \"slots\": []}",
+        "candidate": "{\n  \"intent\": \"calendar_remove\",\n  \"slots\": {\n    \"event_name\": \"all\",\n    \"schedule_name\": \"all\"\n  }\n}",
+        "regained": false
+      },
+      {
+        "text": "get the cleaning on",
+        "gold": {
+          "intent": "iot_cleaning",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"iot_cleaning\", \"slots\": []}",
+        "candidate": "{\n  \"intent\": \"iot_cleaning\",\n  \"slots\": {\n    \"device_type\": \"cleaning\",\n    \"house_place\": \"on\"\n  }\n}",
+        "regained": false
+      },
+      {
+        "text": "slow the volume speaker",
+        "gold": {
+          "intent": "audio_volume_down",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"audio_volume_down\", \"slots\": []}",
+        "candidate": "{\n  \"intent\": \"audio_volume_down\",\n  \"slots\": {\n    \"volume\": \"slow\"\n  }\n}",
+        "regained": false
+      }
+    ]
+  },
+  "mlx-bf16-dev64__mlx-int4-mlp-dev64": {
+    "reference": "mlx-bf16-dev64",
+    "candidate": "mlx-int4-mlp-dev64",
+    "n": 64,
+    "joint_accuracy_change_pp": -7.8125,
+    "regained": 3,
+    "lost": 8,
+    "paired_bootstrap_95pct_pp": [
+      -18.75,
+      1.5625
+    ],
+    "reference_slots": {
+      "correct_slots": 3,
+      "predicted_slots": 6,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.08695652173913043,
+      "missed_all_when_slots_expected": 40
+    },
+    "candidate_slots": {
+      "correct_slots": 20,
+      "predicted_slots": 89,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.2631578947368421,
+      "missed_all_when_slots_expected": 5
+    },
+    "p95_speedup": 0.611414760990867,
+    "weight_reduction_pct": 45.11331356245414,
+    "median_paired_latency_ratio": 0.7024134318660653,
+    "examples_changed": [
+      {
+        "text": "can i see my work lists",
+        "gold": {
+          "intent": "lists_query",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"lists_query\", \"slots\": []}",
+        "candidate": "{\n  \"intent\": \"lists_query\",\n  \"slots\": [\n    {\n      \"name\": \"list_name\",\n      \"value\": \"work\"\n    }\n  ]\n}",
+        "regained": false
+      },
+      {
+        "text": "tell a joke",
+        "gold": {
+          "intent": "general_joke",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_joke\", \"slots\": []}",
+        "candidate": "{\n  \"intent\": \"general_joke\",\n  \"slots\": [\n    {\n      \"name\": \"joke_type\",\n      \"value\": \"general\"\n    }\n  ]\n}",
+        "regained": false
+      },
+      {
+        "text": "tell me the date today",
+        "gold": {
+          "intent": "datetime_query",
+          "slots": [
+            {
+              "name": "date",
+              "value": "today"
+            }
+          ]
+        },
+        "reference": "{\"intent\": \"datetime_query\", \"slots\": []}",
+        "candidate": "{\n  \"intent\": \"datetime_query\",\n  \"slots\": [\n    {\n      \"name\": \"date\",\n      \"value\": \"today\"\n    }\n  ]\n}",
+        "regained": true
+      },
+      {
+        "text": "remove all the events and schedules",
+        "gold": {
+          "intent": "calendar_remove",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"calendar_remove\", \"slots\": []}",
+        "candidate": "{\n  \"intent\": \"calendar_remove\",\n  \"slots\": [\n    {\n      \"name\": \"event_name\",\n      \"value\": \"all the events and schedules\"\n    }\n  ]\n}",
+        "regained": false
+      },
+      {
+        "text": "add something to my list",
+        "gold": {
+          "intent": "lists_createoradd",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"lists_createoradd\", \"slots\": []}",
+        "candidate": "{\n  \"intent\": \"lists_createoradd\",\n  \"slots\": [\n    {\n      \"name\": \"list_name\",\n      \"value\": \"something\"\n    }\n  ]\n}",
+        "regained": false
+      },
+      {
+        "text": "get the cleaning on",
+        "gold": {
+          "intent": "iot_cleaning",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"iot_cleaning\", \"slots\": []}",
+        "candidate": "{\n  \"intent\": \"iot_cleaning\",\n  \"slots\": [\n    {\n      \"name\": \"device_type\",\n      \"value\": \"cleaning\"\n    }\n  ]\n}",
+        "regained": false
+      }
+    ]
+  },
+  "mlx-bf16-dev64__mlx-control-dev64": {
+    "reference": "mlx-bf16-dev64",
+    "candidate": "mlx-control-dev64",
+    "n": 64,
+    "joint_accuracy_change_pp": 0,
+    "regained": 3,
+    "lost": 3,
+    "paired_bootstrap_95pct_pp": [
+      -7.8125,
+      7.8125
+    ],
+    "reference_slots": {
+      "correct_slots": 3,
+      "predicted_slots": 6,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.08695652173913043,
+      "missed_all_when_slots_expected": 40
+    },
+    "candidate_slots": {
+      "correct_slots": 5,
+      "predicted_slots": 18,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.12345679012345678,
+      "missed_all_when_slots_expected": 30
+    },
+    "p95_speedup": 0.8953143888380186,
+    "weight_reduction_pct": 60.151084749938846,
+    "median_paired_latency_ratio": 1.058060925440462,
+    "examples_changed": [
+      {
+        "text": "take milk off my grocery list",
+        "gold": {
+          "intent": "lists_remove",
+          "slots": [
+            {
+              "name": "list_name",
+              "value": "grocery"
+            }
+          ]
+        },
+        "reference": "{\"intent\": \"lists_remove\", \"slots\": []}",
+        "candidate": "{\"intent\":\"lists_remove\",\"slots\":[{\"name\":\"list_name\",\"value\":\"grocery\"}]}",
+        "regained": true
+      },
+      {
+        "text": "which was the first satellite to be launched by nasa",
+        "gold": {
+          "intent": "qa_factoid",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"news_query\", \"slots\": []}",
+        "candidate": "{\"intent\":\"qa_factoid\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "tell a joke",
+        "gold": {
+          "intent": "general_joke",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_joke\", \"slots\": []}",
+        "candidate": "{\"intent\":\"general_quirky\",\"slots\":[]}",
+        "regained": false
+      },
+      {
+        "text": "what's been going on",
+        "gold": {
+          "intent": "general_quirky",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_greet\", \"slots\": []}",
+        "candidate": "{\"intent\":\"general_quirky\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "slow the volume speaker",
+        "gold": {
+          "intent": "audio_volume_down",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"audio_volume_down\", \"slots\": []}",
+        "candidate": "{\"intent\":\"audio_volume_up\",\"slots\":[]}",
+        "regained": false
+      },
+      {
+        "text": "delete day after event",
+        "gold": {
+          "intent": "calendar_remove",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"calendar_remove\", \"slots\": []}",
+        "candidate": "{\"intent\":\"event_remove\",\"slots\":[]}",
+        "regained": false
+      }
+    ]
+  },
+  "mlx-int4-dev64__mlx-control-dev64": {
+    "reference": "mlx-int4-dev64",
+    "candidate": "mlx-control-dev64",
+    "n": 64,
+    "joint_accuracy_change_pp": 12.5,
+    "regained": 8,
+    "lost": 0,
+    "paired_bootstrap_95pct_pp": [
+      4.6875,
+      20.3125
+    ],
+    "reference_slots": {
+      "correct_slots": 0,
+      "predicted_slots": 1,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.0,
+      "missed_all_when_slots_expected": 42
+    },
+    "candidate_slots": {
+      "correct_slots": 5,
+      "predicted_slots": 18,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.12345679012345678,
+      "missed_all_when_slots_expected": 30
+    },
+    "p95_speedup": 2.0979731710489387,
+    "weight_reduction_pct": 0.0,
+    "median_paired_latency_ratio": 1.0744946157702397,
+    "examples_changed": [
+      {
+        "text": "can i see my work lists",
+        "gold": {
+          "intent": "lists_query",
+          "slots": []
+        },
+        "reference": "{\n  \"intent\": \"lists_query\",\n  \"slots\": {\n    \"list_name\": \"work\"\n  }\n}",
+        "candidate": "{\"intent\":\"lists_query\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "define swerving",
+        "gold": {
+          "intent": "qa_definition",
+          "slots": [
+            {
+              "name": "definition_word",
+              "value": "swerving"
+            }
+          ]
+        },
+        "reference": "{\n  \"intent\": \"qa_definition\",\n  \"slots\": {\n    \"definition_word\": \"swerving\"\n  }\n}",
+        "candidate": "{\"intent\":\"qa_definition\",\"slots\":[{\"name\":\"definition_word\",\"value\":\"swerving\"}]}",
+        "regained": true
+      },
+      {
+        "text": "take milk off my grocery list",
+        "gold": {
+          "intent": "lists_remove",
+          "slots": [
+            {
+              "name": "list_name",
+              "value": "grocery"
+            }
+          ]
+        },
+        "reference": "{\n  \"intent\": \"grocery_list_remove\",\n  \"slots\": {\n    \"drink_type\": \"milk\"\n  }\n}",
+        "candidate": "{\"intent\":\"lists_remove\",\"slots\":[{\"name\":\"list_name\",\"value\":\"grocery\"}]}",
+        "regained": true
+      },
+      {
+        "text": "which was the first satellite to be launched by nasa",
+        "gold": {
+          "intent": "qa_factoid",
+          "slots": []
+        },
+        "reference": "{\n  \"intent\": \"general_quirky\",\n  \"slots\": {\n    \"question\": \"which was the first satellite to be launched by nasa\"\n  }\n}",
+        "candidate": "{\"intent\":\"qa_factoid\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "what's been going on",
+        "gold": {
+          "intent": "general_quirky",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_joke\", \"slots\": []}",
+        "candidate": "{\"intent\":\"general_quirky\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "remove all the events and schedules",
+        "gold": {
+          "intent": "calendar_remove",
+          "slots": []
+        },
+        "reference": "{\n  \"intent\": \"calendar_remove\",\n  \"slots\": {\n    \"event_name\": \"all\",\n    \"schedule_name\": \"all\"\n  }\n}",
+        "candidate": "{\"intent\":\"calendar_remove\",\"slots\":[]}",
+        "regained": true
+      }
+    ]
+  },
+  "mlx-bf16-dev64__mlx-qat-dev64": {
+    "reference": "mlx-bf16-dev64",
+    "candidate": "mlx-qat-dev64",
+    "n": 64,
+    "joint_accuracy_change_pp": 1.5625,
+    "regained": 4,
+    "lost": 3,
+    "paired_bootstrap_95pct_pp": [
+      -6.25,
+      9.375
+    ],
+    "reference_slots": {
+      "correct_slots": 3,
+      "predicted_slots": 6,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.08695652173913043,
+      "missed_all_when_slots_expected": 40
+    },
+    "candidate_slots": {
+      "correct_slots": 7,
+      "predicted_slots": 23,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.16279069767441862,
+      "missed_all_when_slots_expected": 26
+    },
+    "p95_speedup": 1.2269218044768533,
+    "weight_reduction_pct": 60.151084749938846,
+    "median_paired_latency_ratio": 1.0863875934606515,
+    "examples_changed": [
+      {
+        "text": "take milk off my grocery list",
+        "gold": {
+          "intent": "lists_remove",
+          "slots": [
+            {
+              "name": "list_name",
+              "value": "grocery"
+            }
+          ]
+        },
+        "reference": "{\"intent\": \"lists_remove\", \"slots\": []}",
+        "candidate": "{\"intent\":\"lists_remove\",\"slots\":[{\"name\":\"list_name\",\"value\":\"grocery\"}]}",
+        "regained": true
+      },
+      {
+        "text": "which was the first satellite to be launched by nasa",
+        "gold": {
+          "intent": "qa_factoid",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"news_query\", \"slots\": []}",
+        "candidate": "{\"intent\":\"qa_factoid\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "what's been going on",
+        "gold": {
+          "intent": "general_quirky",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_greet\", \"slots\": []}",
+        "candidate": "{\"intent\":\"general_quirky\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "i would like to listen to pop music please",
+        "gold": {
+          "intent": "play_music",
+          "slots": [
+            {
+              "name": "music_genre",
+              "value": "pop"
+            }
+          ]
+        },
+        "reference": "{\"intent\": \"music_play_music\", \"slots\": []}",
+        "candidate": "{\"intent\":\"play_music\",\"slots\":[{\"name\":\"music_genre\",\"value\":\"pop\"}]}",
+        "regained": true
+      },
+      {
+        "text": "slow the volume speaker",
+        "gold": {
+          "intent": "audio_volume_down",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"audio_volume_down\", \"slots\": []}",
+        "candidate": "{\"intent\":\"audio_volume_up\",\"slots\":[]}",
+        "regained": false
+      },
+      {
+        "text": "add this to a list",
+        "gold": {
+          "intent": "lists_createoradd",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"lists_createoradd\", \"slots\": []}",
+        "candidate": "{\"intent\":\"lists_updatelist\",\"slots\":[]}",
+        "regained": false
+      }
+    ]
+  },
+  "mlx-int4-dev64__mlx-qat-dev64": {
+    "reference": "mlx-int4-dev64",
+    "candidate": "mlx-qat-dev64",
+    "n": 64,
+    "joint_accuracy_change_pp": 14.0625,
+    "regained": 10,
+    "lost": 1,
+    "paired_bootstrap_95pct_pp": [
+      4.6875,
+      23.4375
+    ],
+    "reference_slots": {
+      "correct_slots": 0,
+      "predicted_slots": 1,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.0,
+      "missed_all_when_slots_expected": 42
+    },
+    "candidate_slots": {
+      "correct_slots": 7,
+      "predicted_slots": 23,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.16279069767441862,
+      "missed_all_when_slots_expected": 26
+    },
+    "p95_speedup": 2.8750225181884015,
+    "weight_reduction_pct": 0.0,
+    "median_paired_latency_ratio": 1.1168651954581108,
+    "examples_changed": [
+      {
+        "text": "can i see my work lists",
+        "gold": {
+          "intent": "lists_query",
+          "slots": []
+        },
+        "reference": "{\n  \"intent\": \"lists_query\",\n  \"slots\": {\n    \"list_name\": \"work\"\n  }\n}",
+        "candidate": "{\"intent\":\"lists_query\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "define swerving",
+        "gold": {
+          "intent": "qa_definition",
+          "slots": [
+            {
+              "name": "definition_word",
+              "value": "swerving"
+            }
+          ]
+        },
+        "reference": "{\n  \"intent\": \"qa_definition\",\n  \"slots\": {\n    \"definition_word\": \"swerving\"\n  }\n}",
+        "candidate": "{\"intent\":\"qa_definition\",\"slots\":[{\"name\":\"definition_word\",\"value\":\"swerving\"}]}",
+        "regained": true
+      },
+      {
+        "text": "take milk off my grocery list",
+        "gold": {
+          "intent": "lists_remove",
+          "slots": [
+            {
+              "name": "list_name",
+              "value": "grocery"
+            }
+          ]
+        },
+        "reference": "{\n  \"intent\": \"grocery_list_remove\",\n  \"slots\": {\n    \"drink_type\": \"milk\"\n  }\n}",
+        "candidate": "{\"intent\":\"lists_remove\",\"slots\":[{\"name\":\"list_name\",\"value\":\"grocery\"}]}",
+        "regained": true
+      },
+      {
+        "text": "which was the first satellite to be launched by nasa",
+        "gold": {
+          "intent": "qa_factoid",
+          "slots": []
+        },
+        "reference": "{\n  \"intent\": \"general_quirky\",\n  \"slots\": {\n    \"question\": \"which was the first satellite to be launched by nasa\"\n  }\n}",
+        "candidate": "{\"intent\":\"qa_factoid\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "tell a joke",
+        "gold": {
+          "intent": "general_joke",
+          "slots": []
+        },
+        "reference": "{\n  \"intent\": \"general_joke\",\n  \"slots\": {\n    \"joke_type\": \"general\",\n    \"joke_type\": \"general\",\n    \"joke_type\": \"general\"\n  }\n}",
+        "candidate": "{\"intent\":\"general_joke\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "what's been going on",
+        "gold": {
+          "intent": "general_quirky",
+          "slots": []
+        },
+        "reference": "{\"intent\": \"general_joke\", \"slots\": []}",
+        "candidate": "{\"intent\":\"general_quirky\",\"slots\":[]}",
+        "regained": true
+      }
+    ]
+  },
+  "mlx-control-dev64__mlx-qat-dev64": {
+    "reference": "mlx-control-dev64",
+    "candidate": "mlx-qat-dev64",
+    "n": 64,
+    "joint_accuracy_change_pp": 1.5625,
+    "regained": 2,
+    "lost": 1,
+    "paired_bootstrap_95pct_pp": [
+      -3.125,
+      6.25
+    ],
+    "reference_slots": {
+      "correct_slots": 5,
+      "predicted_slots": 18,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.12345679012345678,
+      "missed_all_when_slots_expected": 30
+    },
+    "candidate_slots": {
+      "correct_slots": 7,
+      "predicted_slots": 23,
+      "gold_slots": 63,
+      "slot_micro_f1": 0.16279069767441862,
+      "missed_all_when_slots_expected": 26
+    },
+    "p95_speedup": 1.370380974295756,
+    "weight_reduction_pct": 0.0,
+    "median_paired_latency_ratio": 1.0199489861983266,
+    "examples_changed": [
+      {
+        "text": "tell a joke",
+        "gold": {
+          "intent": "general_joke",
+          "slots": []
+        },
+        "reference": "{\"intent\":\"general_quirky\",\"slots\":[]}",
+        "candidate": "{\"intent\":\"general_joke\",\"slots\":[]}",
+        "regained": true
+      },
+      {
+        "text": "i would like to listen to pop music please",
+        "gold": {
+          "intent": "play_music",
+          "slots": [
+            {
+              "name": "music_genre",
+              "value": "pop"
+            }
+          ]
+        },
+        "reference": "{\"intent\":\"play_music\",\"slots\":[{\"name\":\"music_type\",\"value\":\"pop\"}]}",
+        "candidate": "{\"intent\":\"play_music\",\"slots\":[{\"name\":\"music_genre\",\"value\":\"pop\"}]}",
+        "regained": true
+      },
+      {
+        "text": "add this to a list",
+        "gold": {
+          "intent": "lists_createoradd",
+          "slots": []
+        },
+        "reference": "{\"intent\":\"lists_createoradd\",\"slots\":[]}",
+        "candidate": "{\"intent\":\"lists_updatelist\",\"slots\":[]}",
+        "regained": false
+      }
+    ]
+  }
+}

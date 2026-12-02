@@ -61,3 +61,18 @@ The torchao calibration ranks 56 attention/MLP groups using relative squared pro
 ```
 
 The fixed-length diagnostic uses identical inputs, an unreachable stop token and exactly 32 decoding steps. It times from token IDs to generated IDs. This helps distinguish inference speed at equal work from longer responses that a quantized model can generate on the actual task. Run `analyze_outputs.py` on a complete benchmark directory to inspect formatting failures and output lengths.
+
+## Confirmation and audit
+
+The [confirmation plan](results/confirmation-plan.json) fixes the next 96 visible development requests after the 64 used for exploration. The four arms rotate execution order across four blocks of 24 requests. Each model is loaded in a fresh process and warmed up before each block. The driver resumes completed blocks and retains interrupted raw observations locally. Create the training overlays under `assets/torch-recovery48` and `assets/mlx-recovery48` for this driver. To run a new timing block alongside the recorded results, call the benchmark CLI with `--offset 64 --count 96` and a fresh output path.
+
+```sh
+.venv/bin/python verify_tokenization.py
+.venv-torch/bin/python verify_tokenization.py
+.venv/bin/python confirm.py --backend mlx
+PYTORCH_ENABLE_MPS_FALLBACK=0 .venv-torch/bin/python confirm.py --backend torch
+.venv/bin/python summarize.py
+.venv/bin/python verify_results.py
+```
+
+The tokenizer check compares the inference template and training tokenizer, including EOS, on 48 training examples and the first 192 development examples. The result verifier checks exact scores from raw generations, paired IDs and order, gold labels, tensor artifact hashes, and timing aggregates. Development-set uncertainty intervals are descriptive. The timing workload and software stack measure this Apple device. No cloud GPU is used.

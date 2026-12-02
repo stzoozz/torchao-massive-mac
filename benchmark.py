@@ -6,6 +6,7 @@ import json
 import math
 import platform
 import resource
+import subprocess
 from pathlib import Path
 from time import perf_counter
 
@@ -79,6 +80,7 @@ def main():
     args.out.mkdir(parents=True)
     if args.overlay and args.mode != "int4":
         raise SystemExit("A recovery overlay requires the corresponding INT4 baseline")
+    power_start = subprocess.check_output(["pmset","-g","batt"],text=True).splitlines()[0]
     if args.backend == "torch":
         from torch_backend import Backend
     else:
@@ -136,6 +138,8 @@ def main():
                    overlay_sha256=hashlib.sha256(args.overlay.read_bytes()).hexdigest() if args.overlay else None,
                    mask_sha256=hashlib.sha256(args.mask.read_bytes()).hexdigest() if args.mask else None,
                    packages=packages, platform=platform.platform(), offset=args.offset,
+                   power_source_start=power_start,
+                   power_source_end=subprocess.check_output(["pmset","-g","batt"],text=True).splitlines()[0],
                    samples=len(panel), warmup=len(warm), max_new_tokens=MAX_TOKENS,
                    panel_sha256=hashlib.sha256("\n".join(panel).encode()).hexdigest(),
                    load_s=load_s, weight_bytes=model.weight_bytes,

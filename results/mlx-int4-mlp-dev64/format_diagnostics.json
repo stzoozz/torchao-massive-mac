@@ -1,0 +1,35 @@
+{
+  "run": "mlx-int4-mlp-dev64",
+  "samples": 64,
+  "raw_parseable_json": 64,
+  "strict_schema_valid": 64,
+  "joint_exact_match": 5,
+  "intent_field_readable_ignoring_schema": 64,
+  "intent_correct_ignoring_schema": 33,
+  "intent_correct_without_valid_schema": 0,
+  "predicted_intent_top5": {
+    "general_query": 6,
+    "general_greet": 4,
+    "lists_query": 3,
+    "general_quirky": 3,
+    "email_sendemail": 3
+  },
+  "format_failures": {},
+  "example_id_by_format_failure": {},
+  "markdown_fenced_outputs": 0,
+  "reached_eos": 64,
+  "input_tokens": {
+    "min": 494,
+    "median": 498.0,
+    "p95": 508,
+    "max": 512,
+    "mean": 499.125
+  },
+  "output_tokens_including_eos_when_present": {
+    "min": 16,
+    "median": 40.0,
+    "p95": 89,
+    "max": 102,
+    "mean": 47.140625
+  }
+}

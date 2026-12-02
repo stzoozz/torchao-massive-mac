@@ -1,0 +1,39 @@
+{
+  "run": "torch-bf16-dev64",
+  "samples": 64,
+  "raw_parseable_json": 64,
+  "strict_schema_valid": 62,
+  "joint_exact_match": 11,
+  "intent_field_readable_ignoring_schema": 64,
+  "intent_correct_ignoring_schema": 35,
+  "intent_correct_without_valid_schema": 2,
+  "predicted_intent_top5": {
+    "general_quirky": 5,
+    "lists_query": 3,
+    "general_greet": 3,
+    "email_sendemail": 3,
+    "news_query": 3
+  },
+  "format_failures": {
+    "invalid_intent_or_slot_items": 2
+  },
+  "example_id_by_format_failure": {
+    "invalid_intent_or_slot_items": "13355"
+  },
+  "markdown_fenced_outputs": 0,
+  "reached_eos": 64,
+  "input_tokens": {
+    "min": 494,
+    "median": 498.0,
+    "p95": 508,
+    "max": 512,
+    "mean": 499.125
+  },
+  "output_tokens_including_eos_when_present": {
+    "min": 12,
+    "median": 14.0,
+    "p95": 27,
+    "max": 97,
+    "mean": 17
+  }
+}

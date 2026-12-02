@@ -1,8 +1,8 @@
-"""Counterbalanced fresh Work-dev comparison, run using the native PyTorch environment."""
+"""Counterbalanced comparison on fresh Work-dev requests using the two pinned environments."""
+import argparse
 import hashlib
 import json
 import subprocess
-import sys
 import time
 from pathlib import Path
 from benchmark import ROOT, percentile, raw_jsonl
@@ -32,6 +32,8 @@ def merge(arm, block_root, out):
                    block_size=24,blocks=4,load_s=sum(s["load_s"] for s in summaries),
                    panel_sha256=hashlib.sha256("\n".join(ids).encode()).hexdigest(),
                    process_lifetime_peak_rss_bytes=max(s["process_lifetime_peak_rss_bytes"] for s in summaries))
+    peaks = [s["peak_device_bytes"] for s in summaries if s["peak_device_bytes"] is not None]
+    summary["peak_device_bytes"] = max(peaks) if peaks else None
     for field in ("exact","intent_correct","schema_valid","eos","output_tokens"):
         summary[field] = sum(s[field] for s in summaries)
     times = [r["latency_ms"] for r in records]
@@ -41,9 +43,10 @@ def merge(arm, block_root, out):
     (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
 
 
-def main():
+def run_backend(backend):
     result = ROOT/"results"
-    blocks = result/"confirmation-blocks"
+    blocks = result/"confirmation-blocks"/backend
+    interpreter = ROOT/(".venv" if backend=="mlx" else ".venv-torch")/"bin/python"
     for i in range(4):
         for arm in ARMS[i:]+ARMS[:i]:
             target = blocks/f"block{i}-{arm}"
@@ -54,16 +57,20 @@ def main():
                 backup = ROOT / ".cache" / "interrupted-confirmation"
                 backup.mkdir(parents=True, exist_ok=True)
                 target.rename(backup / f"{target.name}-{time.time_ns()}")
-            cmd=[sys.executable,"-u",str(ROOT/"benchmark.py"),"--backend","torch","--mode",
+            cmd=[str(interpreter),"-u",str(ROOT/"benchmark.py"),"--backend",backend,"--mode",
                  arm if arm in {"bf16","int4"} else "int4","--offset",str(64+24*i),"--count","24",
                  "--out",str(target)]
             if arm in {"control","qat"}:
-                cmd+=["--overlay",str(ROOT/"assets"/"torch-recovery48"/f"{arm}.safetensors")]
-            print(f"Confirmation block {i+1}/4, {arm}",flush=True)
+                cmd+=["--overlay",str(ROOT/"assets"/f"{backend}-recovery48"/f"{arm}.safetensors")]
+            print(f"{backend} confirmation block {i+1}/4, {arm}",flush=True)
             subprocess.run(cmd,check=True)
     for arm in ARMS:
-        merge(arm,blocks,result/f"torch-{arm}-confirm96")
+        merge(arm,blocks,result/f"{backend}-{arm}-confirm96")
 
 
 if __name__=="__main__":
-    main()
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--backend", choices=("both","mlx","torch"), default="both")
+    choice=ap.parse_args().backend
+    for backend in (("mlx","torch") if choice=="both" else (choice,)):
+        run_backend(backend)

@@ -1,0 +1,39 @@
+{
+  "run": "mlx-bf16-dev64",
+  "samples": 64,
+  "raw_parseable_json": 64,
+  "strict_schema_valid": 63,
+  "joint_exact_match": 10,
+  "intent_field_readable_ignoring_schema": 64,
+  "intent_correct_ignoring_schema": 32,
+  "intent_correct_without_valid_schema": 1,
+  "predicted_intent_top5": {
+    "general_quirky": 5,
+    "news_query": 4,
+    "weather_query": 4,
+    "lists_query": 3,
+    "general_greet": 3
+  },
+  "format_failures": {
+    "invalid_intent_or_slot_items": 1
+  },
+  "example_id_by_format_failure": {
+    "invalid_intent_or_slot_items": "15861"
+  },
+  "markdown_fenced_outputs": 0,
+  "reached_eos": 64,
+  "input_tokens": {
+    "min": 494,
+    "median": 498.0,
+    "p95": 508,
+    "max": 512,
+    "mean": 499.125
+  },
+  "output_tokens_including_eos_when_present": {
+    "min": 12,
+    "median": 13.5,
+    "p95": 26,
+    "max": 97,
+    "mean": 16.9375
+  }
+}

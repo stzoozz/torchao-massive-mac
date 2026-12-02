@@ -1,0 +1,41 @@
+{
+  "run": "torch-int4-mlp-dev64",
+  "samples": 64,
+  "raw_parseable_json": 57,
+  "strict_schema_valid": 49,
+  "joint_exact_match": 4,
+  "intent_field_readable_ignoring_schema": 64,
+  "intent_correct_ignoring_schema": 25,
+  "intent_correct_without_valid_schema": 4,
+  "predicted_intent_top5": {
+    "general_joke": 8,
+    "weather_query": 7,
+    "email_sendemail": 6,
+    "general_greet": 5,
+    "lists_createoradd": 3
+  },
+  "format_failures": {
+    "invalid_intent_or_slot_items": 8,
+    "markdown_fence": 7
+  },
+  "example_id_by_format_failure": {
+    "markdown_fence": "9798",
+    "invalid_intent_or_slot_items": "16232"
+  },
+  "markdown_fenced_outputs": 7,
+  "reached_eos": 64,
+  "input_tokens": {
+    "min": 494,
+    "median": 498.0,
+    "p95": 508,
+    "max": 512,
+    "mean": 499.125
+  },
+  "output_tokens_including_eos_when_present": {
+    "min": 13,
+    "median": 19.0,
+    "p95": 102,
+    "max": 184,
+    "mean": 37.703125
+  }
+}

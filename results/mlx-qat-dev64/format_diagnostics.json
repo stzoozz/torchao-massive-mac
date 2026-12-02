@@ -1,0 +1,39 @@
+{
+  "run": "mlx-qat-dev64",
+  "samples": 64,
+  "raw_parseable_json": 63,
+  "strict_schema_valid": 63,
+  "joint_exact_match": 11,
+  "intent_field_readable_ignoring_schema": 63,
+  "intent_correct_ignoring_schema": 30,
+  "intent_correct_without_valid_schema": 0,
+  "predicted_intent_top5": {
+    "general_quirky": 6,
+    "email_sendemail": 6,
+    "weather_query": 5,
+    "play_music": 4,
+    "lists_query": 3
+  },
+  "format_failures": {
+    "invalid_json": 1
+  },
+  "example_id_by_format_failure": {
+    "invalid_json": "16885"
+  },
+  "markdown_fenced_outputs": 0,
+  "reached_eos": 64,
+  "input_tokens": {
+    "min": 494,
+    "median": 498.0,
+    "p95": 508,
+    "max": 512,
+    "mean": 499.125
+  },
+  "output_tokens_including_eos_when_present": {
+    "min": 10,
+    "median": 12.0,
+    "p95": 30,
+    "max": 120,
+    "mean": 16.28125
+  }
+}

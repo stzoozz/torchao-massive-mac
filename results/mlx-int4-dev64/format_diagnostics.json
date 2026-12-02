@@ -1,0 +1,43 @@
+{
+  "run": "mlx-int4-dev64",
+  "samples": 64,
+  "raw_parseable_json": 56,
+  "strict_schema_valid": 7,
+  "joint_exact_match": 2,
+  "intent_field_readable_ignoring_schema": 56,
+  "intent_correct_ignoring_schema": 29,
+  "intent_correct_without_valid_schema": 26,
+  "predicted_intent_top5": {
+    "general_joke": 5,
+    "news_query": 4,
+    "email_addcontact": 4,
+    "email_sendemail": 3,
+    "lists_createoradd": 3
+  },
+  "format_failures": {
+    "slots_as_dictionary": 46,
+    "invalid_json": 8,
+    "invalid_intent_or_slot_items": 3
+  },
+  "example_id_by_format_failure": {
+    "slots_as_dictionary": "11119",
+    "invalid_intent_or_slot_items": "11729",
+    "invalid_json": "5183"
+  },
+  "markdown_fenced_outputs": 0,
+  "reached_eos": 60,
+  "input_tokens": {
+    "min": 494,
+    "median": 498.0,
+    "p95": 508,
+    "max": 512,
+    "mean": 499.125
+  },
+  "output_tokens_including_eos_when_present": {
+    "min": 14,
+    "median": 31.5,
+    "p95": 192,
+    "max": 192,
+    "mean": 42.875
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "backend": "torch",
+  "mode": "int4",
+  "overlay": "qat.safetensors",
+  "overlay_sha256": "d85bbf59d439bef1b42e11f7e46e4376728a530c06e59c20a3b14e43963e796a",
+  "mask_sha256": null,
+  "packages": {
+    "torch": "2.7.1",
+    "torchao": "0.11.0",
+    "transformers": "4.51.3",
+    "tokenizers": "0.21.1"
+  },
+  "platform": "macOS-15.7.4-arm64-arm-64bit",
+  "offset": 0,
+  "samples": 64,
+  "warmup": 4,
+  "max_new_tokens": 192,
+  "panel_sha256": "339bec612afcacfe36e52ef83c739143b27a50096e577e8dd45a6e326655f537",
+  "load_s": 1.776306084007956,
+  "weight_bytes": 1371260928,
+  "packed_linear_count": 196,
+  "peak_device_bytes": null,
+  "memory_method": "MPS peak allocation unavailable in PyTorch 2.7.1",
+  "process_lifetime_peak_rss_bytes": 1218985984,
+  "exact": 7,
+  "intent_correct": 27,
+  "schema_valid": 63,
+  "eos": 64,
+  "output_tokens": 689,
+  "p50_ms": 4098.266916000284,
+  "p95_ms": 4240.871959016658,
+  "mean_ms": 4110.189668609564
+}

@@ -1,0 +1,39 @@
+{
+  "run": "mlx-control-dev64",
+  "samples": 64,
+  "raw_parseable_json": 60,
+  "strict_schema_valid": 60,
+  "joint_exact_match": 10,
+  "intent_field_readable_ignoring_schema": 60,
+  "intent_correct_ignoring_schema": 29,
+  "intent_correct_without_valid_schema": 0,
+  "predicted_intent_top5": {
+    "general_quirky": 7,
+    "email_sendemail": 5,
+    "weather_query": 5,
+    "play_music": 4,
+    "lists_query": 3
+  },
+  "format_failures": {
+    "invalid_json": 4
+  },
+  "example_id_by_format_failure": {
+    "invalid_json": "15572"
+  },
+  "markdown_fenced_outputs": 0,
+  "reached_eos": 62,
+  "input_tokens": {
+    "min": 494,
+    "median": 498.0,
+    "p95": 508,
+    "max": 512,
+    "mean": 499.125
+  },
+  "output_tokens_including_eos_when_present": {
+    "min": 10,
+    "median": 12.0,
+    "p95": 62,
+    "max": 192,
+    "mean": 21.9375
+  }
+}

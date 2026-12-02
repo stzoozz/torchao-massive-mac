@@ -1,0 +1,39 @@
+{
+  "run": "torch-qat-dev64",
+  "samples": 64,
+  "raw_parseable_json": 64,
+  "strict_schema_valid": 63,
+  "joint_exact_match": 7,
+  "intent_field_readable_ignoring_schema": 64,
+  "intent_correct_ignoring_schema": 27,
+  "intent_correct_without_valid_schema": 0,
+  "predicted_intent_top5": {
+    "general_quirky": 10,
+    "lists_query": 6,
+    "play_music": 6,
+    "email_sendemail": 5,
+    "weather_query": 5
+  },
+  "format_failures": {
+    "incorrect_top_level_keys": 1
+  },
+  "example_id_by_format_failure": {
+    "incorrect_top_level_keys": "10415"
+  },
+  "markdown_fenced_outputs": 0,
+  "reached_eos": 64,
+  "input_tokens": {
+    "min": 494,
+    "median": 498.0,
+    "p95": 508,
+    "max": 512,
+    "mean": 499.125
+  },
+  "output_tokens_including_eos_when_present": {
+    "min": 9,
+    "median": 10.0,
+    "p95": 13,
+    "max": 14,
+    "mean": 10.765625
+  }
+}
