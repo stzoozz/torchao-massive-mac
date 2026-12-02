@@ -1,0 +1,164 @@
+{
+  "dataset": "MASSIVE 1.1 en-US",
+  "license": "CC BY 4.0",
+  "source_card": "https://huggingface.co/datasets/AmazonScience/massive/blob/ff6bd8e4b27c3543e4f8fe2108f32bb95a6f8740/README.md",
+  "parquet_revision": "ed58ac423a2f4121720918bf5301577edce4ffd3",
+  "assets": {
+    "train": {
+      "url": "https://huggingface.co/datasets/AmazonScience/massive/resolve/ed58ac423a2f4121720918bf5301577edce4ffd3/en-US/train/0000.parquet",
+      "sha256": "9c8b3ce8a96ec3b0d4aee104d8778d9f6bacdbd18f2cea232f6d8333d24401b1",
+      "bytes": 676404
+    },
+    "validation": {
+      "url": "https://huggingface.co/datasets/AmazonScience/massive/resolve/ed58ac423a2f4121720918bf5301577edce4ffd3/en-US/validation/0000.parquet",
+      "sha256": "cf22bf142963c86ee164c5bb1fe22c67c1261df5c52dfd7217ea87b977c7bb43",
+      "bytes": 139770
+    },
+    "test": {
+      "url": "https://huggingface.co/datasets/AmazonScience/massive/resolve/ed58ac423a2f4121720918bf5301577edce4ffd3/en-US/test/0000.parquet",
+      "sha256": "c418da9a5f3a7425b5cf44941bcea032a31040dbda2da85e0dd9323785c7731e",
+      "bytes": 191261
+    }
+  },
+  "record_schema": "id: source string; text: original utt; intent: parquet ClassLabel name; slots: ordered list of {name, value}, using literal annotated spans",
+  "input_normalization": "Unicode NFC, casefold, strip/collapse Unicode whitespace",
+  "canonical_gold": "case-sensitive intent; multiset of (case-sensitive slot name, normalized surface value); multiplicity retained",
+  "selection": "Process train, validation, test in order. Exclude all input texts occurring in an earlier official partition and texts with multiple golds within the current partition. Among equivalent same-gold rows retain the first in source order.",
+  "official_partition_stats": {
+    "train": {
+      "rows": 11514,
+      "unique_normalized_inputs": 11468,
+      "distinct_intents": 60,
+      "distinct_slot_names": 55,
+      "rows_without_slots": 3755,
+      "rows_with_repeated_slot_names": 361,
+      "min_rows_among_present_intents": 4,
+      "max_rows_among_present_intents": 810,
+      "ambiguous_inputs_within_split": 5,
+      "rows_with_text_seen_in_earlier_official_splits": 0
+    },
+    "validation": {
+      "rows": 2033,
+      "unique_normalized_inputs": 2031,
+      "distinct_intents": 59,
+      "distinct_slot_names": 53,
+      "rows_without_slots": 646,
+      "rows_with_repeated_slot_names": 67,
+      "min_rows_among_present_intents": 2,
+      "max_rows_among_present_intents": 131,
+      "ambiguous_inputs_within_split": 0,
+      "rows_with_text_seen_in_earlier_official_splits": 11
+    },
+    "test": {
+      "rows": 2974,
+      "unique_normalized_inputs": 2970,
+      "distinct_intents": 59,
+      "distinct_slot_names": 53,
+      "rows_without_slots": 994,
+      "rows_with_repeated_slot_names": 77,
+      "min_rows_among_present_intents": 1,
+      "max_rows_among_present_intents": 209,
+      "ambiguous_inputs_within_split": 0,
+      "rows_with_text_seen_in_earlier_official_splits": 26
+    }
+  },
+  "official_partition_overlap": {
+    "train__validation": {
+      "shared_normalized_inputs": 11,
+      "shared_inputs_with_conflicting_gold": 1
+    },
+    "train__test": {
+      "shared_normalized_inputs": 21,
+      "shared_inputs_with_conflicting_gold": 3
+    },
+    "validation__test": {
+      "shared_normalized_inputs": 5,
+      "shared_inputs_with_conflicting_gold": 0
+    }
+  },
+  "disjoint_partition_stats": {
+    "train": {
+      "rows": 11463,
+      "unique_normalized_inputs": 11463,
+      "distinct_intents": 60,
+      "distinct_slot_names": 55,
+      "rows_without_slots": 3736,
+      "rows_with_repeated_slot_names": 359,
+      "min_rows_among_present_intents": 4,
+      "max_rows_among_present_intents": 806
+    },
+    "validation": {
+      "rows": 2020,
+      "unique_normalized_inputs": 2020,
+      "distinct_intents": 59,
+      "distinct_slot_names": 53,
+      "rows_without_slots": 642,
+      "rows_with_repeated_slot_names": 67,
+      "min_rows_among_present_intents": 2,
+      "max_rows_among_present_intents": 131
+    },
+    "test": {
+      "rows": 2944,
+      "unique_normalized_inputs": 2944,
+      "distinct_intents": 59,
+      "distinct_slot_names": 53,
+      "rows_without_slots": 986,
+      "rows_with_repeated_slot_names": 76,
+      "min_rows_among_present_intents": 1,
+      "max_rows_among_present_intents": 209
+    }
+  },
+  "disjoint_gold_labels_absent_from_disjoint_train": {
+    "validation": {
+      "intents": [],
+      "slot_names": []
+    },
+    "test": {
+      "intents": [],
+      "slot_names": []
+    }
+  },
+  "validation_assignment": "Sort the cleaned validation partition by SHA-256('openrsi-qat-v1/dev/' + string ID encoded in UTF-8). Divide in half: first half Work, second half Judge.",
+  "staged_partition_stats": {
+    "work/train.jsonl": {
+      "rows": 11463,
+      "unique_normalized_inputs": 11463,
+      "distinct_intents": 60,
+      "distinct_slot_names": 55,
+      "rows_without_slots": 3736,
+      "rows_with_repeated_slot_names": 359,
+      "min_rows_among_present_intents": 4,
+      "max_rows_among_present_intents": 806
+    },
+    "work/validation.jsonl": {
+      "rows": 1010,
+      "unique_normalized_inputs": 1010,
+      "distinct_intents": 58,
+      "distinct_slot_names": 51,
+      "rows_without_slots": 319,
+      "rows_with_repeated_slot_names": 30,
+      "min_rows_among_present_intents": 1,
+      "max_rows_among_present_intents": 70
+    },
+    "judge/validation.jsonl": {
+      "rows": 1010,
+      "unique_normalized_inputs": 1010,
+      "distinct_intents": 58,
+      "distinct_slot_names": 49,
+      "rows_without_slots": 323,
+      "rows_with_repeated_slot_names": 37,
+      "min_rows_among_present_intents": 1,
+      "max_rows_among_present_intents": 69
+    },
+    "judge/test.jsonl": {
+      "rows": 2944,
+      "unique_normalized_inputs": 2944,
+      "distinct_intents": 59,
+      "distinct_slot_names": 53,
+      "rows_without_slots": 986,
+      "rows_with_repeated_slot_names": 76,
+      "min_rows_among_present_intents": 1,
+      "max_rows_among_present_intents": 209
+    }
+  }
+}

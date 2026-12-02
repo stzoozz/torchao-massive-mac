@@ -1,0 +1,12 @@
+{
+  "chip": "Apple M4",
+  "ram_bytes": 34359738368,
+  "macos": "15.7.4",
+  "architecture": "arm64",
+  "python": "3.12.2",
+  "power_source_snapshot": "Now drawing from 'Battery Power'",
+  "native_mps_cpu_fallback": false,
+  "timed_batch_size": 1,
+  "concurrency": 1,
+  "cuda_used": false
+}

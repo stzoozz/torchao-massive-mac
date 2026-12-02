@@ -1,0 +1,5 @@
+torch==2.7.1
+torchao==0.11.0
+transformers==4.51.3
+tokenizers==0.21.1
+pyarrow==24.0.0

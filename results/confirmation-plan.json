@@ -1,0 +1,8 @@
+{
+  "dataset": "MASSIVE en-US Work validation, deterministic ID hash order local-m4/work-dev/v1",
+  "selection": "The initial 64 Work-dev requests are the exploratory panel. Use the next 96 requests without changing the model, threshold, optimizer, training records or stopping rules.",
+  "backend": "torchao/MPS",
+  "conditions": ["original BF16", "group-128 INT4 PTQ", "INT4 with matched single-projection dense recovery followed by packing", "INT4 with single-projection QAT recovery followed by packing"],
+  "outcomes": ["strict intent-and-slots joint accuracy", "schema validity", "device-specific warmed end-to-end P95", "unique packed model tensor bytes"],
+  "comparison": "Report every chosen condition on the same 96 IDs. Compare QAT with BF16, direct PTQ, and matched recovery. An observed one-point tolerance is descriptive on this small development panel."
+}

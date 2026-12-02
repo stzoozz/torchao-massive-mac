@@ -1,0 +1,69 @@
+"""Counterbalanced fresh Work-dev comparison, run using the native PyTorch environment."""
+import hashlib
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+from benchmark import ROOT, percentile, raw_jsonl
+
+ARMS = ("bf16", "control", "int4", "qat")
+
+
+def merge(arm, block_root, out):
+    summaries = []
+    records = []
+    for index in range(4):
+        folder = block_root / f"block{index}-{arm}"
+        s = json.loads((folder/"summary.json").read_text())
+        rows = raw_jsonl(folder/"requests.jsonl")
+        if s["offset"] != 64+24*index or len(rows)!=24:
+            raise ValueError("Invalid confirmatory block")
+        summaries.append(s)
+        records.extend(rows)
+    ids = [r["id"] for r in records]
+    if len(set(ids)) != 96:
+        raise ValueError("Confirmation IDs repeat")
+    for field in ("packages","mode","overlay_sha256","weight_bytes","packed_linear_count"):
+        if any(s.get(field)!=summaries[0].get(field) for s in summaries):
+            raise ValueError(f"Inconsistent {field} across blocks")
+    summary = dict(summaries[0])
+    summary.update(samples=96,offset=64,warmup=sum(s["warmup"] for s in summaries),
+                   block_size=24,blocks=4,load_s=sum(s["load_s"] for s in summaries),
+                   panel_sha256=hashlib.sha256("\n".join(ids).encode()).hexdigest(),
+                   process_lifetime_peak_rss_bytes=max(s["process_lifetime_peak_rss_bytes"] for s in summaries))
+    for field in ("exact","intent_correct","schema_valid","eos","output_tokens"):
+        summary[field] = sum(s[field] for s in summaries)
+    times = [r["latency_ms"] for r in records]
+    summary.update(p50_ms=percentile(times,50),p95_ms=percentile(times,95),mean_ms=sum(times)/len(times))
+    out.mkdir(parents=True,exist_ok=True)
+    (out/"requests.jsonl").write_text("".join(json.dumps(r,ensure_ascii=False)+"\n" for r in records))
+    (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+
+
+def main():
+    result = ROOT/"results"
+    blocks = result/"confirmation-blocks"
+    for i in range(4):
+        for arm in ARMS[i:]+ARMS[:i]:
+            target = blocks/f"block{i}-{arm}"
+            if (target/"summary.json").exists():
+                continue
+            if target.exists():
+                # Keep incomplete raw observations, then retime the entire block.
+                backup = ROOT / ".cache" / "interrupted-confirmation"
+                backup.mkdir(parents=True, exist_ok=True)
+                target.rename(backup / f"{target.name}-{time.time_ns()}")
+            cmd=[sys.executable,"-u",str(ROOT/"benchmark.py"),"--backend","torch","--mode",
+                 arm if arm in {"bf16","int4"} else "int4","--offset",str(64+24*i),"--count","24",
+                 "--out",str(target)]
+            if arm in {"control","qat"}:
+                cmd+=["--overlay",str(ROOT/"assets"/"torch-recovery48"/f"{arm}.safetensors")]
+            print(f"Confirmation block {i+1}/4, {arm}",flush=True)
+            subprocess.run(cmd,check=True)
+    for arm in ARMS:
+        merge(arm,blocks,result/f"torch-{arm}-confirm96")
+
+
+if __name__=="__main__":
+    main()

@@ -1,0 +1,87 @@
+"""Build readable measurements and paired diagnostics from complete local runs."""
+import json
+from pathlib import Path
+from statistics import mean
+
+from analyze_outputs import analyze
+from compare_runs import compare, load_run
+
+ROOT = Path(__file__).resolve().parent
+RESULTS = ROOT / "results"
+
+
+def generate():
+    dirs = sorted(p.parent for p in RESULTS.glob("*/summary.json"))
+    runs = {d.name:load_run(d)[0] for d in dirs}
+    diagnostic = {d.name:analyze(d) for d in dirs}
+    for d in dirs:
+        (d/"format_diagnostics.json").write_text(json.dumps(diagnostic[d.name],indent=2)+"\n")
+    lines = ["# Apple M4 measurements", "",
+             "Batch and concurrency are one. Real request latency includes prompt formatting, tokenization, prefill, decode to EOS or 192 tokens, and text decoding. GB is decimal. Peak active Metal allocation is available for MLX. The exploratory panel uses four warm-ups and one measured pass per arm. Confirmation rotates arm order across four 24-request blocks, each with four separate warm-ups per arm.", ""]
+    for panel in ("dev64", "confirm96"):
+        names = [f"{b}-{m}-{panel}" for b in ("torch","mlx")
+                 for m in ("bf16","int4","int4-mlp","sensitive","control","qat")]
+        names = [n for n in names if n in runs]
+        if not names:
+            continue
+        n = runs[names[0]]["samples"]
+        lines += [f"## {n} {'exploratory' if panel=='dev64' else 'confirmation'} Work-dev requests","",
+                  "| Run | Strict exact | Valid schema | Correct intent¹ | Packed linears | Model GB | Metal peak GB | P50 ms | P95 ms | Mean output tokens |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        for name in names:
+            s = runs[name]
+            assert s["samples"]==n
+            d = diagnostic[name]
+            peak = f'{s["peak_device_bytes"]/1e9:.2f}' if s["peak_device_bytes"] is not None else "—"
+            lines += [f'| [{name}](results/{name}/summary.json) | {s["exact"]}/{n} | {s["schema_valid"]}/{n} | '
+                      f'{d["intent_correct_ignoring_schema"]}/{n} | {s["packed_linear_count"]} | {s["weight_bytes"]/1e9:.3f} | '
+                      f'{peak} | {s["p50_ms"]:.0f} | {s["p95_ms"]:.0f} | {s["output_tokens"]/n:.1f} |']
+        lines += ["","¹ Diagnostic intent accuracy reads the label independently of whether the slots field has a valid shape. The strict score requires correct intent and every slot in a valid JSON schema.","",
+                  "| Paired comparison | Regained | Lost | Difference, pp | Exploratory paired bootstrap 95% interval, pp | P95 speed ratio² |",
+                  "|---|---:|---:|---:|---:|---:|"]
+        comparisons = {}
+        for name in names:
+            b,m = name.split("-",1)[0],name.split("-",1)[1].removesuffix("-"+panel)
+            if m=="bf16": continue
+            refs = ["bf16"] if m not in {"control","qat"} else ["bf16","int4"] + (["control"] if m=="qat" else [])
+            for ref in refs:
+                other = f"{b}-{ref}-{panel}"
+                if other not in names: continue
+                c = compare(RESULTS/other, RESULTS/name)
+                comparisons[other+"__"+name] = c
+                lo,hi = c["paired_bootstrap_95pct_pp"]
+                lines += [f'| {b} {ref} → {m} | {c["regained"]} | {c["lost"]} | {c["joint_accuracy_change_pp"]:+.2f} | [{lo:+.2f}, {hi:+.2f}] | {c["p95_speedup"]:.2f}× |']
+        (RESULTS/f"paired-{panel}.json").write_text(json.dumps(comparisons,indent=2,ensure_ascii=False)+"\n")
+        lines += ["","² Reference P95 divided by candidate P95. Values above one indicate lower candidate latency.",""]
+    fixed = sorted(RESULTS.glob("*-fixed32.json"))
+    if fixed:
+        lines+=["## Fixed 32-token timing diagnostic","",
+                "Each run repeats the same 12 tokenized prompts twice, in forward and reverse order. An unreachable EOS ID forces equal generation lengths. Each cell reports one block median in milliseconds, excluding tokenization and text decoding.","",
+                "| Backend | Precision | Forward | Reverse |","|---|---|---:|---:|"]
+        for p in fixed:
+            r=json.loads(p.read_text())
+            a,b=r["block_p50_ms"]
+            lines += [f'| {r["backend"]} | {r["mode"]} | {a:.0f} | {b:.0f} |']
+        lines.append("")
+    training = sorted(RESULTS.glob("*-recovery-training.json"))
+    if training:
+        lines+=["## Recovery budget","",
+                "Both arms optimize answer-token cross-entropy on the same training utterances. The control updates the final MLP output projection in BF16 and packs it afterward. QAT uses a packed INT4 forward and a straight-through gradient on that projection. The remaining 195 decoder projections stay frozen and packed.","",
+                "| Backend | Steps per arm | Examples | Task tokens per arm | Supervised tokens per arm | Trainable parameters |","|---|---:|---:|---:|---:|---:|"]
+        for p in training:
+            r=json.loads(p.read_text()); arm=r["arms"][0]
+            lines += [f'| [{p.name.split("-")[0]}](results/{p.name}) | {len(arm["answer_cross_entropy_before_each_update"])} | {len(r.get("examples",r.get("training_records_in_order")))} | {r["student_nonpadding_task_tokens_per_arm"]:,} | {r["supervised_answer_tokens_per_arm"]:,} | {arm["trainable_parameters"]:,} |']
+        lines+=["", "| Backend | Training forward | First pass answer CE | Second pass answer CE | Train and export, seconds |", "|---|---|---:|---:|---:|"]
+        for p in training:
+            r=json.loads(p.read_text())
+            for arm in r["arms"]:
+                losses=arm["answer_cross_entropy_before_each_update"]
+                half=len(losses)//2
+                assert half==len(r.get("examples",r.get("training_records_in_order")))
+                lines += [f'| {p.name.split("-")[0]} | {arm["arm"]} | {mean(losses[:half]):.3f} | {mean(losses[half:]):.3f} | {arm["train_and_export_seconds"]:.1f} |']
+        lines.append("")
+    (ROOT/"RESULTS.md").write_text("\n".join(lines)+"\n")
+
+
+if __name__=="__main__":
+    generate()
