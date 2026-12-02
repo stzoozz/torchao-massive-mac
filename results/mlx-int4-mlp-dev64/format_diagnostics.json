@@ -4,6 +4,16 @@
   "raw_parseable_json": 64,
   "strict_schema_valid": 64,
   "joint_exact_match": 5,
+  "joint_exact_by_gold_slot_presence": {
+    "no_gold_slots": {
+      "requests": 21,
+      "strict_exact": 1
+    },
+    "one_or_more_gold_slots": {
+      "requests": 43,
+      "strict_exact": 4
+    }
+  },
   "intent_field_readable_ignoring_schema": 64,
   "intent_correct_ignoring_schema": 33,
   "intent_correct_without_valid_schema": 0,

@@ -18,14 +18,23 @@ def generate():
         (d/"format_diagnostics.json").write_text(json.dumps(diagnostic[d.name],indent=2)+"\n")
     lines = ["# Apple M4 measurements", "",
              "Batch and concurrency are one. Real request latency includes prompt formatting, tokenization, prefill, decode to EOS or 192 tokens, and text decoding. GB is decimal. Peak active Metal allocation is available for MLX. The exploratory panel uses four warm-ups and one measured pass per arm. Confirmation rotates arm order across four 24-request blocks, each with four separate warm-ups per arm.", ""]
-    for panel in ("dev64", "confirm96"):
+    for panel in ("dev64", "confirm96", "confirm72", "confirm48", "confirm24"):
         names = [f"{b}-{m}-{panel}" for b in ("torch","mlx")
                  for m in ("bf16","int4","int4-mlp","sensitive","control","qat")]
         names = [n for n in names if n in runs]
+        if panel not in {"dev64", "confirm96"}:
+            names = [name for name in names if not any(
+                name.removesuffix(panel) + f"confirm{size}" in runs
+                for size in (48, 72, 96) if size > int(panel.removeprefix("confirm"))
+            )]
         if not names:
             continue
         n = runs[names[0]]["samples"]
-        lines += [f"## {n} {'exploratory' if panel=='dev64' else 'confirmation'} Work-dev requests","",
+        label = {"dev64":"exploratory", "confirm96":"confirmation"}.get(panel, "preliminary confirmation")
+        lines += [f"## {n} {label} Work-dev requests",""]
+        if label == "preliminary confirmation":
+            lines += ["This is a prefix of the planned 96 requests. All four arms finished these requests. The remaining rotations are incomplete.",""]
+        lines += [
                   "| Run | Strict exact | Valid schema | Correct intent¹ | Packed linears | Model GB | Metal peak GB | P50 ms | P95 ms | Mean output tokens |",
                   "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
         for name in names:
@@ -37,8 +46,8 @@ def generate():
                       f'{d["intent_correct_ignoring_schema"]}/{n} | {s["packed_linear_count"]} | {s["weight_bytes"]/1e9:.3f} | '
                       f'{peak} | {s["p50_ms"]:.0f} | {s["p95_ms"]:.0f} | {s["output_tokens"]/n:.1f} |']
         lines += ["","¹ Diagnostic intent accuracy reads the label independently of whether the slots field has a valid shape. The strict score requires correct intent and every slot in a valid JSON schema.","",
-                  "| Paired comparison | Regained | Lost | Difference, pp | Exploratory paired bootstrap 95% interval, pp | P95 speed ratio² |",
-                  "|---|---:|---:|---:|---:|---:|"]
+                  "| Paired comparison | Regained | Lost | Difference, pp | Paired bootstrap 95% interval, pp | P95 speed ratio² | Paired request 95% interval for ratio |",
+                  "|---|---:|---:|---:|---:|---:|---:|"]
         comparisons = {}
         for name in names:
             b,m = name.split("-",1)[0],name.split("-",1)[1].removesuffix("-"+panel)
@@ -50,9 +59,10 @@ def generate():
                 c = compare(RESULTS/other, RESULTS/name)
                 comparisons[other+"__"+name] = c
                 lo,hi = c["paired_bootstrap_95pct_pp"]
-                lines += [f'| {b} {ref} → {m} | {c["regained"]} | {c["lost"]} | {c["joint_accuracy_change_pp"]:+.2f} | [{lo:+.2f}, {hi:+.2f}] | {c["p95_speedup"]:.2f}× |']
+                slo,shi = c["paired_request_bootstrap_p95_speedup_95pct"]
+                lines += [f'| {b} {ref} → {m} | {c["regained"]} | {c["lost"]} | {c["joint_accuracy_change_pp"]:+.2f} | [{lo:+.2f}, {hi:+.2f}] | {c["p95_speedup"]:.2f}× | [{slo:.2f}, {shi:.2f}] |']
         (RESULTS/f"paired-{panel}.json").write_text(json.dumps(comparisons,indent=2,ensure_ascii=False)+"\n")
-        lines += ["","² Reference P95 divided by candidate P95. Values above one indicate lower candidate latency.",""]
+        lines += ["","² Reference P95 divided by candidate P95. Values above one indicate lower candidate latency. Intervals describe request-sampling uncertainty on this machine. The timing bootstrap pairs requests within each observed block and does not capture repeat-run, power-state or device variance. When no strict outcomes change, the accuracy bootstrap gives a degenerate interval and cannot establish population equivalence.",""]
     fixed = sorted(RESULTS.glob("*-fixed32.json"))
     if fixed:
         lines+=["## Fixed 32-token timing diagnostic","",

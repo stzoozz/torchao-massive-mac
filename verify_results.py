@@ -72,11 +72,23 @@ def main():
         s=json.loads(mask.read_text())
         if not set(s['training_ids']).issubset(train) or len(set(s['keep_groups']))!=8 or len(s['rankings'])!=56:
             raise ValueError("Invalid calibration")
-    for p in output.glob("*-fixed32.json"):
-        b=json.loads(p.read_text())["blocks"]
-        if [r['id'] for r in b[0]] != list(reversed([r['id'] for r in b[1]])) or any(r['generated_tokens']!=32 for block in b for r in block):
+    fixed_checks = []
+    for p in sorted(output.glob("*-fixed32.json")):
+        s = json.loads(p.read_text())
+        b = s["blocks"]
+        if len(b) != 2 or not b[0]:
+            raise ValueError(f"Missing timing blocks in {p}")
+        original_ids = [r["id"] for r in b[0]]
+        if (original_ids != [r["id"] for r in reversed(b[1])]
+                or len(set(original_ids)) != len(original_ids)
+                or any(r['generated_tokens'] != 32 or r['ms'] <= 0 for block in b for r in block)):
             raise ValueError(f"Invalid 32-token timing blocks in {p}")
+        for pct in (50, 95):
+            if [percentile([r["ms"] for r in block], pct) for block in b] != s[f"block_p{pct}_ms"]:
+                raise ValueError(f"Incorrect P{pct} in {p}")
+        fixed_checks.append(p.name)
     print(json.dumps({"verified_inference_runs":runs, "verified_overlay_pairs":sorted(recoveries),
+                      "verified_fixed_length_timings": fixed_checks,
                       "unique_records_in_semantic_runs":len({r['id'] for name in runs for r in raw_jsonl(output/name/'requests.jsonl')})},indent=2))
 
 

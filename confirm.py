@@ -10,10 +10,12 @@ from benchmark import ROOT, percentile, raw_jsonl
 ARMS = ("bf16", "control", "int4", "qat")
 
 
-def merge(arm, block_root, out):
+def merge(arm, block_root, out, block_count=4):
+    if not 1 <= block_count <= 4:
+        raise ValueError("Expected one to four complete confirmation blocks")
     summaries = []
     records = []
-    for index in range(4):
+    for index in range(block_count):
         folder = block_root / f"block{index}-{arm}"
         s = json.loads((folder/"summary.json").read_text())
         rows = raw_jsonl(folder/"requests.jsonl")
@@ -22,16 +24,17 @@ def merge(arm, block_root, out):
         summaries.append(s)
         records.extend(rows)
     ids = [r["id"] for r in records]
-    if len(set(ids)) != 96:
+    if len(set(ids)) != 24 * block_count:
         raise ValueError("Confirmation IDs repeat")
     for field in ("packages","mode","overlay_sha256","weight_bytes","packed_linear_count"):
         if any(s.get(field)!=summaries[0].get(field) for s in summaries):
             raise ValueError(f"Inconsistent {field} across blocks")
     summary = dict(summaries[0])
-    summary.update(samples=96,offset=64,warmup=sum(s["warmup"] for s in summaries),
-                   block_size=24,blocks=4,load_s=sum(s["load_s"] for s in summaries),
+    summary.update(samples=len(ids),offset=64,warmup=sum(s["warmup"] for s in summaries),
+                   block_size=24,blocks=block_count,load_s=sum(s["load_s"] for s in summaries),
                    panel_sha256=hashlib.sha256("\n".join(ids).encode()).hexdigest(),
                    process_lifetime_peak_rss_bytes=max(s["process_lifetime_peak_rss_bytes"] for s in summaries))
+    summary["power_source_end"] = summaries[-1].get("power_source_end")
     peaks = [s["peak_device_bytes"] for s in summaries if s["peak_device_bytes"] is not None]
     summary["peak_device_bytes"] = max(peaks) if peaks else None
     for field in ("exact","intent_correct","schema_valid","eos","output_tokens"):
@@ -68,9 +71,30 @@ def run_backend(backend):
         merge(arm,blocks,result/f"{backend}-{arm}-confirm96")
 
 
+def summarize_completed(backend):
+    result = ROOT / "results"
+    blocks = result / "confirmation-blocks" / backend
+    count = 0
+    for i in range(4):
+        if not all((blocks / f"block{i}-{arm}" / "summary.json").is_file() for arm in ARMS):
+            break
+        count += 1
+    if not count:
+        raise SystemExit(f"No fully paired confirmation blocks for {backend}")
+    for arm in ARMS:
+        merge(arm, blocks, result / f"{backend}-{arm}-confirm{24*count}", count)
+    print(f"{backend}: merged {count}/4 complete blocks ({24*count} paired requests)")
+
+
 if __name__=="__main__":
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--backend", choices=("both","mlx","torch"), default="both")
-    choice=ap.parse_args().backend
+    ap.add_argument("--summarize-completed", action="store_true",
+                    help="Summarize the longest prefix of fully paired blocks without running inference")
+    args=ap.parse_args()
+    choice=args.backend
     for backend in (("mlx","torch") if choice=="both" else (choice,)):
-        run_backend(backend)
+        if args.summarize_completed:
+            summarize_completed(backend)
+        else:
+            run_backend(backend)

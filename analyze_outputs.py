@@ -74,12 +74,17 @@ def analyze(directory):
 
     if (joint, schema_valid) != (summary["exact"], summary["schema_valid"]):
         raise ValueError(f"Raw-output recomputation disagrees with official scorer in {directory}")
+    by_slots = {}
+    for has_slots, group in ((False, "no_gold_slots"), (True, "one_or_more_gold_slots")):
+        subset = [row for row in rows if bool(row["gold_slots"]) == has_slots]
+        by_slots[group] = {"requests": len(subset), "strict_exact": sum(row["exact"] for row in subset)}
     return {
         "run": directory.name,
         "samples": len(rows),
         "raw_parseable_json": json_parseable,
         "strict_schema_valid": schema_valid,
         "joint_exact_match": joint,
+        "joint_exact_by_gold_slot_presence": by_slots,
         "intent_field_readable_ignoring_schema": readable_intent,
         "intent_correct_ignoring_schema": correct_intent,
         "intent_correct_without_valid_schema": correct_intent - correct_intent_with_valid_schema,

@@ -19,24 +19,24 @@ Batch and concurrency are one. Real request latency includes prompt formatting, 
 
 ¹ Diagnostic intent accuracy reads the label independently of whether the slots field has a valid shape. The strict score requires correct intent and every slot in a valid JSON schema.
 
-| Paired comparison | Regained | Lost | Difference, pp | Exploratory paired bootstrap 95% interval, pp | P95 speed ratio² |
-|---|---:|---:|---:|---:|---:|
-| torch bf16 → int4 | 1 | 8 | -10.94 | [-20.31, -3.12] | 0.16× |
-| torch bf16 → int4-mlp | 0 | 7 | -10.94 | [-18.75, -4.69] | 0.23× |
-| torch bf16 → control | 3 | 7 | -6.25 | [-15.62, +3.12] | 0.51× |
-| torch int4 → control | 6 | 3 | +4.69 | [-4.69, +14.06] | 3.18× |
-| torch bf16 → qat | 3 | 7 | -6.25 | [-15.62, +3.12] | 0.49× |
-| torch int4 → qat | 6 | 3 | +4.69 | [-4.69, +14.06] | 3.05× |
-| torch control → qat | 0 | 0 | +0.00 | [+0.00, +0.00] | 0.96× |
-| mlx bf16 → int4 | 0 | 8 | -12.50 | [-20.31, -4.69] | 0.43× |
-| mlx bf16 → int4-mlp | 3 | 8 | -7.81 | [-18.75, +1.56] | 0.61× |
-| mlx bf16 → control | 3 | 3 | +0.00 | [-7.81, +7.81] | 0.90× |
-| mlx int4 → control | 8 | 0 | +12.50 | [+4.69, +20.31] | 2.10× |
-| mlx bf16 → qat | 4 | 3 | +1.56 | [-6.25, +9.38] | 1.23× |
-| mlx int4 → qat | 10 | 1 | +14.06 | [+4.69, +23.44] | 2.88× |
-| mlx control → qat | 2 | 1 | +1.56 | [-3.12, +6.25] | 1.37× |
+| Paired comparison | Regained | Lost | Difference, pp | Paired bootstrap 95% interval, pp | P95 speed ratio² | Paired request 95% interval for ratio |
+|---|---:|---:|---:|---:|---:|---:|
+| torch bf16 → int4 | 1 | 8 | -10.94 | [-20.31, -3.12] | 0.16× | [0.12, 0.62] |
+| torch bf16 → int4-mlp | 0 | 7 | -10.94 | [-18.75, -4.69] | 0.23× | [0.15, 0.77] |
+| torch bf16 → control | 3 | 7 | -6.25 | [-15.62, +3.12] | 0.51× | [0.39, 1.36] |
+| torch int4 → control | 6 | 3 | +4.69 | [-4.69, +14.06] | 3.18× | [2.00, 3.36] |
+| torch bf16 → qat | 3 | 7 | -6.25 | [-15.62, +3.12] | 0.49× | [0.35, 1.30] |
+| torch int4 → qat | 6 | 3 | +4.69 | [-4.69, +14.06] | 3.05× | [1.89, 3.23] |
+| torch control → qat | 0 | 0 | +0.00 | [+0.00, +0.00] | 0.96× | [0.90, 0.97] |
+| mlx bf16 → int4 | 0 | 8 | -12.50 | [-20.31, -4.69] | 0.43× | [0.30, 2.25] |
+| mlx bf16 → int4-mlp | 3 | 8 | -7.81 | [-18.75, +1.56] | 0.61× | [0.40, 1.48] |
+| mlx bf16 → control | 3 | 3 | +0.00 | [-7.81, +7.81] | 0.90× | [0.30, 2.40] |
+| mlx int4 → control | 8 | 0 | +12.50 | [+4.69, +20.31] | 2.10× | [0.40, 2.95] |
+| mlx bf16 → qat | 4 | 3 | +1.56 | [-6.25, +9.38] | 1.23× | [0.82, 2.96] |
+| mlx int4 → qat | 10 | 1 | +14.06 | [+4.69, +23.44] | 2.88× | [1.09, 3.20] |
+| mlx control → qat | 2 | 1 | +1.56 | [-3.12, +6.25] | 1.37× | [1.03, 2.80] |
 
-² Reference P95 divided by candidate P95. Values above one indicate lower candidate latency.
+² Reference P95 divided by candidate P95. Values above one indicate lower candidate latency. Intervals describe request-sampling uncertainty on this machine. The timing bootstrap pairs requests within each observed block and does not capture repeat-run, power-state or device variance. When no strict outcomes change, the accuracy bootstrap gives a degenerate interval and cannot establish population equivalence.
 
 ## Recovery budget
 

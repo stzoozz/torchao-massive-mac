@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import random
 from statistics import mean, median
+from math import ceil
 
 from semantic_score import parse_json, require_keys, semantic_value
 
@@ -45,12 +46,26 @@ def compare(left, right):
     gain,loss = changes.count(1),changes.count(-1)
     rng = random.Random(17)
     boot = sorted(100*mean(rng.choices(changes,k=len(changes))) for _ in range(4000))
+    # Keep a request paired across both arms and retain the size of each timing block.
+    group_size = a.get("block_size", len(ar))
+    if group_size != b.get("block_size", len(br)) or len(ar) % group_size:
+        raise ValueError("Inconsistent timing blocks")
+    paired_ms = [(x["latency_ms"], y["latency_ms"]) for x, y in zip(ar, br)]
+    blocks = [paired_ms[i:i + group_size] for i in range(0, len(ar), group_size)]
+    p95_index = ceil(len(ar)*0.95) - 1
+    speed_ratios = []
+    for _ in range(4000):
+        timing_sample = [pair for block in blocks for pair in rng.choices(block, k=group_size)]
+        ref_times, candidate_times = zip(*timing_sample)
+        speed_ratios.append(sorted(ref_times)[p95_index] / sorted(candidate_times)[p95_index])
+    speed_ratios.sort()
     return {
         "reference":left.name,"candidate":right.name,"n":len(changes),
         "joint_accuracy_change_pp":100*mean(changes),"regained":gain,"lost":loss,
         "paired_bootstrap_95pct_pp":[boot[99],boot[3899]],
         "reference_slots":slot_stats(ar),"candidate_slots":slot_stats(br),
         "p95_speedup":a["p95_ms"]/b["p95_ms"],
+        "paired_request_bootstrap_p95_speedup_95pct":[speed_ratios[99],speed_ratios[3899]],
         "weight_reduction_pct":100*(1-b["weight_bytes"]/a["weight_bytes"]),
         "median_paired_latency_ratio":median(x["latency_ms"]/y["latency_ms"] for x,y in zip(ar,br)),
         "examples_changed":[{"text":x["text"],"gold":{"intent":x["gold_intent"],"slots":x["gold_slots"]},

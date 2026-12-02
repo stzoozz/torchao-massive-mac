@@ -17,6 +17,8 @@ def main():
     args=ap.parse_args()
     if args.out.exists():
         raise SystemExit(f"Output already exists: {args.out}")
+    if args.count < 1:
+        ap.error("--count must be positive")
     if args.backend=="torch":
         from torch_backend import Backend
     else:
@@ -25,6 +27,8 @@ def main():
     rows={r["id"]:r for r in raw_jsonl(DATA/"validation.jsonl")}
     prompt=Prompt(CHECKPOINT,json.loads((DATA/"ontology.json").read_text()))
     order=stable_order(rows,"local-m4/fixed-decode/v1")
+    if args.count > len(order)-3:
+        ap.error("Panel would overlap the three warm-up requests")
     # An impossible positive stopping ID requires exactly 32 generated tokens.
     # There is no semantic score for this diagnostic.
     stop={2**30}
@@ -45,6 +49,7 @@ def main():
     result={"backend":args.backend,"mode":args.mode,"timing":"token IDs to decoded token IDs, 32 steps",
             "block_p50_ms":[percentile([r["ms"] for r in b],50) for b in blocks],
             "block_p95_ms":[percentile([r["ms"] for r in b],95) for b in blocks],"blocks":blocks}
+    args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result,indent=2)+"\n")
     print(args.backend,args.mode,result["block_p50_ms"],flush=True)
 

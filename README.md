@@ -2,7 +2,7 @@
 
 This local experiment measures how 4-bit weights change the size, accuracy and request latency of Qwen3-1.7B on short English instructions. It compares native torchao on the PyTorch Metal backend (MPS) with Apple MLX, then evaluates mixed precision and small supervised recovery runs. The implementation and runs were carried out locally with Codex using public Amazon MASSIVE data.
 
-Read the [measured results](RESULTS.md). Each measured directory in [results](results) contains the measurements for individual requests, the model footprint, the exact software versions and the evaluated sample-panel hash.
+Read the [Chinese experiment report](REPORT.zh-CN.md) or the [measured results](RESULTS.md). Each measured directory in [results](results) contains the measurements for individual requests, the model footprint, the exact software versions and the evaluated sample-panel hash.
 
 ## Environment and data
 

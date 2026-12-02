@@ -1,0 +1,20 @@
+{
+  "verified_inference_runs": {
+    "mlx-bf16-dev64": 64,
+    "mlx-control-dev64": 64,
+    "mlx-int4-dev64": 64,
+    "mlx-int4-mlp-dev64": 64,
+    "mlx-qat-dev64": 64,
+    "torch-bf16-dev64": 64,
+    "torch-control-dev64": 64,
+    "torch-int4-dev64": 64,
+    "torch-int4-mlp-dev64": 64,
+    "torch-qat-dev64": 64
+  },
+  "verified_overlay_pairs": [
+    "mlx",
+    "torch"
+  ],
+  "verified_fixed_length_timings": [],
+  "unique_records_in_semantic_runs": 64
+}
