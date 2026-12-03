@@ -1,0 +1,59 @@
+{
+  "backend": "mlx",
+  "inference_path": "last-position-head-v1",
+  "mode": "w4-emb4",
+  "split": "validation",
+  "seed": "local-m4/snips-work-dev/v1",
+  "offset": 16,
+  "checkpoint": "snips-bf16-lora1536",
+  "checkpoint_files_sha256": {
+    "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+    "model.safetensors": "9a51e27ef16307bbd7dabc0a7d0aab9006c6793eaade3e4a7c80c09bfddf0613"
+  },
+  "tokenizer_files_sha256": {
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+  },
+  "data_sha256": "1216baf07a6e8eca019545946e2e3a3bd90dfeef178179989978fcc1b726997c",
+  "ontology_sha256": "28ed772bf5c2a19b8dfc91cd92bafc5e1f0cb7d91fe0ec185fb7b8e7be1856c1",
+  "overlay": null,
+  "overlay_sha256": null,
+  "load_s": 0.20808549999492243,
+  "group_size": 128,
+  "packed_bit_counts": {
+    "4": 196
+  },
+  "embedding_bits": 4,
+  "embedding_group_size": 128,
+  "embedding_weight_bytes": 165306368,
+  "shared_embedding_output_head": true,
+  "samples": 16,
+  "warmup": 3,
+  "max_new_tokens": 192,
+  "packages": {
+    "mlx": "0.32.5",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.25.1",
+    "tokenizers": "0.23.3"
+  },
+  "platform": "macOS-15.7.4-arm64-arm-64bit",
+  "power_source_start": "Now drawing from 'AC Power'",
+  "power_source_end": "Now drawing from 'AC Power'",
+  "weight_bytes": 914237440,
+  "packed_linear_count": 196,
+  "peak_device_bytes": 1337477420,
+  "memory_method": "MLX Metal peak active memory after warmup",
+  "process_lifetime_peak_rss_bytes": 1609744384,
+  "panel_sha256": "b2865156d9f51c4d5f77c05343078d53acba2e9bdf1e2bf392f71b97c97e5552",
+  "exact": 6,
+  "intent_correct": 16,
+  "schema_valid": 16,
+  "eos": 16,
+  "output_tokens": 552,
+  "with_slots": 16,
+  "exact_with_slots": 6,
+  "p50_ms": 825.9833750198595,
+  "p95_ms": 938.5018750326708,
+  "mean_ms": 817.2044947532413
+}

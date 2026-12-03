@@ -1,0 +1,39 @@
+{
+  "measurement": "batched quality screen",
+  "backend": "mlx",
+  "mode": "w4",
+  "inference_path": "last-position-head-v1",
+  "samples": 208,
+  "batch_size": 8,
+  "offset": 288,
+  "seed": "local-m4/work-dev/v1",
+  "max_new_tokens": 192,
+  "panel_sha256": "d98818e28e9e668dabb88bde0ae6cf23bc95b1fdeeb40be6f17cdc472c3ad6a1",
+  "data_sha256": "2cf40768fd52af664915b90bf0995503a9be9aa1603a7e5a7635f663b68e2e5f",
+  "ontology_sha256": "2f07100252a1f4b5f91cf7e3aa163af5e8680af4d849e24751300462afba6b75",
+  "tokenizer_files_sha256": {
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+  },
+  "checkpoint": "massive-bf16-lora6144",
+  "checkpoint_files_sha256": {
+    "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+    "model.safetensors": "3633c76746c83681a35a01e9629fcc835816a9107a94482bd54e830af86bc79b"
+  },
+  "overlay_sha256": "7ad57a121434165d634d393fed91fe5fea76de9229bb716e08729faf7901d95f",
+  "weight_bytes": 1371260928,
+  "packed_bit_counts": {
+    "4": 196
+  },
+  "with_slots": 146,
+  "exact_with_slots": 43,
+  "eos": 208,
+  "wall_seconds": 181.87371458404232,
+  "requests_per_second": 1.1436506945256508,
+  "exact": 83,
+  "intent_correct": 160,
+  "schema_valid": 208,
+  "input_tokens": 103829,
+  "output_tokens": 3628
+}

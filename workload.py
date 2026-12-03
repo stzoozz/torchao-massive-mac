@@ -3,6 +3,9 @@ from hashlib import sha256
 import json
 
 
+PRECISION_INFERENCE_PATH = "last-position-head-v1"
+
+
 def messages_for(utterance, ontology):
     instructions = (
         'Parse the user utterance into a single JSON object with the keys '

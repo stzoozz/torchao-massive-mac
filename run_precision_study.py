@@ -1,12 +1,13 @@
 """Run paired Apple GPU precision trials, rotating their order across disjoint blocks."""
 import argparse
+import fcntl
 import json
 from pathlib import Path
 import subprocess
 import sys
 import time
 
-from workload import stable_order
+from workload import PRECISION_INFERENCE_PATH, stable_order
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
@@ -37,6 +38,7 @@ STRONG_ARMS = {
     for name, (ckpt, mode, overlay) in MASSIVE_ARMS.items()
     if name not in {"adapted-w4-emb8"}
 }
+STRONG_ARMS["adapted-selected"] = (STRONG, "w4-selected-w8", None)
 SNIPS_ADAPTED_ARMS = {
     f"adapted-{mode}": (SNIPS_FUSED, mode, None) for mode in ("bf16", "w8", "w4", "w4-emb4")
 }
@@ -67,11 +69,17 @@ def run(study, only_arms=(), only_blocks=()):
                 continue
             target = OUT / study / "blocks" / f"{block}-{arm}"
             expected = ordered[offset:offset+count]
+            checkpoint, mode, overlay = arms[arm]
             def verify():
                 summary = json.loads((target / "summary.json").read_text())
                 rows = [json.loads(line) for line in (target / "requests.jsonl").read_text().splitlines()]
                 if summary["samples"] != count or [row["id"] for row in rows] != expected:
                     raise ValueError(f"Incorrect IDs in {target}")
+                fields = {"mode": mode, "inference_path": PRECISION_INFERENCE_PATH,
+                          "checkpoint": checkpoint.name, "offset": offset, "seed": seed,
+                          "overlay": overlay.name if overlay else None}
+                if any(summary.get(key) != value for key, value in fields.items()):
+                    raise ValueError(f"Saved block setup differs from the requested trial in {target}")
             if (target / "summary.json").exists():
                 verify()
                 continue
@@ -79,7 +87,6 @@ def run(study, only_arms=(), only_blocks=()):
                 backup = ROOT / ".cache" / "interrupted-precision-study"
                 backup.mkdir(parents=True, exist_ok=True)
                 target.rename(backup / f"{study}-{target.name}-{time.time_ns()}")
-            checkpoint, mode, overlay = arms[arm]
             cmd = [sys.executable, "-u", str(ROOT / "adapted_benchmark.py"),
                    "--checkpoint", str(checkpoint), "--tokenizer", str(ORIGINAL),
                    "--data", str(data), "--mode", mode, "--seed", seed,
@@ -87,6 +94,8 @@ def run(study, only_arms=(), only_blocks=()):
                    "--out", str(target)]
             if overlay is not None:
                 cmd.extend(["--overlay", str(overlay)])
+            if mode == "w4-selected-w8" and not (OUT / "strong-mixed-mask.json").exists():
+                subprocess.run([sys.executable, "-u", str(ROOT / "calibrate_mlx_groups.py")], check=True)
             print(f"{study} block {block + 1}/{blocks}, {arm}", flush=True)
             subprocess.run(cmd, check=True)
             verify()
@@ -98,4 +107,8 @@ if __name__ == "__main__":
     parser.add_argument("--arms", nargs="+", help="Evaluate a subset, preserving its prescribed order")
     parser.add_argument("--blocks", nargs="+", type=int, help="Evaluate a subset of zero-based blocks")
     args = parser.parse_args()
-    run(args.study, args.arms or (), args.blocks or ())
+    lock_dir = ROOT / ".cache" / "precision-locks"
+    lock_dir.mkdir(parents=True, exist_ok=True)
+    with (lock_dir / f"{args.study}.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        run(args.study, args.arms or (), args.blocks or ())

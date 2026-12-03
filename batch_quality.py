@@ -8,16 +8,9 @@ from time import perf_counter
 import mlx.core as mx
 from mlx_lm.models.cache import BatchKVCache
 
-from adapted_benchmark import AdaptedBackend, MODES, checkpoint_files, file_digest
+from adapted_benchmark import AdaptedBackend, MODES, SELECTED_MODE, checkpoint_files, file_digest, last_logits
 from benchmark import DATA, MAX_TOKENS, Prompt, raw_jsonl, scored
-from workload import stable_order
-
-
-def last_logits(model, ids, caches):
-    # During prefill only the final query predicts a token. Avoid allocating
-    # a batch-by-prompt-length-by-vocabulary array for the shared LM head.
-    hidden = model.model(ids, cache=caches)[:, -1:, :]
-    return model.model.embed_tokens.as_linear(hidden)[:, 0, :]
+from workload import PRECISION_INFERENCE_PATH, stable_order
 
 
 def generate_batch(model, prompts, eos_ids, max_tokens=MAX_TOKENS):
@@ -30,8 +23,12 @@ def generate_batch(model, prompts, eos_ids, max_tokens=MAX_TOKENS):
     pads = [width-len(p) for p in prompts]
     tokens = mx.array([[0]*pad+p for pad, p in zip(pads, prompts)], dtype=mx.int32)
     caches = [BatchKVCache(pads) for _ in model.layers]
-    generated = [[] for _ in prompts]
-    active = list(range(len(prompts)))
+    return decode_batch(model, tokens, caches, eos_ids, max_tokens)
+
+
+def decode_batch(model, tokens, caches, eos_ids, max_tokens):
+    generated = [[] for _ in range(tokens.shape[0])]
+    active = list(range(tokens.shape[0]))
     for step in range(max_tokens):
         next_ids = mx.argmax(last_logits(model, tokens, caches), axis=-1)
         values = next_ids.tolist()
@@ -57,7 +54,7 @@ def generate_batch(model, prompts, eos_ids, max_tokens=MAX_TOKENS):
     return generated
 
 
-def main():
+def main(generator_factory=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--tokenizer", type=Path)
@@ -91,11 +88,16 @@ def main():
     args.out.mkdir(parents=True)
     observations = []
     start = perf_counter()
+    if generator_factory is None:
+        generate = lambda inputs: generate_batch(deployed.model, inputs, eos_ids)
+        prefill_metadata = {}
+    else:
+        generate, prefill_metadata = generator_factory(deployed.model, prompt, eos_ids)
     with (args.out/"requests.jsonl").open("x") as sink:
         for offset in range(0, len(panel), args.batch):
             batch_ids = panel[offset:offset+args.batch]
             inputs = [prompt.encode(by_id[i]["text"]) for i in batch_ids]
-            outputs = generate_batch(deployed.model, inputs, eos_ids)
+            outputs = generate(inputs)
             for ident, source, generated in zip(batch_ids, inputs, outputs):
                 row = by_id[ident]
                 output = prompt.tokenizer.decode(generated, skip_special_tokens=True)
@@ -112,6 +114,7 @@ def main():
     slots = [r for r in observations if r["gold_slots"]]
     summary = {
         "measurement": "batched quality screen", "backend": "mlx", "mode": args.mode,
+        "inference_path": PRECISION_INFERENCE_PATH,
         "samples": len(panel), "batch_size": args.batch, "offset": args.offset, "seed": args.seed,
         "max_new_tokens": MAX_TOKENS, "panel_sha256": hashlib.sha256("\n".join(panel).encode()).hexdigest(),
         "data_sha256": file_digest(path), "ontology_sha256": file_digest(args.data/"ontology.json"),
@@ -126,6 +129,9 @@ def main():
     }
     for key in ("exact", "intent_correct", "schema_valid", "input_tokens", "output_tokens"):
         summary[key] = sum(r[key] for r in observations)
+    if args.mode == SELECTED_MODE:
+        summary["precision_mask_sha256"] = deployed.precision_mask_sha256
+    summary.update(prefill_metadata)
     (args.out/"summary.json").write_text(json.dumps(summary, indent=2)+"\n")
     print(json.dumps({key: summary[key] for key in ("exact", "samples", "requests_per_second")}), flush=True)
 

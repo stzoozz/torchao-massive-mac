@@ -1,0 +1,18 @@
+{
+  "round": 1,
+  "position": 2,
+  "mode": "w8",
+  "start_ns": 1796289133367775000,
+  "end_ns": 1796289168151670000,
+  "source_sha256": {
+    "adapted_benchmark.py": "a7a5fe79839fca19a015f7e2be34d1c81a058b64a26069b2449994746498c7e9",
+    "mlx_backend.py": "e1515c9e9ed04bf73da76cbc955592eba10c9c58d3dd121d2b7ec8116cecf5d5",
+    "request_timing.py": "0c658efb9866696ee405ea4ff554f50a5a509f5003a109bd43fabc30b14aab72",
+    "workload.py": "1b68f428f29e65d2144e37857cbbfd9388135ef44a5f94735bc4e6f0c1a26bf0"
+  },
+  "warmup_ids": [
+    "13804",
+    "6452",
+    "5105"
+  ]
+}

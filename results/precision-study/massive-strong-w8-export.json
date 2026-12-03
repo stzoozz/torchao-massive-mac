@@ -1,0 +1,35 @@
+{
+  "study": "massive-strong",
+  "arm": "adapted-w8",
+  "inference_path": "last-position-head-v1",
+  "source_checkpoint": "massive-bf16-lora6144",
+  "source_checkpoint_files_sha256": {
+    "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+    "model.safetensors": "3633c76746c83681a35a01e9629fcc835816a9107a94482bd54e830af86bc79b"
+  },
+  "source_overlay_sha256": null,
+  "source_mask_sha256": null,
+  "packed_checkpoint_sha256": {
+    "config.json": "2fe22d8abf7eec39c9a9b1ee3488cf5ed544a2838f6a0cfa98878bf894be560e",
+    "model.safetensors": "6ac6c4fdf05dfffe481fe1cd8cec17125123f98e05059707939045c916a69116"
+  },
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "tensor_bytes": 2075904000,
+  "file_sizes": {
+    "LICENSE": 11343,
+    "config.json": 44834,
+    "generation_config.json": 239,
+    "merges.txt": 1671853,
+    "model.safetensors": 2075983107,
+    "model.safetensors.index.json": 49656,
+    "tokenizer.json": 11422654,
+    "tokenizer_config.json": 9732,
+    "vocab.json": 2776833
+  },
+  "complete_directory_bytes": 2091970251,
+  "matched_scalar_request_ids": [
+    "5236",
+    "14291",
+    "8984"
+  ]
+}

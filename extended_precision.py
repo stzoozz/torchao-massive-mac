@@ -13,8 +13,8 @@ import numpy as np
 from benchmark import MAX_TOKENS, Prompt, raw_jsonl, scored
 from compare_runs import load_run, slot_stats
 from run_precision_study import ASSETS, ORIGINAL, OUT, ROOT, STUDIES
-from summarize_precision import atomic_write, check_fields, digest, id_digest, layout, read
-from workload import stable_order
+from summarize_precision import atomic_write, check_fields, digest, expected_layout, id_digest, read
+from workload import PRECISION_INFERENCE_PATH, stable_order
 
 EXTRA = OUT / "extra"
 STARTS = {"massive-strong": 288, "snips-adapted": 32}
@@ -59,7 +59,8 @@ class Screen:
         self.lengths = {i:len(self.prompt.encode(self.gold[i]["text"])) for i in self.panel}
         stop = read(ORIGINAL/"generation_config.json")["eos_token_id"]
         self.stops = {stop} if isinstance(stop,int) else set(stop)
-        self.shared = {"backend":"mlx", "seed":self.seed, "max_new_tokens":MAX_TOKENS,
+        self.shared = {"backend":"mlx", "inference_path":PRECISION_INFERENCE_PATH,
+                       "seed":self.seed, "max_new_tokens":MAX_TOKENS,
                        "tokenizer_files_sha256":{name:digest(ORIGINAL/name) for name in
                                                 ("tokenizer.json","tokenizer_config.json","generation_config.json")},
                        "data_sha256":digest(self.data/"validation.jsonl"), "ontology_sha256":digest(self.data/"ontology.json")}
@@ -68,19 +69,22 @@ class Screen:
         checkpoint,mode,overlay = recipes(self.study)[arm]
         folder = EXTRA/self.study/arm
         report, rows = load_run(folder)
-        layout_fields = layout(read(checkpoint/"config.json"),mode)
-        want = {**self.shared,"measurement":"batched quality screen","batch_size":BATCH,"offset":self.offset,
-                "samples":self.n,"mode":mode,"checkpoint":checkpoint.name,"panel_sha256":id_digest(self.panel),
-                "weight_bytes":layout_fields["weight_bytes"], "packed_bit_counts":layout_fields["packed_bit_counts"],
-                "overlay_sha256":digest(overlay) if overlay else None}
-        check_fields(report,want,folder)
         record_name = "massive-bf16-lora768" if checkpoint==ORIGINAL else checkpoint.name
         fit = read(ROOT/"results"/f"{record_name}-training.json")
         key = "source_weights_sha256" if checkpoint==ORIGINAL else "model_sha256"
         weights = fit[key]
+        expected_hashes = {**weights,"config.json":digest(checkpoint/"config.json")}
+        layout_fields = expected_layout(checkpoint,mode,expected_hashes)
+        want = {**self.shared,"measurement":"batched quality screen","batch_size":BATCH,"offset":self.offset,
+                "samples":self.n,"mode":mode,"checkpoint":checkpoint.name,"panel_sha256":id_digest(self.panel),
+                "weight_bytes":layout_fields["weight_bytes"], "packed_bit_counts":layout_fields["packed_bit_counts"],
+                "overlay_sha256":digest(overlay) if overlay else None}
+        if "precision_mask_sha256" in layout_fields:
+            want["precision_mask_sha256"] = layout_fields["precision_mask_sha256"]
+        check_fields(report,want,folder)
         if rehash and {p.name:digest(p) for p in checkpoint.glob("model*.safetensors")} != weights:
             raise ValueError(f"On-disk weights differ from their fit-stage digest in {checkpoint.name}")
-        check_fields(report,{"checkpoint_files_sha256":{**weights,"config.json":digest(checkpoint/"config.json")}},folder)
+        check_fields(report,{"checkpoint_files_sha256":expected_hashes},folder)
         if [r["id"] for r in rows] != self.panel:
             raise ValueError(f"Unpaired or reordered rows in {folder}")
         for r in rows:
@@ -108,9 +112,11 @@ class Screen:
         _, seed, start, blocks, size = STUDIES[timed]
         if seed != self.seed:
             raise ValueError("Batched and scalar seed mismatch")
-        meta = {k:batched[k] for k in ("backend","mode","checkpoint","checkpoint_files_sha256","overlay_sha256",
+        meta = {k:batched[k] for k in ("backend","inference_path","mode","checkpoint","checkpoint_files_sha256","overlay_sha256",
                                        "data_sha256","ontology_sha256","tokenizer_files_sha256","max_new_tokens",
                                        "weight_bytes","packed_bit_counts","seed")}
+        if "precision_mask_sha256" in batched:
+            meta["precision_mask_sha256"] = batched["precision_mask_sha256"]
         scalar = {}
         for block in range(blocks):
             at = start + block*size
@@ -214,7 +220,8 @@ def summarize(study,partial):
         arms[name]={"overlap":overlap,"fresh":{**stats,"strict_accuracy":stats["exact"]/len(fresh),
                     "slot_metrics":slot_stats(fresh)},"weight_bytes":meta["weight_bytes"],
                     "checkpoint":meta["checkpoint"],"checkpoint_files_sha256":meta["checkpoint_files_sha256"],
-                    "overlay_sha256":meta["overlay_sha256"],"packed_bit_counts":meta["packed_bit_counts"]}
+                    "overlay_sha256":meta["overlay_sha256"],"packed_bit_counts":meta["packed_bit_counts"],
+                    "precision_mask_sha256":meta.get("precision_mask_sha256")}
     pairs=[("adapted-bf16",name) for name in arms if name not in ("original-bf16","adapted-bf16")]
     pairs.extend([("original-bf16","adapted-bf16"),("original-bf16","adapted-w4"),
                   ("adapted-w4","adapted-w4-qat"),("adapted-w4-control","adapted-w4-qat"),
@@ -246,7 +253,7 @@ def render(payload):
 
 
 def report(partial):
-    payload={"interim":partial,
+    payload={"interim":partial,"inference_path":PRECISION_INFERENCE_PATH,
              "scope":"Batch-eight free generation on 192 fresh Work-dev requests per dataset. The separate 16-request overlap checks decoded UTF-8 output equality and strict-score agreement against batch-one inference with identical checkpoint and precision. Batch-dependent outputs can differ. Read latency only from the separate timed, single-request study.",
              "uncertainty":"Pointwise 95% percentile intervals from 4,000 paired request bootstrap resamples (seed 17) on the fresh panel. The 16 overlap requests are excluded from these estimates.",
              "studies":{name:summarize(name,partial) for name in STARTS}}

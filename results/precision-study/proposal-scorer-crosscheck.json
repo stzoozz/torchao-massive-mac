@@ -1,0 +1,45 @@
+{
+  "evaluator": "Original local OpenRSI proposal evaluator/score.py, read_gold and prediction_score",
+  "evaluator_sha256": "4e3ad944b10cf1ed786615ab839709aa7366ff7133c44194a29181e340b0142a",
+  "verified_predictions": 5248,
+  "verified_runs_or_blocks": 110,
+  "strict_correctness_and_schema_flags_match": true,
+  "groups": {
+    "extra/massive": {
+      "model_runs_or_blocks": 10,
+      "predictions": 2080
+    },
+    "extra/snips": {
+      "model_runs_or_blocks": 5,
+      "predictions": 1040
+    },
+    "massive/massive": {
+      "model_runs_or_blocks": 40,
+      "predictions": 960
+    },
+    "massive-strong/massive": {
+      "model_runs_or_blocks": 20,
+      "predictions": 480
+    },
+    "repeat-edge-latency/massive": {
+      "model_runs_or_blocks": 9,
+      "predictions": 216
+    },
+    "snips/snips": {
+      "model_runs_or_blocks": 9,
+      "predictions": 144
+    },
+    "snips-adapted/snips": {
+      "model_runs_or_blocks": 12,
+      "predictions": 192
+    },
+    "static-prefix-check/massive": {
+      "model_runs_or_blocks": 2,
+      "predictions": 64
+    },
+    "torch-strong24/massive": {
+      "model_runs_or_blocks": 3,
+      "predictions": 72
+    }
+  }
+}

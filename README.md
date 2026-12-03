@@ -6,6 +6,16 @@ Read the [Chinese experiment report](REPORT.zh-CN.md) or the [measured results](
 
 The [follow-up precision study](PRECISION-STUDY.zh-CN.md) starts from BF16 task adaptation, compares 8-, 6-, 4-bit and mixed deployments, and adds the seven-intent SNIPS task.
 
+| Follow-up entry point | Purpose |
+|---|---|
+| [adapt_bf16.py](adapt_bf16.py) | Train answer-only LoRA adapters on Work training examples, fuse them, and verify the exported dense checkpoint. |
+| [recover_adapted_w4.py](recover_adapted_w4.py) | Run matched additional training with and without quantized forward passes from the same adapted model. |
+| [run_precision_study.py](run_precision_study.py) | Run actual batch-one latency, memory and quality measurements per precision and device. |
+| [summarize_precision.py](summarize_precision.py) | Rescore raw outputs and report paired comparisons and accuracy/size/latency trade-offs. |
+| [extended_precision.py](extended_precision.py) | Measure accuracy on a larger fresh sample and check batch versus scalar agreement on overlapping requests. |
+
+The follow-up [measured results](results/precision-study/findings.md) include the same 192 fresh quality requests per dataset for every candidate. The [packed W8 export receipt](results/precision-study/massive-strong-w8-export.json) records its model and tokenizer bytes and three scalar generations verified after loading directly from disk. The [native PyTorch measurements](results/precision-study/torch-strong24) use a separate 24-request MPS panel. [Recovery replay](recover_adapted_w4.py) compares the packed weight, scale and bias tensors in both arms against an independent training run.
+
 ## Environment and data
 
 The measurements use an Apple M4 with 32 GB of unified memory, macOS 15.7.4, and Python 3.12.2. Run the two environments separately so each backend uses its tested dependency versions.

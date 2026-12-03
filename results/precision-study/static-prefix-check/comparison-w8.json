@@ -1,0 +1,33 @@
+{
+  "n": 32,
+  "identical_token_sequences": 29,
+  "same_strict_score": 31,
+  "same_eos": 32,
+  "baseline_exact": 17,
+  "cached_exact": 18,
+  "differences": [
+    {
+      "id": "9660",
+      "baseline": "{\"intent\":\"play_music\",\"slots\":[]}",
+      "cached": "{\"intent\":\"play_radio\",\"slots\":[]}",
+      "baseline_exact": false,
+      "cached_exact": true
+    },
+    {
+      "id": "7867",
+      "baseline": "{\"intent\":\"weather_query\",\"slots\":[{\"name\":\"weather_descriptor\",\"value\":\"morning\"},{\"name\":\"date\",\"value\":\"tomorrow\"}]}",
+      "cached": "{\"intent\":\"general_quirky\",\"slots\":[{\"name\":\"timeofday\",\"value\":\"morning\"},{\"name\":\"date\",\"value\":\"tomorrow\"}]}",
+      "baseline_exact": false,
+      "cached_exact": false
+    },
+    {
+      "id": "10614",
+      "baseline": "{\"intent\":\"lists_remove\",\"slots\":[{\"name\":\"list_name\",\"value\":\"list should not contain all food items with the prefix dry\"}]}",
+      "cached": "{\"intent\":\"lists_query\",\"slots\":[{\"name\":\"list_name\",\"value\":\"list\"},{\"name\":\"food_type\",\"value\":\"dry\"}]}",
+      "baseline_exact": false,
+      "cached_exact": false
+    }
+  ],
+  "cached_prefix_tokens": 482,
+  "cached_requests_per_second": 3.069499646974691
+}

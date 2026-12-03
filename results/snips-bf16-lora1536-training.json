@@ -1,0 +1,8913 @@
+{
+  "source_checkpoint": "Qwen3-1.7B",
+  "source_config_sha256": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+  "source_weights_sha256": {
+    "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+    "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+  },
+  "released_model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "train_dataset_sha256": "19430cae8e7505fa928d2a91dc4da61524af2e7ca3b8dc28dbd51c2b646fbbeb",
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "model_sha256": {
+    "model.safetensors": "9a51e27ef16307bbd7dabc0a7d0aab9006c6793eaade3e4a7c80c09bfddf0613"
+  },
+  "checkpoint": "snips-bf16-lora1536",
+  "layers": 6,
+  "rank": 16,
+  "lora_scale": 8,
+  "lr": 0.0001,
+  "seed": 43,
+  "batch_size": 8,
+  "optimizer": "AdamW with FP32 LoRA parameters, no weight decay and unit gradient-norm clipping",
+  "trainable_parameters": 3735552,
+  "projections": [
+    "model.layers.22.self_attn.q_proj",
+    "model.layers.22.self_attn.k_proj",
+    "model.layers.22.self_attn.v_proj",
+    "model.layers.22.self_attn.o_proj",
+    "model.layers.22.mlp.gate_proj",
+    "model.layers.22.mlp.up_proj",
+    "model.layers.22.mlp.down_proj",
+    "model.layers.23.self_attn.q_proj",
+    "model.layers.23.self_attn.k_proj",
+    "model.layers.23.self_attn.v_proj",
+    "model.layers.23.self_attn.o_proj",
+    "model.layers.23.mlp.gate_proj",
+    "model.layers.23.mlp.up_proj",
+    "model.layers.23.mlp.down_proj",
+    "model.layers.24.self_attn.q_proj",
+    "model.layers.24.self_attn.k_proj",
+    "model.layers.24.self_attn.v_proj",
+    "model.layers.24.self_attn.o_proj",
+    "model.layers.24.mlp.gate_proj",
+    "model.layers.24.mlp.up_proj",
+    "model.layers.24.mlp.down_proj",
+    "model.layers.25.self_attn.q_proj",
+    "model.layers.25.self_attn.k_proj",
+    "model.layers.25.self_attn.v_proj",
+    "model.layers.25.self_attn.o_proj",
+    "model.layers.25.mlp.gate_proj",
+    "model.layers.25.mlp.up_proj",
+    "model.layers.25.mlp.down_proj",
+    "model.layers.26.self_attn.q_proj",
+    "model.layers.26.self_attn.k_proj",
+    "model.layers.26.self_attn.v_proj",
+    "model.layers.26.self_attn.o_proj",
+    "model.layers.26.mlp.gate_proj",
+    "model.layers.26.mlp.up_proj",
+    "model.layers.26.mlp.down_proj",
+    "model.layers.27.self_attn.q_proj",
+    "model.layers.27.self_attn.k_proj",
+    "model.layers.27.self_attn.v_proj",
+    "model.layers.27.self_attn.o_proj",
+    "model.layers.27.mlp.gate_proj",
+    "model.layers.27.mlp.up_proj",
+    "model.layers.27.mlp.down_proj"
+  ],
+  "shared_prefix_tokens": 221,
+  "initial_reference_vs_cached_answer_top1_agreement": 0.9736841917037964,
+  "initial_reference_vs_cached_mean_answer_loss_abs_delta": 0.0014001131057739258,
+  "fused_vs_reloaded_max_logit_error": 0.0,
+  "selection": "Reserve up to four hash-sampled rows per intent, fill remaining quota in hash order. One pass. No validation-based checkpoint selection.",
+  "training_records": [
+    {
+      "id": "snips/train/AddToPlaylist/1089",
+      "prompt": 241,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/GetWeather/1058",
+      "prompt": 248,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1324",
+      "prompt": 244,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1257",
+      "prompt": 241,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/995",
+      "prompt": 242,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/GetWeather/1745",
+      "prompt": 246,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/BookRestaurant/496",
+      "prompt": 242,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/GetWeather/317",
+      "prompt": 242,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/AddToPlaylist/698",
+      "prompt": 243,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/331",
+      "prompt": 237,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/BookRestaurant/982",
+      "prompt": 243,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/GetWeather/576",
+      "prompt": 237,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/AddToPlaylist/257",
+      "prompt": 245,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/RateBook/425",
+      "prompt": 239,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/PlayMusic/1256",
+      "prompt": 243,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/RateBook/1423",
+      "prompt": 245,
+      "answer": 60
+    },
+    {
+      "id": "snips/train/PlayMusic/1825",
+      "prompt": 244,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/RateBook/1577",
+      "prompt": 241,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/RateBook/1211",
+      "prompt": 235,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1900",
+      "prompt": 238,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1703",
+      "prompt": 241,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/GetWeather/1827",
+      "prompt": 238,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/BookRestaurant/316",
+      "prompt": 243,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1441",
+      "prompt": 237,
+      "answer": 25
+    },
+    {
+      "id": "snips/train/RateBook/873",
+      "prompt": 238,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/AddToPlaylist/891",
+      "prompt": 246,
+      "answer": 53
+    },
+    {
+      "id": "snips/train/GetWeather/471",
+      "prompt": 239,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/GetWeather/1687",
+      "prompt": 248,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1773",
+      "prompt": 238,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1583",
+      "prompt": 242,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1739",
+      "prompt": 241,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/2",
+      "prompt": 243,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1006",
+      "prompt": 240,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/5",
+      "prompt": 236,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/RateBook/1032",
+      "prompt": 243,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1601",
+      "prompt": 239,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/GetWeather/1737",
+      "prompt": 245,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/GetWeather/897",
+      "prompt": 241,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/RateBook/1196",
+      "prompt": 244,
+      "answer": 53
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/65",
+      "prompt": 239,
+      "answer": 25
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/444",
+      "prompt": 239,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/GetWeather/853",
+      "prompt": 239,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1195",
+      "prompt": 241,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/GetWeather/1447",
+      "prompt": 239,
+      "answer": 27
+    },
+    {
+      "id": "snips/train/GetWeather/298",
+      "prompt": 242,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1922",
+      "prompt": 239,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/GetWeather/1498",
+      "prompt": 246,
+      "answer": 51
+    },
+    {
+      "id": "snips/train/PlayMusic/1919",
+      "prompt": 240,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/GetWeather/1525",
+      "prompt": 252,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1063",
+      "prompt": 242,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/BookRestaurant/1032",
+      "prompt": 243,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/137",
+      "prompt": 238,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1767",
+      "prompt": 235,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/661",
+      "prompt": 234,
+      "answer": 21
+    },
+    {
+      "id": "snips/train/RateBook/855",
+      "prompt": 243,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1306",
+      "prompt": 240,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/GetWeather/1032",
+      "prompt": 238,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/PlayMusic/1802",
+      "prompt": 235,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/RateBook/754",
+      "prompt": 243,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/300",
+      "prompt": 240,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/RateBook/833",
+      "prompt": 245,
+      "answer": 58
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/165",
+      "prompt": 244,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/PlayMusic/866",
+      "prompt": 246,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/GetWeather/1485",
+      "prompt": 245,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/BookRestaurant/406",
+      "prompt": 247,
+      "answer": 62
+    },
+    {
+      "id": "snips/train/BookRestaurant/1178",
+      "prompt": 250,
+      "answer": 57
+    },
+    {
+      "id": "snips/train/PlayMusic/267",
+      "prompt": 237,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1761",
+      "prompt": 241,
+      "answer": 53
+    },
+    {
+      "id": "snips/train/RateBook/535",
+      "prompt": 242,
+      "answer": 57
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/478",
+      "prompt": 241,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/GetWeather/1297",
+      "prompt": 243,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1337",
+      "prompt": 250,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/GetWeather/1402",
+      "prompt": 238,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1953",
+      "prompt": 241,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/GetWeather/377",
+      "prompt": 253,
+      "answer": 56
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/191",
+      "prompt": 246,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/GetWeather/662",
+      "prompt": 241,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/PlayMusic/1240",
+      "prompt": 241,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/BookRestaurant/1479",
+      "prompt": 250,
+      "answer": 54
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1506",
+      "prompt": 238,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/AddToPlaylist/396",
+      "prompt": 243,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/RateBook/802",
+      "prompt": 235,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/615",
+      "prompt": 242,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/RateBook/49",
+      "prompt": 237,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/AddToPlaylist/936",
+      "prompt": 244,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/AddToPlaylist/159",
+      "prompt": 246,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/GetWeather/1738",
+      "prompt": 251,
+      "answer": 57
+    },
+    {
+      "id": "snips/train/GetWeather/1963",
+      "prompt": 239,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/BookRestaurant/1573",
+      "prompt": 235,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/246",
+      "prompt": 240,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/RateBook/474",
+      "prompt": 236,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1742",
+      "prompt": 238,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/GetWeather/835",
+      "prompt": 241,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/AddToPlaylist/586",
+      "prompt": 241,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/PlayMusic/1708",
+      "prompt": 237,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/PlayMusic/1830",
+      "prompt": 237,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/RateBook/709",
+      "prompt": 236,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/RateBook/1776",
+      "prompt": 238,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/GetWeather/674",
+      "prompt": 239,
+      "answer": 25
+    },
+    {
+      "id": "snips/train/BookRestaurant/123",
+      "prompt": 250,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/BookRestaurant/1737",
+      "prompt": 250,
+      "answer": 63
+    },
+    {
+      "id": "snips/train/PlayMusic/821",
+      "prompt": 238,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1520",
+      "prompt": 243,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/862",
+      "prompt": 242,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/PlayMusic/139",
+      "prompt": 238,
+      "answer": 24
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/728",
+      "prompt": 240,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/AddToPlaylist/750",
+      "prompt": 241,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/655",
+      "prompt": 241,
+      "answer": 51
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1500",
+      "prompt": 237,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/GetWeather/1784",
+      "prompt": 245,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/GetWeather/1945",
+      "prompt": 237,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/PlayMusic/1788",
+      "prompt": 245,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/BookRestaurant/942",
+      "prompt": 242,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1134",
+      "prompt": 244,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/RateBook/1600",
+      "prompt": 240,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/869",
+      "prompt": 254,
+      "answer": 51
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/670",
+      "prompt": 241,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/AddToPlaylist/346",
+      "prompt": 239,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/BookRestaurant/1337",
+      "prompt": 254,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/RateBook/702",
+      "prompt": 248,
+      "answer": 56
+    },
+    {
+      "id": "snips/train/GetWeather/1865",
+      "prompt": 236,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/BookRestaurant/137",
+      "prompt": 242,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/RateBook/1413",
+      "prompt": 245,
+      "answer": 54
+    },
+    {
+      "id": "snips/train/PlayMusic/1217",
+      "prompt": 241,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/RateBook/422",
+      "prompt": 237,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/RateBook/252",
+      "prompt": 236,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1547",
+      "prompt": 242,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/AddToPlaylist/347",
+      "prompt": 242,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/PlayMusic/1204",
+      "prompt": 236,
+      "answer": 27
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1641",
+      "prompt": 244,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/RateBook/870",
+      "prompt": 240,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/BookRestaurant/111",
+      "prompt": 245,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/RateBook/606",
+      "prompt": 238,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1687",
+      "prompt": 243,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/PlayMusic/490",
+      "prompt": 235,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/BookRestaurant/1578",
+      "prompt": 249,
+      "answer": 76
+    },
+    {
+      "id": "snips/train/RateBook/1394",
+      "prompt": 237,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/PlayMusic/1547",
+      "prompt": 241,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/PlayMusic/1574",
+      "prompt": 243,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/BookRestaurant/1757",
+      "prompt": 247,
+      "answer": 53
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1528",
+      "prompt": 237,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1836",
+      "prompt": 243,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/PlayMusic/950",
+      "prompt": 238,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/BookRestaurant/1289",
+      "prompt": 247,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1419",
+      "prompt": 237,
+      "answer": 23
+    },
+    {
+      "id": "snips/train/GetWeather/1190",
+      "prompt": 242,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/140",
+      "prompt": 236,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/BookRestaurant/1119",
+      "prompt": 242,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/GetWeather/173",
+      "prompt": 246,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/RateBook/1060",
+      "prompt": 238,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/GetWeather/1055",
+      "prompt": 238,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1690",
+      "prompt": 235,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/GetWeather/1652",
+      "prompt": 241,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/PlayMusic/538",
+      "prompt": 240,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/BookRestaurant/1756",
+      "prompt": 239,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/823",
+      "prompt": 239,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/BookRestaurant/478",
+      "prompt": 238,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/773",
+      "prompt": 241,
+      "answer": 23
+    },
+    {
+      "id": "snips/train/BookRestaurant/830",
+      "prompt": 239,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/AddToPlaylist/483",
+      "prompt": 242,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/PlayMusic/1348",
+      "prompt": 237,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/GetWeather/1899",
+      "prompt": 245,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/RateBook/670",
+      "prompt": 237,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1218",
+      "prompt": 239,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/GetWeather/715",
+      "prompt": 242,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/RateBook/1147",
+      "prompt": 240,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/BookRestaurant/1609",
+      "prompt": 252,
+      "answer": 67
+    },
+    {
+      "id": "snips/train/GetWeather/190",
+      "prompt": 238,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/BookRestaurant/1287",
+      "prompt": 251,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1603",
+      "prompt": 242,
+      "answer": 26
+    },
+    {
+      "id": "snips/train/RateBook/221",
+      "prompt": 239,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/GetWeather/960",
+      "prompt": 241,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/PlayMusic/436",
+      "prompt": 237,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/RateBook/1033",
+      "prompt": 239,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/GetWeather/1098",
+      "prompt": 239,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/GetWeather/826",
+      "prompt": 239,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/RateBook/1408",
+      "prompt": 237,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/718",
+      "prompt": 236,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1274",
+      "prompt": 242,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/AddToPlaylist/61",
+      "prompt": 239,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/430",
+      "prompt": 241,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/BookRestaurant/1632",
+      "prompt": 247,
+      "answer": 51
+    },
+    {
+      "id": "snips/train/GetWeather/1352",
+      "prompt": 237,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1049",
+      "prompt": 243,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/182",
+      "prompt": 239,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1806",
+      "prompt": 241,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/RateBook/840",
+      "prompt": 242,
+      "answer": 61
+    },
+    {
+      "id": "snips/train/PlayMusic/1434",
+      "prompt": 237,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/GetWeather/1045",
+      "prompt": 239,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/RateBook/785",
+      "prompt": 245,
+      "answer": 59
+    },
+    {
+      "id": "snips/train/AddToPlaylist/607",
+      "prompt": 242,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/PlayMusic/660",
+      "prompt": 240,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/RateBook/285",
+      "prompt": 238,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/793",
+      "prompt": 240,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/PlayMusic/1359",
+      "prompt": 243,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1027",
+      "prompt": 241,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/PlayMusic/857",
+      "prompt": 237,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/GetWeather/1859",
+      "prompt": 240,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/120",
+      "prompt": 240,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/GetWeather/665",
+      "prompt": 237,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/129",
+      "prompt": 243,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/PlayMusic/437",
+      "prompt": 246,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/PlayMusic/444",
+      "prompt": 240,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/PlayMusic/247",
+      "prompt": 238,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/GetWeather/146",
+      "prompt": 236,
+      "answer": 18
+    },
+    {
+      "id": "snips/train/BookRestaurant/1061",
+      "prompt": 249,
+      "answer": 58
+    },
+    {
+      "id": "snips/train/PlayMusic/34",
+      "prompt": 241,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/GetWeather/859",
+      "prompt": 238,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/PlayMusic/572",
+      "prompt": 240,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/RateBook/57",
+      "prompt": 237,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/719",
+      "prompt": 246,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/GetWeather/772",
+      "prompt": 241,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/RateBook/415",
+      "prompt": 240,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1523",
+      "prompt": 242,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/BookRestaurant/1549",
+      "prompt": 243,
+      "answer": 56
+    },
+    {
+      "id": "snips/train/GetWeather/1328",
+      "prompt": 238,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/RateBook/1610",
+      "prompt": 246,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/BookRestaurant/1794",
+      "prompt": 251,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/BookRestaurant/1504",
+      "prompt": 244,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/GetWeather/305",
+      "prompt": 238,
+      "answer": 27
+    },
+    {
+      "id": "snips/train/BookRestaurant/348",
+      "prompt": 246,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1458",
+      "prompt": 240,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1427",
+      "prompt": 238,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/PlayMusic/1851",
+      "prompt": 238,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/BookRestaurant/454",
+      "prompt": 245,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/445",
+      "prompt": 234,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/RateBook/47",
+      "prompt": 237,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/AddToPlaylist/14",
+      "prompt": 245,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/RateBook/307",
+      "prompt": 250,
+      "answer": 52
+    },
+    {
+      "id": "snips/train/RateBook/325",
+      "prompt": 242,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/RateBook/1502",
+      "prompt": 241,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/642",
+      "prompt": 240,
+      "answer": 27
+    },
+    {
+      "id": "snips/train/PlayMusic/967",
+      "prompt": 238,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/AddToPlaylist/243",
+      "prompt": 242,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/RateBook/723",
+      "prompt": 235,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/RateBook/1917",
+      "prompt": 237,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/AddToPlaylist/235",
+      "prompt": 236,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/PlayMusic/876",
+      "prompt": 236,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/GetWeather/933",
+      "prompt": 240,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/BookRestaurant/493",
+      "prompt": 243,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/RateBook/46",
+      "prompt": 242,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/BookRestaurant/1454",
+      "prompt": 242,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/AddToPlaylist/287",
+      "prompt": 249,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/PlayMusic/1896",
+      "prompt": 237,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/PlayMusic/1013",
+      "prompt": 244,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1800",
+      "prompt": 240,
+      "answer": 24
+    },
+    {
+      "id": "snips/train/BookRestaurant/1959",
+      "prompt": 248,
+      "answer": 59
+    },
+    {
+      "id": "snips/train/BookRestaurant/74",
+      "prompt": 245,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/BookRestaurant/1486",
+      "prompt": 236,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/310",
+      "prompt": 243,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/BookRestaurant/1184",
+      "prompt": 245,
+      "answer": 51
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/686",
+      "prompt": 239,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/PlayMusic/396",
+      "prompt": 238,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/RateBook/1458",
+      "prompt": 245,
+      "answer": 52
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/110",
+      "prompt": 241,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1590",
+      "prompt": 240,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/AddToPlaylist/582",
+      "prompt": 240,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/RateBook/1896",
+      "prompt": 239,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/RateBook/60",
+      "prompt": 236,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/GetWeather/172",
+      "prompt": 248,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/RateBook/875",
+      "prompt": 241,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/GetWeather/209",
+      "prompt": 238,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/177",
+      "prompt": 240,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1170",
+      "prompt": 247,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1778",
+      "prompt": 241,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/PlayMusic/236",
+      "prompt": 233,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/BookRestaurant/1527",
+      "prompt": 243,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1731",
+      "prompt": 238,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/BookRestaurant/1020",
+      "prompt": 253,
+      "answer": 67
+    },
+    {
+      "id": "snips/train/BookRestaurant/1836",
+      "prompt": 256,
+      "answer": 67
+    },
+    {
+      "id": "snips/train/AddToPlaylist/801",
+      "prompt": 242,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/RateBook/1352",
+      "prompt": 236,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/BookRestaurant/1909",
+      "prompt": 241,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1420",
+      "prompt": 238,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/GetWeather/195",
+      "prompt": 245,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/PlayMusic/1656",
+      "prompt": 236,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/651",
+      "prompt": 241,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/BookRestaurant/1332",
+      "prompt": 246,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/BookRestaurant/47",
+      "prompt": 246,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/GetWeather/1874",
+      "prompt": 239,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/BookRestaurant/312",
+      "prompt": 241,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/RateBook/419",
+      "prompt": 237,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/BookRestaurant/1510",
+      "prompt": 250,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/GetWeather/778",
+      "prompt": 236,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1322",
+      "prompt": 233,
+      "answer": 21
+    },
+    {
+      "id": "snips/train/PlayMusic/189",
+      "prompt": 245,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/GetWeather/34",
+      "prompt": 239,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1253",
+      "prompt": 241,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/GetWeather/602",
+      "prompt": 244,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/RateBook/1153",
+      "prompt": 242,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1514",
+      "prompt": 236,
+      "answer": 23
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1341",
+      "prompt": 241,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1721",
+      "prompt": 244,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/BookRestaurant/1478",
+      "prompt": 243,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/GetWeather/927",
+      "prompt": 238,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/AddToPlaylist/406",
+      "prompt": 246,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/GetWeather/621",
+      "prompt": 245,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/GetWeather/1916",
+      "prompt": 236,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/GetWeather/595",
+      "prompt": 241,
+      "answer": 21
+    },
+    {
+      "id": "snips/train/GetWeather/761",
+      "prompt": 236,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/253",
+      "prompt": 240,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1655",
+      "prompt": 236,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/820",
+      "prompt": 244,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/GetWeather/832",
+      "prompt": 240,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1096",
+      "prompt": 238,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1001",
+      "prompt": 238,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/982",
+      "prompt": 247,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/BookRestaurant/337",
+      "prompt": 245,
+      "answer": 54
+    },
+    {
+      "id": "snips/train/PlayMusic/855",
+      "prompt": 241,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/BookRestaurant/1033",
+      "prompt": 255,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/PlayMusic/333",
+      "prompt": 245,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/AddToPlaylist/286",
+      "prompt": 239,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1555",
+      "prompt": 240,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/RateBook/1586",
+      "prompt": 242,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/GetWeather/1585",
+      "prompt": 243,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/GetWeather/179",
+      "prompt": 243,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1038",
+      "prompt": 242,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/PlayMusic/1650",
+      "prompt": 241,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/RateBook/769",
+      "prompt": 241,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/GetWeather/243",
+      "prompt": 248,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/829",
+      "prompt": 247,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1779",
+      "prompt": 245,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/AddToPlaylist/452",
+      "prompt": 247,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/GetWeather/1272",
+      "prompt": 245,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/PlayMusic/448",
+      "prompt": 243,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1270",
+      "prompt": 239,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/PlayMusic/146",
+      "prompt": 236,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/RateBook/73",
+      "prompt": 237,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1278",
+      "prompt": 238,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/RateBook/1624",
+      "prompt": 242,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/265",
+      "prompt": 242,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/GetWeather/494",
+      "prompt": 243,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/PlayMusic/1268",
+      "prompt": 239,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/329",
+      "prompt": 237,
+      "answer": 24
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1897",
+      "prompt": 239,
+      "answer": 24
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1599",
+      "prompt": 244,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1772",
+      "prompt": 239,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/78",
+      "prompt": 241,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/GetWeather/556",
+      "prompt": 243,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/608",
+      "prompt": 241,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1696",
+      "prompt": 236,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1735",
+      "prompt": 241,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/GetWeather/1559",
+      "prompt": 242,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1467",
+      "prompt": 234,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/PlayMusic/1079",
+      "prompt": 241,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/PlayMusic/1115",
+      "prompt": 244,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/BookRestaurant/1553",
+      "prompt": 256,
+      "answer": 61
+    },
+    {
+      "id": "snips/train/PlayMusic/1837",
+      "prompt": 240,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/BookRestaurant/1185",
+      "prompt": 242,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/PlayMusic/1090",
+      "prompt": 239,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/GetWeather/468",
+      "prompt": 241,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/PlayMusic/143",
+      "prompt": 240,
+      "answer": 25
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1958",
+      "prompt": 236,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/AddToPlaylist/180",
+      "prompt": 244,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/RateBook/561",
+      "prompt": 243,
+      "answer": 57
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/682",
+      "prompt": 237,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/GetWeather/415",
+      "prompt": 249,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/BookRestaurant/769",
+      "prompt": 248,
+      "answer": 67
+    },
+    {
+      "id": "snips/train/BookRestaurant/1717",
+      "prompt": 241,
+      "answer": 54
+    },
+    {
+      "id": "snips/train/PlayMusic/123",
+      "prompt": 249,
+      "answer": 61
+    },
+    {
+      "id": "snips/train/PlayMusic/1123",
+      "prompt": 235,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/RateBook/1234",
+      "prompt": 242,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/BookRestaurant/71",
+      "prompt": 248,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/BookRestaurant/1050",
+      "prompt": 242,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/573",
+      "prompt": 240,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/GetWeather/1462",
+      "prompt": 247,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/39",
+      "prompt": 238,
+      "answer": 26
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1455",
+      "prompt": 245,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/AddToPlaylist/119",
+      "prompt": 241,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/138",
+      "prompt": 242,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/125",
+      "prompt": 236,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/PlayMusic/904",
+      "prompt": 241,
+      "answer": 27
+    },
+    {
+      "id": "snips/train/BookRestaurant/671",
+      "prompt": 254,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/BookRestaurant/1565",
+      "prompt": 242,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/PlayMusic/1750",
+      "prompt": 241,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1145",
+      "prompt": 245,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1891",
+      "prompt": 243,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/GetWeather/1240",
+      "prompt": 236,
+      "answer": 18
+    },
+    {
+      "id": "snips/train/RateBook/280",
+      "prompt": 241,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1686",
+      "prompt": 246,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/GetWeather/327",
+      "prompt": 237,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/RateBook/35",
+      "prompt": 236,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1948",
+      "prompt": 245,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/PlayMusic/685",
+      "prompt": 240,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/RateBook/448",
+      "prompt": 237,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1694",
+      "prompt": 240,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/BookRestaurant/1766",
+      "prompt": 247,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1200",
+      "prompt": 243,
+      "answer": 52
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/620",
+      "prompt": 234,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/849",
+      "prompt": 236,
+      "answer": 24
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/230",
+      "prompt": 245,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1388",
+      "prompt": 250,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1524",
+      "prompt": 242,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/BookRestaurant/1027",
+      "prompt": 245,
+      "answer": 56
+    },
+    {
+      "id": "snips/train/GetWeather/286",
+      "prompt": 242,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/PlayMusic/1887",
+      "prompt": 245,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/GetWeather/1087",
+      "prompt": 240,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/PlayMusic/963",
+      "prompt": 241,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/GetWeather/1817",
+      "prompt": 240,
+      "answer": 25
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1924",
+      "prompt": 245,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/BookRestaurant/1852",
+      "prompt": 241,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1898",
+      "prompt": 242,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/GetWeather/440",
+      "prompt": 240,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/AddToPlaylist/447",
+      "prompt": 239,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1666",
+      "prompt": 238,
+      "answer": 24
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/889",
+      "prompt": 234,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/RateBook/1602",
+      "prompt": 240,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/AddToPlaylist/434",
+      "prompt": 240,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/BookRestaurant/1412",
+      "prompt": 242,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/GetWeather/1772",
+      "prompt": 236,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1627",
+      "prompt": 239,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/523",
+      "prompt": 240,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/AddToPlaylist/806",
+      "prompt": 248,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/RateBook/729",
+      "prompt": 237,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1236",
+      "prompt": 241,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1501",
+      "prompt": 241,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/AddToPlaylist/663",
+      "prompt": 241,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/GetWeather/1956",
+      "prompt": 239,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/BookRestaurant/1482",
+      "prompt": 247,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/BookRestaurant/144",
+      "prompt": 247,
+      "answer": 61
+    },
+    {
+      "id": "snips/train/GetWeather/1824",
+      "prompt": 251,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/RateBook/1215",
+      "prompt": 247,
+      "answer": 61
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/517",
+      "prompt": 240,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/RateBook/699",
+      "prompt": 236,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/401",
+      "prompt": 249,
+      "answer": 57
+    },
+    {
+      "id": "snips/train/PlayMusic/423",
+      "prompt": 236,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1653",
+      "prompt": 237,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/AddToPlaylist/539",
+      "prompt": 237,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/BookRestaurant/1097",
+      "prompt": 246,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/PlayMusic/1800",
+      "prompt": 238,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1137",
+      "prompt": 238,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/PlayMusic/1101",
+      "prompt": 238,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/PlayMusic/1198",
+      "prompt": 240,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1874",
+      "prompt": 241,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1042",
+      "prompt": 238,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/PlayMusic/935",
+      "prompt": 236,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/AddToPlaylist/421",
+      "prompt": 246,
+      "answer": 53
+    },
+    {
+      "id": "snips/train/AddToPlaylist/233",
+      "prompt": 240,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1748",
+      "prompt": 237,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1060",
+      "prompt": 241,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/858",
+      "prompt": 234,
+      "answer": 21
+    },
+    {
+      "id": "snips/train/RateBook/1010",
+      "prompt": 240,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/GetWeather/1078",
+      "prompt": 237,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1764",
+      "prompt": 245,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/AddToPlaylist/548",
+      "prompt": 239,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/GetWeather/502",
+      "prompt": 238,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/GetWeather/1475",
+      "prompt": 254,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1010",
+      "prompt": 239,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1830",
+      "prompt": 234,
+      "answer": 23
+    },
+    {
+      "id": "snips/train/RateBook/1887",
+      "prompt": 238,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/GetWeather/198",
+      "prompt": 242,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/RateBook/532",
+      "prompt": 236,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/854",
+      "prompt": 241,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/BookRestaurant/912",
+      "prompt": 239,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/574",
+      "prompt": 237,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/GetWeather/1182",
+      "prompt": 247,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/RateBook/1879",
+      "prompt": 238,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/RateBook/869",
+      "prompt": 239,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/GetWeather/781",
+      "prompt": 237,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/PlayMusic/313",
+      "prompt": 242,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/233",
+      "prompt": 239,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/PlayMusic/474",
+      "prompt": 239,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/BookRestaurant/378",
+      "prompt": 241,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1408",
+      "prompt": 238,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/567",
+      "prompt": 240,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/GetWeather/1135",
+      "prompt": 247,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/RateBook/1024",
+      "prompt": 237,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/BookRestaurant/800",
+      "prompt": 242,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1737",
+      "prompt": 247,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/601",
+      "prompt": 239,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/BookRestaurant/1919",
+      "prompt": 249,
+      "answer": 63
+    },
+    {
+      "id": "snips/train/AddToPlaylist/390",
+      "prompt": 240,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/467",
+      "prompt": 236,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/270",
+      "prompt": 240,
+      "answer": 26
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/471",
+      "prompt": 237,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1485",
+      "prompt": 246,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/362",
+      "prompt": 239,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/PlayMusic/461",
+      "prompt": 246,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/AddToPlaylist/274",
+      "prompt": 245,
+      "answer": 52
+    },
+    {
+      "id": "snips/train/GetWeather/1389",
+      "prompt": 251,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/492",
+      "prompt": 239,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/BookRestaurant/669",
+      "prompt": 243,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/253",
+      "prompt": 237,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/GetWeather/768",
+      "prompt": 245,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/BookRestaurant/1046",
+      "prompt": 247,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/PlayMusic/1274",
+      "prompt": 243,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/PlayMusic/1386",
+      "prompt": 240,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/PlayMusic/489",
+      "prompt": 240,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/RateBook/1830",
+      "prompt": 236,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/GetWeather/1269",
+      "prompt": 239,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/GetWeather/1625",
+      "prompt": 240,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/AddToPlaylist/763",
+      "prompt": 250,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1040",
+      "prompt": 239,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/GetWeather/1371",
+      "prompt": 244,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/BookRestaurant/528",
+      "prompt": 240,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/BookRestaurant/386",
+      "prompt": 243,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1800",
+      "prompt": 240,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/549",
+      "prompt": 239,
+      "answer": 25
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/599",
+      "prompt": 241,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/GetWeather/1603",
+      "prompt": 240,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/PlayMusic/636",
+      "prompt": 240,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/AddToPlaylist/809",
+      "prompt": 238,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/BookRestaurant/569",
+      "prompt": 242,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/AddToPlaylist/329",
+      "prompt": 235,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/611",
+      "prompt": 235,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1207",
+      "prompt": 243,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/GetWeather/1965",
+      "prompt": 237,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/PlayMusic/272",
+      "prompt": 244,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1341",
+      "prompt": 240,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/PlayMusic/1416",
+      "prompt": 239,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/RateBook/1040",
+      "prompt": 237,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/BookRestaurant/970",
+      "prompt": 244,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/657",
+      "prompt": 252,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/378",
+      "prompt": 250,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/RateBook/919",
+      "prompt": 245,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/5",
+      "prompt": 243,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/RateBook/1492",
+      "prompt": 242,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1487",
+      "prompt": 235,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/PlayMusic/271",
+      "prompt": 240,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1657",
+      "prompt": 236,
+      "answer": 23
+    },
+    {
+      "id": "snips/train/GetWeather/1313",
+      "prompt": 244,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1509",
+      "prompt": 242,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1355",
+      "prompt": 245,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1359",
+      "prompt": 240,
+      "answer": 24
+    },
+    {
+      "id": "snips/train/GetWeather/809",
+      "prompt": 236,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/AddToPlaylist/78",
+      "prompt": 242,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/258",
+      "prompt": 239,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/GetWeather/738",
+      "prompt": 241,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/GetWeather/353",
+      "prompt": 244,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/BookRestaurant/1158",
+      "prompt": 236,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/168",
+      "prompt": 246,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/RateBook/85",
+      "prompt": 236,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/BookRestaurant/1079",
+      "prompt": 249,
+      "answer": 53
+    },
+    {
+      "id": "snips/train/AddToPlaylist/342",
+      "prompt": 241,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/PlayMusic/234",
+      "prompt": 242,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/691",
+      "prompt": 244,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/BookRestaurant/895",
+      "prompt": 249,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/RateBook/143",
+      "prompt": 236,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/451",
+      "prompt": 241,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/RateBook/1265",
+      "prompt": 243,
+      "answer": 53
+    },
+    {
+      "id": "snips/train/GetWeather/165",
+      "prompt": 239,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1701",
+      "prompt": 242,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/BookRestaurant/182",
+      "prompt": 240,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/AddToPlaylist/43",
+      "prompt": 240,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1763",
+      "prompt": 239,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1133",
+      "prompt": 240,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/RateBook/1342",
+      "prompt": 243,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1440",
+      "prompt": 239,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/354",
+      "prompt": 238,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/GetWeather/67",
+      "prompt": 236,
+      "answer": 18
+    },
+    {
+      "id": "snips/train/RateBook/1639",
+      "prompt": 242,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/RateBook/1864",
+      "prompt": 244,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/GetWeather/625",
+      "prompt": 238,
+      "answer": 18
+    },
+    {
+      "id": "snips/train/PlayMusic/342",
+      "prompt": 239,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/353",
+      "prompt": 240,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1135",
+      "prompt": 243,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1413",
+      "prompt": 238,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/BookRestaurant/1623",
+      "prompt": 237,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/536",
+      "prompt": 237,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/RateBook/1399",
+      "prompt": 235,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/BookRestaurant/786",
+      "prompt": 245,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/PlayMusic/366",
+      "prompt": 243,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/GetWeather/1762",
+      "prompt": 242,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/GetWeather/968",
+      "prompt": 239,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1268",
+      "prompt": 241,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/822",
+      "prompt": 244,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/RateBook/126",
+      "prompt": 246,
+      "answer": 67
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/966",
+      "prompt": 238,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/GetWeather/911",
+      "prompt": 242,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/GetWeather/370",
+      "prompt": 239,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/363",
+      "prompt": 243,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/GetWeather/1765",
+      "prompt": 240,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/BookRestaurant/322",
+      "prompt": 246,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/68",
+      "prompt": 241,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/BookRestaurant/1029",
+      "prompt": 244,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1167",
+      "prompt": 242,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/BookRestaurant/1242",
+      "prompt": 245,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1353",
+      "prompt": 237,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1634",
+      "prompt": 243,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/RateBook/346",
+      "prompt": 239,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1251",
+      "prompt": 234,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/RateBook/639",
+      "prompt": 240,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1018",
+      "prompt": 240,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/BookRestaurant/1088",
+      "prompt": 241,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/PlayMusic/863",
+      "prompt": 237,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/RateBook/1865",
+      "prompt": 249,
+      "answer": 52
+    },
+    {
+      "id": "snips/train/AddToPlaylist/523",
+      "prompt": 240,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1781",
+      "prompt": 244,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/356",
+      "prompt": 236,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/BookRestaurant/1096",
+      "prompt": 242,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1483",
+      "prompt": 238,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/AddToPlaylist/270",
+      "prompt": 239,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1878",
+      "prompt": 243,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/BookRestaurant/383",
+      "prompt": 251,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1453",
+      "prompt": 248,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1404",
+      "prompt": 244,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/RateBook/1614",
+      "prompt": 241,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1685",
+      "prompt": 236,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/RateBook/822",
+      "prompt": 243,
+      "answer": 62
+    },
+    {
+      "id": "snips/train/GetWeather/1024",
+      "prompt": 239,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1404",
+      "prompt": 241,
+      "answer": 23
+    },
+    {
+      "id": "snips/train/BookRestaurant/62",
+      "prompt": 245,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/893",
+      "prompt": 243,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1326",
+      "prompt": 236,
+      "answer": 23
+    },
+    {
+      "id": "snips/train/BookRestaurant/1891",
+      "prompt": 260,
+      "answer": 59
+    },
+    {
+      "id": "snips/train/GetWeather/944",
+      "prompt": 253,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/BookRestaurant/1280",
+      "prompt": 245,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1138",
+      "prompt": 241,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1472",
+      "prompt": 239,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/RateBook/1657",
+      "prompt": 239,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1884",
+      "prompt": 235,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1429",
+      "prompt": 240,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/238",
+      "prompt": 246,
+      "answer": 56
+    },
+    {
+      "id": "snips/train/PlayMusic/688",
+      "prompt": 237,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/BookRestaurant/1838",
+      "prompt": 240,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/BookRestaurant/758",
+      "prompt": 238,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/PlayMusic/1104",
+      "prompt": 237,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1186",
+      "prompt": 242,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/BookRestaurant/1897",
+      "prompt": 243,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/AddToPlaylist/751",
+      "prompt": 244,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/PlayMusic/371",
+      "prompt": 240,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/PlayMusic/956",
+      "prompt": 238,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/GetWeather/1168",
+      "prompt": 237,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1101",
+      "prompt": 241,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/GetWeather/444",
+      "prompt": 243,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/RateBook/417",
+      "prompt": 239,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/RateBook/756",
+      "prompt": 236,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1657",
+      "prompt": 235,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/658",
+      "prompt": 240,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1951",
+      "prompt": 244,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/RateBook/1689",
+      "prompt": 241,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/722",
+      "prompt": 240,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/GetWeather/1644",
+      "prompt": 239,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/721",
+      "prompt": 240,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1947",
+      "prompt": 240,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1576",
+      "prompt": 239,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1673",
+      "prompt": 241,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/418",
+      "prompt": 237,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/RateBook/689",
+      "prompt": 236,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/AddToPlaylist/327",
+      "prompt": 235,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/17",
+      "prompt": 239,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/PlayMusic/975",
+      "prompt": 247,
+      "answer": 52
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1754",
+      "prompt": 238,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1014",
+      "prompt": 238,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/GetWeather/23",
+      "prompt": 250,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/571",
+      "prompt": 234,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/AddToPlaylist/492",
+      "prompt": 250,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/AddToPlaylist/853",
+      "prompt": 240,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1571",
+      "prompt": 238,
+      "answer": 24
+    },
+    {
+      "id": "snips/train/AddToPlaylist/740",
+      "prompt": 252,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/BookRestaurant/1152",
+      "prompt": 244,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1220",
+      "prompt": 237,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/PlayMusic/743",
+      "prompt": 246,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/RateBook/1358",
+      "prompt": 240,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/GetWeather/1030",
+      "prompt": 246,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/437",
+      "prompt": 236,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/RateBook/1181",
+      "prompt": 240,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1037",
+      "prompt": 237,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1866",
+      "prompt": 242,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/PlayMusic/276",
+      "prompt": 238,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/GetWeather/635",
+      "prompt": 248,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/259",
+      "prompt": 235,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1768",
+      "prompt": 238,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/AddToPlaylist/152",
+      "prompt": 239,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/752",
+      "prompt": 239,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/491",
+      "prompt": 241,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/413",
+      "prompt": 239,
+      "answer": 24
+    },
+    {
+      "id": "snips/train/PlayMusic/1046",
+      "prompt": 244,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/RateBook/642",
+      "prompt": 237,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/BookRestaurant/571",
+      "prompt": 237,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/AddToPlaylist/722",
+      "prompt": 243,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/RateBook/313",
+      "prompt": 244,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/RateBook/1843",
+      "prompt": 241,
+      "answer": 56
+    },
+    {
+      "id": "snips/train/RateBook/21",
+      "prompt": 244,
+      "answer": 56
+    },
+    {
+      "id": "snips/train/RateBook/788",
+      "prompt": 240,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1805",
+      "prompt": 244,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1642",
+      "prompt": 239,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/AddToPlaylist/464",
+      "prompt": 250,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/GetWeather/1029",
+      "prompt": 244,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/495",
+      "prompt": 233,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/PlayMusic/1177",
+      "prompt": 237,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/RateBook/640",
+      "prompt": 242,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/PlayMusic/1613",
+      "prompt": 241,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/BookRestaurant/1246",
+      "prompt": 239,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/GetWeather/1850",
+      "prompt": 242,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1582",
+      "prompt": 239,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1718",
+      "prompt": 237,
+      "answer": 23
+    },
+    {
+      "id": "snips/train/GetWeather/273",
+      "prompt": 240,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1854",
+      "prompt": 248,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/PlayMusic/1243",
+      "prompt": 241,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/PlayMusic/705",
+      "prompt": 235,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/BookRestaurant/301",
+      "prompt": 245,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/PlayMusic/1087",
+      "prompt": 236,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/273",
+      "prompt": 242,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1563",
+      "prompt": 241,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1519",
+      "prompt": 238,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/GetWeather/526",
+      "prompt": 242,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1716",
+      "prompt": 242,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/RateBook/742",
+      "prompt": 245,
+      "answer": 63
+    },
+    {
+      "id": "snips/train/GetWeather/441",
+      "prompt": 239,
+      "answer": 27
+    },
+    {
+      "id": "snips/train/AddToPlaylist/431",
+      "prompt": 238,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1744",
+      "prompt": 244,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1104",
+      "prompt": 233,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/GetWeather/660",
+      "prompt": 236,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1875",
+      "prompt": 241,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/PlayMusic/1278",
+      "prompt": 236,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/12",
+      "prompt": 236,
+      "answer": 23
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1677",
+      "prompt": 238,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1781",
+      "prompt": 239,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1007",
+      "prompt": 242,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/GetWeather/1723",
+      "prompt": 237,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/GetWeather/773",
+      "prompt": 251,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/GetWeather/1959",
+      "prompt": 241,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/127",
+      "prompt": 238,
+      "answer": 25
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/624",
+      "prompt": 244,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/BookRestaurant/1742",
+      "prompt": 250,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1916",
+      "prompt": 239,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1008",
+      "prompt": 244,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/AddToPlaylist/227",
+      "prompt": 239,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/PlayMusic/172",
+      "prompt": 245,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/898",
+      "prompt": 234,
+      "answer": 21
+    },
+    {
+      "id": "snips/train/RateBook/416",
+      "prompt": 236,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/PlayMusic/225",
+      "prompt": 241,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/BookRestaurant/132",
+      "prompt": 244,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/PlayMusic/1322",
+      "prompt": 235,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/RateBook/1106",
+      "prompt": 238,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/BookRestaurant/663",
+      "prompt": 243,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1502",
+      "prompt": 250,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/547",
+      "prompt": 238,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/PlayMusic/1852",
+      "prompt": 234,
+      "answer": 18
+    },
+    {
+      "id": "snips/train/BookRestaurant/363",
+      "prompt": 241,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/629",
+      "prompt": 245,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/BookRestaurant/715",
+      "prompt": 253,
+      "answer": 60
+    },
+    {
+      "id": "snips/train/PlayMusic/178",
+      "prompt": 243,
+      "answer": 25
+    },
+    {
+      "id": "snips/train/GetWeather/1860",
+      "prompt": 238,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/565",
+      "prompt": 237,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/BookRestaurant/658",
+      "prompt": 246,
+      "answer": 66
+    },
+    {
+      "id": "snips/train/PlayMusic/962",
+      "prompt": 242,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/AddToPlaylist/53",
+      "prompt": 237,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/RateBook/1873",
+      "prompt": 241,
+      "answer": 52
+    },
+    {
+      "id": "snips/train/GetWeather/1957",
+      "prompt": 243,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/PlayMusic/503",
+      "prompt": 237,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1510",
+      "prompt": 249,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1281",
+      "prompt": 246,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/BookRestaurant/1668",
+      "prompt": 250,
+      "answer": 51
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1260",
+      "prompt": 240,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/RateBook/1315",
+      "prompt": 243,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/915",
+      "prompt": 240,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1112",
+      "prompt": 239,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/BookRestaurant/21",
+      "prompt": 241,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/BookRestaurant/911",
+      "prompt": 245,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/864",
+      "prompt": 235,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1227",
+      "prompt": 242,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/AddToPlaylist/197",
+      "prompt": 242,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/RateBook/372",
+      "prompt": 242,
+      "answer": 56
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1680",
+      "prompt": 239,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/GetWeather/561",
+      "prompt": 237,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1643",
+      "prompt": 237,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/RateBook/1895",
+      "prompt": 242,
+      "answer": 59
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1712",
+      "prompt": 238,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/RateBook/97",
+      "prompt": 243,
+      "answer": 51
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1597",
+      "prompt": 237,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/BookRestaurant/1714",
+      "prompt": 243,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/AddToPlaylist/413",
+      "prompt": 238,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1336",
+      "prompt": 236,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/61",
+      "prompt": 239,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/393",
+      "prompt": 239,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/GetWeather/1036",
+      "prompt": 239,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/BookRestaurant/1358",
+      "prompt": 246,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/PlayMusic/566",
+      "prompt": 247,
+      "answer": 51
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1717",
+      "prompt": 246,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1267",
+      "prompt": 241,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/RateBook/239",
+      "prompt": 240,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/908",
+      "prompt": 240,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/RateBook/1044",
+      "prompt": 238,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/RateBook/262",
+      "prompt": 239,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/BookRestaurant/1559",
+      "prompt": 241,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1438",
+      "prompt": 236,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/77",
+      "prompt": 236,
+      "answer": 25
+    },
+    {
+      "id": "snips/train/RateBook/590",
+      "prompt": 240,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/BookRestaurant/662",
+      "prompt": 241,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/PlayMusic/380",
+      "prompt": 240,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/RateBook/87",
+      "prompt": 235,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/GetWeather/51",
+      "prompt": 238,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/101",
+      "prompt": 238,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1272",
+      "prompt": 236,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/BookRestaurant/1279",
+      "prompt": 243,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/BookRestaurant/884",
+      "prompt": 243,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/RateBook/211",
+      "prompt": 237,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/PlayMusic/666",
+      "prompt": 234,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/RateBook/312",
+      "prompt": 238,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/RateBook/1083",
+      "prompt": 237,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/GetWeather/963",
+      "prompt": 239,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/BookRestaurant/965",
+      "prompt": 240,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/PlayMusic/771",
+      "prompt": 234,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/BookRestaurant/797",
+      "prompt": 243,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/AddToPlaylist/672",
+      "prompt": 240,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/973",
+      "prompt": 243,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/AddToPlaylist/529",
+      "prompt": 247,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1740",
+      "prompt": 240,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/GetWeather/1391",
+      "prompt": 244,
+      "answer": 53
+    },
+    {
+      "id": "snips/train/BookRestaurant/11",
+      "prompt": 254,
+      "answer": 52
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1212",
+      "prompt": 242,
+      "answer": 26
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1195",
+      "prompt": 240,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/PlayMusic/1261",
+      "prompt": 243,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/AddToPlaylist/358",
+      "prompt": 241,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/979",
+      "prompt": 236,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/AddToPlaylist/820",
+      "prompt": 240,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1072",
+      "prompt": 238,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/BookRestaurant/1423",
+      "prompt": 250,
+      "answer": 71
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1924",
+      "prompt": 236,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/PlayMusic/245",
+      "prompt": 246,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1787",
+      "prompt": 243,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/GetWeather/1091",
+      "prompt": 244,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1599",
+      "prompt": 240,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/GetWeather/1553",
+      "prompt": 238,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/RateBook/1056",
+      "prompt": 239,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/BookRestaurant/1566",
+      "prompt": 241,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/254",
+      "prompt": 243,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/GetWeather/1282",
+      "prompt": 234,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1509",
+      "prompt": 233,
+      "answer": 21
+    },
+    {
+      "id": "snips/train/GetWeather/792",
+      "prompt": 241,
+      "answer": 27
+    },
+    {
+      "id": "snips/train/GetWeather/85",
+      "prompt": 252,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/GetWeather/1880",
+      "prompt": 239,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/GetWeather/539",
+      "prompt": 244,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/BookRestaurant/1940",
+      "prompt": 245,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/PlayMusic/1448",
+      "prompt": 239,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/BookRestaurant/259",
+      "prompt": 244,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/PlayMusic/202",
+      "prompt": 246,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1394",
+      "prompt": 243,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/553",
+      "prompt": 239,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/AddToPlaylist/727",
+      "prompt": 239,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/951",
+      "prompt": 240,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/871",
+      "prompt": 240,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/PlayMusic/661",
+      "prompt": 238,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/GetWeather/430",
+      "prompt": 241,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/PlayMusic/1470",
+      "prompt": 241,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1685",
+      "prompt": 237,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1457",
+      "prompt": 240,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1707",
+      "prompt": 245,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/RateBook/1163",
+      "prompt": 240,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/BookRestaurant/1751",
+      "prompt": 253,
+      "answer": 67
+    },
+    {
+      "id": "snips/train/RateBook/1182",
+      "prompt": 239,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/RateBook/675",
+      "prompt": 239,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/GetWeather/1351",
+      "prompt": 239,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/AddToPlaylist/82",
+      "prompt": 243,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/RateBook/283",
+      "prompt": 238,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/GetWeather/1803",
+      "prompt": 243,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/GetWeather/1117",
+      "prompt": 241,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/981",
+      "prompt": 240,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/PlayMusic/1088",
+      "prompt": 236,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1603",
+      "prompt": 237,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/RateBook/1159",
+      "prompt": 239,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/RateBook/375",
+      "prompt": 244,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/RateBook/584",
+      "prompt": 245,
+      "answer": 51
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1635",
+      "prompt": 242,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1373",
+      "prompt": 241,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/BookRestaurant/1606",
+      "prompt": 253,
+      "answer": 71
+    },
+    {
+      "id": "snips/train/RateBook/1680",
+      "prompt": 241,
+      "answer": 59
+    },
+    {
+      "id": "snips/train/BookRestaurant/426",
+      "prompt": 246,
+      "answer": 59
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/998",
+      "prompt": 246,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1046",
+      "prompt": 245,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/GetWeather/1685",
+      "prompt": 238,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/BookRestaurant/1793",
+      "prompt": 242,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/PlayMusic/883",
+      "prompt": 236,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/GetWeather/1021",
+      "prompt": 242,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1804",
+      "prompt": 238,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/PlayMusic/1196",
+      "prompt": 239,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/PlayMusic/161",
+      "prompt": 240,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/784",
+      "prompt": 238,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/PlayMusic/922",
+      "prompt": 237,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/PlayMusic/1332",
+      "prompt": 240,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/PlayMusic/1581",
+      "prompt": 235,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/AddToPlaylist/872",
+      "prompt": 243,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/RateBook/1291",
+      "prompt": 237,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1587",
+      "prompt": 242,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/GetWeather/1412",
+      "prompt": 241,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/GetWeather/604",
+      "prompt": 251,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/RateBook/1405",
+      "prompt": 237,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/GetWeather/421",
+      "prompt": 245,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/BookRestaurant/929",
+      "prompt": 242,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/886",
+      "prompt": 248,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1034",
+      "prompt": 241,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1186",
+      "prompt": 243,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/RateBook/541",
+      "prompt": 239,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/AddToPlaylist/912",
+      "prompt": 238,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/PlayMusic/946",
+      "prompt": 240,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1871",
+      "prompt": 242,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/PlayMusic/843",
+      "prompt": 236,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1697",
+      "prompt": 242,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1184",
+      "prompt": 247,
+      "answer": 52
+    },
+    {
+      "id": "snips/train/BookRestaurant/788",
+      "prompt": 235,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1412",
+      "prompt": 236,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/682",
+      "prompt": 238,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1756",
+      "prompt": 237,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/AddToPlaylist/805",
+      "prompt": 242,
+      "answer": 51
+    },
+    {
+      "id": "snips/train/PlayMusic/1367",
+      "prompt": 237,
+      "answer": 26
+    },
+    {
+      "id": "snips/train/PlayMusic/1203",
+      "prompt": 240,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1146",
+      "prompt": 243,
+      "answer": 53
+    },
+    {
+      "id": "snips/train/GetWeather/483",
+      "prompt": 239,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/904",
+      "prompt": 252,
+      "answer": 51
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/766",
+      "prompt": 246,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/GetWeather/1537",
+      "prompt": 245,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/BookRestaurant/332",
+      "prompt": 242,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/RateBook/1546",
+      "prompt": 239,
+      "answer": 58
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1190",
+      "prompt": 243,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/RateBook/1659",
+      "prompt": 239,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/131",
+      "prompt": 243,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/AddToPlaylist/41",
+      "prompt": 244,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/GetWeather/182",
+      "prompt": 244,
+      "answer": 51
+    },
+    {
+      "id": "snips/train/GetWeather/1243",
+      "prompt": 244,
+      "answer": 52
+    },
+    {
+      "id": "snips/train/GetWeather/1653",
+      "prompt": 245,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/RateBook/1543",
+      "prompt": 245,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/GetWeather/1728",
+      "prompt": 236,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/BookRestaurant/858",
+      "prompt": 243,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1024",
+      "prompt": 242,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/BookRestaurant/1372",
+      "prompt": 238,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/930",
+      "prompt": 242,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/493",
+      "prompt": 237,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/PlayMusic/1899",
+      "prompt": 242,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/AddToPlaylist/214",
+      "prompt": 242,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/GetWeather/1504",
+      "prompt": 244,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/GetWeather/1724",
+      "prompt": 242,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/RateBook/755",
+      "prompt": 244,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/BookRestaurant/241",
+      "prompt": 253,
+      "answer": 68
+    },
+    {
+      "id": "snips/train/BookRestaurant/1264",
+      "prompt": 237,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/RateBook/829",
+      "prompt": 237,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/GetWeather/187",
+      "prompt": 251,
+      "answer": 56
+    },
+    {
+      "id": "snips/train/GetWeather/1807",
+      "prompt": 241,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1816",
+      "prompt": 241,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/BookRestaurant/587",
+      "prompt": 241,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/PlayMusic/1469",
+      "prompt": 242,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/RateBook/1863",
+      "prompt": 247,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/BookRestaurant/122",
+      "prompt": 243,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1384",
+      "prompt": 235,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1066",
+      "prompt": 245,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/PlayMusic/475",
+      "prompt": 247,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/AddToPlaylist/11",
+      "prompt": 243,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/PlayMusic/1358",
+      "prompt": 243,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/BookRestaurant/712",
+      "prompt": 246,
+      "answer": 56
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1229",
+      "prompt": 246,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/GetWeather/1811",
+      "prompt": 244,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/BookRestaurant/252",
+      "prompt": 256,
+      "answer": 81
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/656",
+      "prompt": 239,
+      "answer": 25
+    },
+    {
+      "id": "snips/train/PlayMusic/71",
+      "prompt": 238,
+      "answer": 21
+    },
+    {
+      "id": "snips/train/PlayMusic/868",
+      "prompt": 241,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1426",
+      "prompt": 239,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/BookRestaurant/430",
+      "prompt": 250,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/BookRestaurant/210",
+      "prompt": 240,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/RateBook/529",
+      "prompt": 242,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/GetWeather/1250",
+      "prompt": 239,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/GetWeather/1411",
+      "prompt": 235,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/792",
+      "prompt": 237,
+      "answer": 25
+    },
+    {
+      "id": "snips/train/GetWeather/1562",
+      "prompt": 239,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/BookRestaurant/152",
+      "prompt": 249,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/PlayMusic/1617",
+      "prompt": 240,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/BookRestaurant/1772",
+      "prompt": 241,
+      "answer": 60
+    },
+    {
+      "id": "snips/train/BookRestaurant/1207",
+      "prompt": 253,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/RateBook/730",
+      "prompt": 237,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/BookRestaurant/1594",
+      "prompt": 245,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/BookRestaurant/129",
+      "prompt": 246,
+      "answer": 70
+    },
+    {
+      "id": "snips/train/GetWeather/1660",
+      "prompt": 243,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1137",
+      "prompt": 241,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/BookRestaurant/78",
+      "prompt": 243,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/PlayMusic/1502",
+      "prompt": 238,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/GetWeather/473",
+      "prompt": 245,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/GetWeather/1636",
+      "prompt": 240,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/454",
+      "prompt": 238,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/BookRestaurant/310",
+      "prompt": 248,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/927",
+      "prompt": 239,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1012",
+      "prompt": 241,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1782",
+      "prompt": 238,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/GetWeather/1191",
+      "prompt": 236,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/GetWeather/1467",
+      "prompt": 239,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1409",
+      "prompt": 240,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/GetWeather/194",
+      "prompt": 240,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/GetWeather/529",
+      "prompt": 247,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/PlayMusic/1870",
+      "prompt": 236,
+      "answer": 21
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1267",
+      "prompt": 240,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/PlayMusic/1418",
+      "prompt": 241,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/RateBook/261",
+      "prompt": 240,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/AddToPlaylist/304",
+      "prompt": 241,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/AddToPlaylist/564",
+      "prompt": 242,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/GetWeather/728",
+      "prompt": 240,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/PlayMusic/1926",
+      "prompt": 237,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/AddToPlaylist/901",
+      "prompt": 236,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1311",
+      "prompt": 245,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/GetWeather/936",
+      "prompt": 249,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/GetWeather/1454",
+      "prompt": 241,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/GetWeather/704",
+      "prompt": 244,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/BookRestaurant/1860",
+      "prompt": 241,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/PlayMusic/1430",
+      "prompt": 244,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/PlayMusic/1735",
+      "prompt": 234,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/385",
+      "prompt": 242,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/GetWeather/1595",
+      "prompt": 241,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/BookRestaurant/1722",
+      "prompt": 238,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1676",
+      "prompt": 237,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/AddToPlaylist/721",
+      "prompt": 236,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/PlayMusic/850",
+      "prompt": 246,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/GetWeather/1284",
+      "prompt": 246,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1619",
+      "prompt": 238,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1654",
+      "prompt": 243,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/PlayMusic/775",
+      "prompt": 239,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/PlayMusic/390",
+      "prompt": 240,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/GetWeather/1944",
+      "prompt": 248,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/AddToPlaylist/228",
+      "prompt": 241,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/AddToPlaylist/951",
+      "prompt": 239,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1333",
+      "prompt": 236,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/RateBook/751",
+      "prompt": 240,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/279",
+      "prompt": 243,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1881",
+      "prompt": 250,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/AddToPlaylist/263",
+      "prompt": 248,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/AddToPlaylist/706",
+      "prompt": 243,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/PlayMusic/1385",
+      "prompt": 237,
+      "answer": 21
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/925",
+      "prompt": 238,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/BookRestaurant/1814",
+      "prompt": 238,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/BookRestaurant/859",
+      "prompt": 253,
+      "answer": 78
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/151",
+      "prompt": 243,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1285",
+      "prompt": 238,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/RateBook/1438",
+      "prompt": 246,
+      "answer": 62
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1733",
+      "prompt": 243,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/RateBook/1576",
+      "prompt": 236,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/GetWeather/470",
+      "prompt": 241,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/GetWeather/1392",
+      "prompt": 251,
+      "answer": 53
+    },
+    {
+      "id": "snips/train/GetWeather/1341",
+      "prompt": 240,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/PlayMusic/1126",
+      "prompt": 239,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/PlayMusic/1905",
+      "prompt": 241,
+      "answer": 21
+    },
+    {
+      "id": "snips/train/GetWeather/1505",
+      "prompt": 244,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/AddToPlaylist/503",
+      "prompt": 237,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/787",
+      "prompt": 237,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/GetWeather/1106",
+      "prompt": 242,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/PlayMusic/167",
+      "prompt": 244,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/RateBook/1054",
+      "prompt": 248,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/PlayMusic/393",
+      "prompt": 247,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/RateBook/928",
+      "prompt": 242,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/AddToPlaylist/592",
+      "prompt": 237,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/942",
+      "prompt": 240,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/872",
+      "prompt": 237,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/RateBook/455",
+      "prompt": 252,
+      "answer": 56
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/183",
+      "prompt": 243,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1471",
+      "prompt": 245,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/562",
+      "prompt": 239,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/RateBook/442",
+      "prompt": 238,
+      "answer": 52
+    },
+    {
+      "id": "snips/train/RateBook/837",
+      "prompt": 239,
+      "answer": 56
+    },
+    {
+      "id": "snips/train/BookRestaurant/1791",
+      "prompt": 239,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/BookRestaurant/411",
+      "prompt": 241,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1275",
+      "prompt": 237,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/448",
+      "prompt": 236,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1724",
+      "prompt": 239,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/PlayMusic/402",
+      "prompt": 236,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/GetWeather/330",
+      "prompt": 247,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/AddToPlaylist/755",
+      "prompt": 251,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/RateBook/1878",
+      "prompt": 242,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/PlayMusic/541",
+      "prompt": 239,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/465",
+      "prompt": 247,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/GetWeather/1324",
+      "prompt": 246,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/GetWeather/38",
+      "prompt": 243,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/AddToPlaylist/661",
+      "prompt": 246,
+      "answer": 52
+    },
+    {
+      "id": "snips/train/PlayMusic/599",
+      "prompt": 235,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1443",
+      "prompt": 241,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/PlayMusic/870",
+      "prompt": 240,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/BookRestaurant/1105",
+      "prompt": 242,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/PlayMusic/281",
+      "prompt": 239,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/885",
+      "prompt": 242,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/RateBook/815",
+      "prompt": 242,
+      "answer": 61
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1024",
+      "prompt": 238,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/GetWeather/632",
+      "prompt": 247,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1434",
+      "prompt": 239,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1572",
+      "prompt": 235,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/BookRestaurant/603",
+      "prompt": 240,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/AddToPlaylist/725",
+      "prompt": 238,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/BookRestaurant/1673",
+      "prompt": 236,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/PlayMusic/419",
+      "prompt": 239,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/GetWeather/623",
+      "prompt": 241,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/GetWeather/1404",
+      "prompt": 248,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/PlayMusic/762",
+      "prompt": 235,
+      "answer": 18
+    },
+    {
+      "id": "snips/train/RateBook/332",
+      "prompt": 247,
+      "answer": 51
+    },
+    {
+      "id": "snips/train/PlayMusic/718",
+      "prompt": 239,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/BookRestaurant/1633",
+      "prompt": 246,
+      "answer": 52
+    },
+    {
+      "id": "snips/train/BookRestaurant/1651",
+      "prompt": 253,
+      "answer": 52
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1499",
+      "prompt": 239,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1653",
+      "prompt": 242,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/AddToPlaylist/195",
+      "prompt": 244,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1325",
+      "prompt": 242,
+      "answer": 51
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1321",
+      "prompt": 238,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/BookRestaurant/1661",
+      "prompt": 246,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/RateBook/1355",
+      "prompt": 241,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/GetWeather/854",
+      "prompt": 240,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/RateBook/1686",
+      "prompt": 240,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/GetWeather/1001",
+      "prompt": 237,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/RateBook/1779",
+      "prompt": 244,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/PlayMusic/576",
+      "prompt": 244,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/GetWeather/1974",
+      "prompt": 242,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/GetWeather/747",
+      "prompt": 241,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1374",
+      "prompt": 241,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/BookRestaurant/265",
+      "prompt": 252,
+      "answer": 58
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1567",
+      "prompt": 242,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/PlayMusic/897",
+      "prompt": 238,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/PlayMusic/44",
+      "prompt": 237,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/519",
+      "prompt": 241,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/BookRestaurant/274",
+      "prompt": 246,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/GetWeather/215",
+      "prompt": 235,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/PlayMusic/1978",
+      "prompt": 245,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/327",
+      "prompt": 240,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/PlayMusic/1423",
+      "prompt": 237,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1765",
+      "prompt": 246,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/BookRestaurant/1371",
+      "prompt": 239,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/PlayMusic/325",
+      "prompt": 239,
+      "answer": 27
+    },
+    {
+      "id": "snips/train/AddToPlaylist/542",
+      "prompt": 244,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/RateBook/1094",
+      "prompt": 239,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/PlayMusic/1813",
+      "prompt": 237,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/PlayMusic/816",
+      "prompt": 236,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/AddToPlaylist/163",
+      "prompt": 237,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/PlayMusic/118",
+      "prompt": 242,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/RateBook/1732",
+      "prompt": 243,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/AddToPlaylist/463",
+      "prompt": 243,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/RateBook/635",
+      "prompt": 247,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/140",
+      "prompt": 238,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/GetWeather/1221",
+      "prompt": 236,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/PlayMusic/305",
+      "prompt": 244,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/918",
+      "prompt": 239,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/AddToPlaylist/572",
+      "prompt": 239,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1846",
+      "prompt": 234,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1087",
+      "prompt": 239,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/GetWeather/1385",
+      "prompt": 240,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1427",
+      "prompt": 243,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/RateBook/1691",
+      "prompt": 241,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1193",
+      "prompt": 245,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/BookRestaurant/1542",
+      "prompt": 246,
+      "answer": 51
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1377",
+      "prompt": 238,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/RateBook/1522",
+      "prompt": 235,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/PlayMusic/1236",
+      "prompt": 236,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/PlayMusic/1144",
+      "prompt": 240,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1448",
+      "prompt": 238,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/PlayMusic/464",
+      "prompt": 236,
+      "answer": 21
+    },
+    {
+      "id": "snips/train/BookRestaurant/968",
+      "prompt": 241,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1069",
+      "prompt": 243,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/PlayMusic/1296",
+      "prompt": 245,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/RateBook/487",
+      "prompt": 249,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1036",
+      "prompt": 241,
+      "answer": 27
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1084",
+      "prompt": 237,
+      "answer": 23
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1237",
+      "prompt": 235,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/PlayMusic/156",
+      "prompt": 241,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/AddToPlaylist/272",
+      "prompt": 239,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/RateBook/1020",
+      "prompt": 239,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/708",
+      "prompt": 234,
+      "answer": 21
+    },
+    {
+      "id": "snips/train/AddToPlaylist/670",
+      "prompt": 239,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1648",
+      "prompt": 241,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/217",
+      "prompt": 236,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/GetWeather/1972",
+      "prompt": 242,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/GetWeather/1604",
+      "prompt": 242,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/GetWeather/1584",
+      "prompt": 250,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/BookRestaurant/280",
+      "prompt": 236,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/GetWeather/66",
+      "prompt": 259,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/PlayMusic/757",
+      "prompt": 236,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/312",
+      "prompt": 240,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/PlayMusic/1370",
+      "prompt": 241,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/PlayMusic/1579",
+      "prompt": 242,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/953",
+      "prompt": 238,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/GetWeather/147",
+      "prompt": 233,
+      "answer": 18
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/275",
+      "prompt": 238,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/BookRestaurant/149",
+      "prompt": 240,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/AddToPlaylist/640",
+      "prompt": 247,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/642",
+      "prompt": 237,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/291",
+      "prompt": 238,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/759",
+      "prompt": 240,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/RateBook/1195",
+      "prompt": 237,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/BookRestaurant/863",
+      "prompt": 252,
+      "answer": 71
+    },
+    {
+      "id": "snips/train/PlayMusic/1287",
+      "prompt": 238,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/BookRestaurant/1873",
+      "prompt": 247,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/BookRestaurant/403",
+      "prompt": 244,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/RateBook/384",
+      "prompt": 244,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/BookRestaurant/1622",
+      "prompt": 244,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/24",
+      "prompt": 242,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/788",
+      "prompt": 240,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/RateBook/636",
+      "prompt": 240,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/321",
+      "prompt": 234,
+      "answer": 21
+    },
+    {
+      "id": "snips/train/GetWeather/395",
+      "prompt": 244,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/RateBook/61",
+      "prompt": 237,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/PlayMusic/1382",
+      "prompt": 233,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/BookRestaurant/688",
+      "prompt": 237,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/BookRestaurant/1395",
+      "prompt": 250,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/RateBook/835",
+      "prompt": 240,
+      "answer": 53
+    },
+    {
+      "id": "snips/train/PlayMusic/411",
+      "prompt": 239,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/PlayMusic/913",
+      "prompt": 235,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/RateBook/450",
+      "prompt": 241,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/GetWeather/488",
+      "prompt": 252,
+      "answer": 56
+    },
+    {
+      "id": "snips/train/AddToPlaylist/964",
+      "prompt": 238,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/843",
+      "prompt": 241,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/GetWeather/15",
+      "prompt": 245,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/GetWeather/902",
+      "prompt": 239,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/BookRestaurant/1761",
+      "prompt": 245,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/810",
+      "prompt": 242,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1043",
+      "prompt": 243,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/RateBook/305",
+      "prompt": 237,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1181",
+      "prompt": 240,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/PlayMusic/1054",
+      "prompt": 238,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/BookRestaurant/1828",
+      "prompt": 252,
+      "answer": 71
+    },
+    {
+      "id": "snips/train/RateBook/1841",
+      "prompt": 239,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/901",
+      "prompt": 234,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/GetWeather/1157",
+      "prompt": 244,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/432",
+      "prompt": 242,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1009",
+      "prompt": 238,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/BookRestaurant/722",
+      "prompt": 248,
+      "answer": 52
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1245",
+      "prompt": 236,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1598",
+      "prompt": 237,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/GetWeather/1747",
+      "prompt": 238,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1254",
+      "prompt": 239,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/AddToPlaylist/183",
+      "prompt": 247,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/RateBook/326",
+      "prompt": 238,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/BookRestaurant/606",
+      "prompt": 244,
+      "answer": 63
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/716",
+      "prompt": 241,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/PlayMusic/547",
+      "prompt": 237,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/BookRestaurant/1389",
+      "prompt": 252,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/GetWeather/951",
+      "prompt": 237,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1441",
+      "prompt": 242,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1550",
+      "prompt": 245,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1795",
+      "prompt": 237,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1843",
+      "prompt": 239,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1903",
+      "prompt": 239,
+      "answer": 23
+    },
+    {
+      "id": "snips/train/PlayMusic/1122",
+      "prompt": 238,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1330",
+      "prompt": 239,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/BookRestaurant/537",
+      "prompt": 240,
+      "answer": 27
+    },
+    {
+      "id": "snips/train/PlayMusic/496",
+      "prompt": 237,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/PlayMusic/593",
+      "prompt": 236,
+      "answer": 21
+    },
+    {
+      "id": "snips/train/RateBook/449",
+      "prompt": 238,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/GetWeather/1710",
+      "prompt": 241,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1692",
+      "prompt": 238,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/861",
+      "prompt": 239,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/704",
+      "prompt": 234,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/959",
+      "prompt": 238,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/781",
+      "prompt": 241,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/PlayMusic/166",
+      "prompt": 235,
+      "answer": 21
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1837",
+      "prompt": 236,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/GetWeather/490",
+      "prompt": 240,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/PlayMusic/993",
+      "prompt": 240,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/940",
+      "prompt": 239,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1319",
+      "prompt": 239,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/757",
+      "prompt": 236,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1645",
+      "prompt": 243,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/PlayMusic/288",
+      "prompt": 238,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/PlayMusic/1506",
+      "prompt": 244,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/304",
+      "prompt": 244,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/PlayMusic/133",
+      "prompt": 241,
+      "answer": 23
+    },
+    {
+      "id": "snips/train/GetWeather/429",
+      "prompt": 238,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/BookRestaurant/656",
+      "prompt": 237,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/PlayMusic/1608",
+      "prompt": 238,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1303",
+      "prompt": 240,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/GetWeather/1825",
+      "prompt": 238,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/994",
+      "prompt": 237,
+      "answer": 23
+    },
+    {
+      "id": "snips/train/PlayMusic/955",
+      "prompt": 252,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/GetWeather/134",
+      "prompt": 242,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/RateBook/342",
+      "prompt": 240,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/RateBook/1484",
+      "prompt": 241,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/702",
+      "prompt": 235,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/734",
+      "prompt": 242,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1436",
+      "prompt": 238,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/BookRestaurant/1404",
+      "prompt": 245,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1024",
+      "prompt": 239,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/372",
+      "prompt": 242,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/PlayMusic/129",
+      "prompt": 235,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/GetWeather/1298",
+      "prompt": 238,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1956",
+      "prompt": 238,
+      "answer": 25
+    },
+    {
+      "id": "snips/train/PlayMusic/1909",
+      "prompt": 242,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/RateBook/1176",
+      "prompt": 239,
+      "answer": 59
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1176",
+      "prompt": 246,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/606",
+      "prompt": 244,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/BookRestaurant/335",
+      "prompt": 252,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1266",
+      "prompt": 237,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/GetWeather/1968",
+      "prompt": 243,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/RateBook/793",
+      "prompt": 246,
+      "answer": 59
+    },
+    {
+      "id": "snips/train/PlayMusic/911",
+      "prompt": 235,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/RateBook/241",
+      "prompt": 245,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/69",
+      "prompt": 239,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/142",
+      "prompt": 241,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/RateBook/732",
+      "prompt": 239,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1714",
+      "prompt": 245,
+      "answer": 52
+    },
+    {
+      "id": "snips/train/BookRestaurant/802",
+      "prompt": 247,
+      "answer": 51
+    },
+    {
+      "id": "snips/train/GetWeather/1516",
+      "prompt": 245,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/139",
+      "prompt": 242,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/RateBook/1671",
+      "prompt": 243,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1094",
+      "prompt": 242,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/BookRestaurant/1139",
+      "prompt": 245,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/RateBook/1050",
+      "prompt": 243,
+      "answer": 56
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1931",
+      "prompt": 238,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1824",
+      "prompt": 241,
+      "answer": 25
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1349",
+      "prompt": 242,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1",
+      "prompt": 238,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/BookRestaurant/102",
+      "prompt": 247,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/769",
+      "prompt": 242,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/BookRestaurant/976",
+      "prompt": 250,
+      "answer": 51
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/799",
+      "prompt": 241,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/PlayMusic/1174",
+      "prompt": 240,
+      "answer": 18
+    },
+    {
+      "id": "snips/train/GetWeather/1274",
+      "prompt": 239,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/GetWeather/257",
+      "prompt": 241,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1352",
+      "prompt": 237,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/211",
+      "prompt": 246,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/RateBook/1765",
+      "prompt": 246,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1536",
+      "prompt": 245,
+      "answer": 52
+    },
+    {
+      "id": "snips/train/RateBook/1289",
+      "prompt": 237,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1183",
+      "prompt": 244,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1039",
+      "prompt": 237,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/973",
+      "prompt": 237,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/PlayMusic/361",
+      "prompt": 246,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/RateBook/405",
+      "prompt": 240,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1520",
+      "prompt": 242,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1350",
+      "prompt": 249,
+      "answer": 53
+    },
+    {
+      "id": "snips/train/GetWeather/1528",
+      "prompt": 240,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/511",
+      "prompt": 244,
+      "answer": 54
+    },
+    {
+      "id": "snips/train/PlayMusic/1489",
+      "prompt": 241,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/RateBook/1292",
+      "prompt": 240,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/GetWeather/390",
+      "prompt": 247,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/PlayMusic/1614",
+      "prompt": 247,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/AddToPlaylist/179",
+      "prompt": 240,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1788",
+      "prompt": 246,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/GetWeather/1320",
+      "prompt": 244,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/BookRestaurant/1684",
+      "prompt": 244,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1263",
+      "prompt": 237,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/RateBook/1740",
+      "prompt": 239,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/PlayMusic/90",
+      "prompt": 240,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/PlayMusic/1116",
+      "prompt": 239,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/GetWeather/301",
+      "prompt": 246,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/RateBook/1098",
+      "prompt": 245,
+      "answer": 56
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1107",
+      "prompt": 249,
+      "answer": 60
+    },
+    {
+      "id": "snips/train/GetWeather/79",
+      "prompt": 245,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/GetWeather/1560",
+      "prompt": 238,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/944",
+      "prompt": 241,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/GetWeather/1232",
+      "prompt": 238,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/AddToPlaylist/107",
+      "prompt": 246,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/BookRestaurant/1493",
+      "prompt": 248,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/BookRestaurant/1880",
+      "prompt": 242,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/GetWeather/1796",
+      "prompt": 240,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/PlayMusic/1421",
+      "prompt": 238,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/AddToPlaylist/449",
+      "prompt": 245,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1953",
+      "prompt": 240,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/RateBook/1002",
+      "prompt": 240,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/RateBook/1664",
+      "prompt": 238,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/PlayMusic/1908",
+      "prompt": 235,
+      "answer": 18
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/579",
+      "prompt": 238,
+      "answer": 26
+    },
+    {
+      "id": "snips/train/PlayMusic/1727",
+      "prompt": 238,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1491",
+      "prompt": 239,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/GetWeather/1043",
+      "prompt": 246,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/RateBook/1683",
+      "prompt": 242,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/AddToPlaylist/575",
+      "prompt": 240,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1240",
+      "prompt": 257,
+      "answer": 54
+    },
+    {
+      "id": "snips/train/BookRestaurant/661",
+      "prompt": 253,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/BookRestaurant/135",
+      "prompt": 240,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1037",
+      "prompt": 236,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/GetWeather/396",
+      "prompt": 241,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/480",
+      "prompt": 241,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/AddToPlaylist/506",
+      "prompt": 244,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/AddToPlaylist/609",
+      "prompt": 243,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/BookRestaurant/1296",
+      "prompt": 244,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1593",
+      "prompt": 238,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/627",
+      "prompt": 249,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/RateBook/1310",
+      "prompt": 237,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/RateBook/538",
+      "prompt": 249,
+      "answer": 57
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1310",
+      "prompt": 239,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1559",
+      "prompt": 237,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/PlayMusic/1588",
+      "prompt": 236,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/RateBook/1724",
+      "prompt": 240,
+      "answer": 52
+    },
+    {
+      "id": "snips/train/AddToPlaylist/244",
+      "prompt": 244,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1202",
+      "prompt": 243,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1154",
+      "prompt": 241,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/GetWeather/1326",
+      "prompt": 245,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/BookRestaurant/1640",
+      "prompt": 238,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/645",
+      "prompt": 237,
+      "answer": 23
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1072",
+      "prompt": 243,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1058",
+      "prompt": 241,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1944",
+      "prompt": 240,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1139",
+      "prompt": 240,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/GetWeather/1838",
+      "prompt": 243,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/PlayMusic/291",
+      "prompt": 237,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/BookRestaurant/1781",
+      "prompt": 241,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/AddToPlaylist/207",
+      "prompt": 242,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1147",
+      "prompt": 242,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/PlayMusic/23",
+      "prompt": 241,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1534",
+      "prompt": 234,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/202",
+      "prompt": 242,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/BookRestaurant/449",
+      "prompt": 243,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/BookRestaurant/1282",
+      "prompt": 241,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/BookRestaurant/857",
+      "prompt": 246,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/PlayMusic/471",
+      "prompt": 243,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1742",
+      "prompt": 241,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/RateBook/1004",
+      "prompt": 241,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1387",
+      "prompt": 240,
+      "answer": 21
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/236",
+      "prompt": 239,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/RateBook/306",
+      "prompt": 235,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/PlayMusic/4",
+      "prompt": 238,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/GetWeather/869",
+      "prompt": 255,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1539",
+      "prompt": 241,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1778",
+      "prompt": 243,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1677",
+      "prompt": 238,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1769",
+      "prompt": 235,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/GetWeather/1531",
+      "prompt": 242,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/PlayMusic/614",
+      "prompt": 237,
+      "answer": 27
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/548",
+      "prompt": 236,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/GetWeather/1686",
+      "prompt": 238,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/BookRestaurant/205",
+      "prompt": 236,
+      "answer": 21
+    },
+    {
+      "id": "snips/train/PlayMusic/427",
+      "prompt": 239,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/RateBook/478",
+      "prompt": 248,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1226",
+      "prompt": 242,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/257",
+      "prompt": 247,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1321",
+      "prompt": 239,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/392",
+      "prompt": 240,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/RateBook/866",
+      "prompt": 239,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/AddToPlaylist/998",
+      "prompt": 241,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/AddToPlaylist/156",
+      "prompt": 242,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/BookRestaurant/1252",
+      "prompt": 244,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/GetWeather/1770",
+      "prompt": 240,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1106",
+      "prompt": 239,
+      "answer": 24
+    },
+    {
+      "id": "snips/train/RateBook/645",
+      "prompt": 239,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/BookRestaurant/336",
+      "prompt": 254,
+      "answer": 69
+    },
+    {
+      "id": "snips/train/BookRestaurant/1045",
+      "prompt": 244,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1019",
+      "prompt": 240,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/RateBook/125",
+      "prompt": 239,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1923",
+      "prompt": 240,
+      "answer": 27
+    },
+    {
+      "id": "snips/train/RateBook/1933",
+      "prompt": 241,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/BookRestaurant/52",
+      "prompt": 253,
+      "answer": 61
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/135",
+      "prompt": 236,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/PlayMusic/689",
+      "prompt": 248,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/PlayMusic/1342",
+      "prompt": 244,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/PlayMusic/116",
+      "prompt": 242,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/RateBook/1509",
+      "prompt": 239,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/BookRestaurant/1223",
+      "prompt": 246,
+      "answer": 60
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1389",
+      "prompt": 235,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/RateBook/266",
+      "prompt": 244,
+      "answer": 64
+    },
+    {
+      "id": "snips/train/AddToPlaylist/674",
+      "prompt": 243,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/RateBook/94",
+      "prompt": 235,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/RateBook/898",
+      "prompt": 238,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/RateBook/1201",
+      "prompt": 240,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1702",
+      "prompt": 242,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/GetWeather/1446",
+      "prompt": 237,
+      "answer": 28
+    },
+    {
+      "id": "snips/train/GetWeather/1541",
+      "prompt": 239,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1247",
+      "prompt": 240,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/PlayMusic/1354",
+      "prompt": 243,
+      "answer": 48
+    },
+    {
+      "id": "snips/train/BookRestaurant/340",
+      "prompt": 245,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/GetWeather/1289",
+      "prompt": 251,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/970",
+      "prompt": 241,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1538",
+      "prompt": 243,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1865",
+      "prompt": 237,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/AddToPlaylist/141",
+      "prompt": 240,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/GetWeather/979",
+      "prompt": 243,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/BookRestaurant/370",
+      "prompt": 264,
+      "answer": 76
+    },
+    {
+      "id": "snips/train/BookRestaurant/1429",
+      "prompt": 244,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/AddToPlaylist/769",
+      "prompt": 242,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1189",
+      "prompt": 234,
+      "answer": 22
+    },
+    {
+      "id": "snips/train/PlayMusic/809",
+      "prompt": 236,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1052",
+      "prompt": 239,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1375",
+      "prompt": 239,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1664",
+      "prompt": 237,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/RateBook/358",
+      "prompt": 236,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/PlayMusic/1918",
+      "prompt": 240,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/GetWeather/500",
+      "prompt": 238,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/PlayMusic/1381",
+      "prompt": 238,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/BookRestaurant/128",
+      "prompt": 242,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/RateBook/329",
+      "prompt": 239,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/BookRestaurant/173",
+      "prompt": 238,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/389",
+      "prompt": 245,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1067",
+      "prompt": 241,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/966",
+      "prompt": 244,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1284",
+      "prompt": 235,
+      "answer": 24
+    },
+    {
+      "id": "snips/train/GetWeather/656",
+      "prompt": 239,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/BookRestaurant/1271",
+      "prompt": 249,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/967",
+      "prompt": 241,
+      "answer": 52
+    },
+    {
+      "id": "snips/train/BookRestaurant/119",
+      "prompt": 243,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1153",
+      "prompt": 240,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1396",
+      "prompt": 242,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/832",
+      "prompt": 244,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/RateBook/1377",
+      "prompt": 236,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1171",
+      "prompt": 237,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/GetWeather/569",
+      "prompt": 237,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/76",
+      "prompt": 240,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1800",
+      "prompt": 239,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/PlayMusic/874",
+      "prompt": 245,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1670",
+      "prompt": 243,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/PlayMusic/1456",
+      "prompt": 243,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/BookRestaurant/1362",
+      "prompt": 244,
+      "answer": 44
+    },
+    {
+      "id": "snips/train/RateBook/1788",
+      "prompt": 237,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/703",
+      "prompt": 241,
+      "answer": 38
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1280",
+      "prompt": 239,
+      "answer": 34
+    },
+    {
+      "id": "snips/train/BookRestaurant/221",
+      "prompt": 241,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/PlayMusic/1947",
+      "prompt": 237,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/RateBook/1309",
+      "prompt": 238,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/959",
+      "prompt": 242,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/PlayMusic/1403",
+      "prompt": 244,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/AddToPlaylist/735",
+      "prompt": 243,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/RateBook/627",
+      "prompt": 235,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1548",
+      "prompt": 244,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/RateBook/1835",
+      "prompt": 234,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/AddToPlaylist/249",
+      "prompt": 240,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1366",
+      "prompt": 246,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1700",
+      "prompt": 239,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/GetWeather/113",
+      "prompt": 243,
+      "answer": 45
+    },
+    {
+      "id": "snips/train/BookRestaurant/1087",
+      "prompt": 244,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1312",
+      "prompt": 236,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1725",
+      "prompt": 250,
+      "answer": 49
+    },
+    {
+      "id": "snips/train/PlayMusic/772",
+      "prompt": 241,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/AddToPlaylist/267",
+      "prompt": 240,
+      "answer": 39
+    },
+    {
+      "id": "snips/train/BookRestaurant/779",
+      "prompt": 251,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/863",
+      "prompt": 239,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/PlayMusic/600",
+      "prompt": 239,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/PlayMusic/319",
+      "prompt": 240,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1150",
+      "prompt": 236,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/RateBook/506",
+      "prompt": 237,
+      "answer": 47
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/734",
+      "prompt": 240,
+      "answer": 25
+    },
+    {
+      "id": "snips/train/GetWeather/552",
+      "prompt": 241,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/RateBook/1710",
+      "prompt": 239,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/BookRestaurant/283",
+      "prompt": 240,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/GetWeather/1472",
+      "prompt": 248,
+      "answer": 35
+    },
+    {
+      "id": "snips/train/AddToPlaylist/685",
+      "prompt": 242,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/307",
+      "prompt": 246,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/PlayMusic/1874",
+      "prompt": 236,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/GetWeather/1103",
+      "prompt": 239,
+      "answer": 31
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1666",
+      "prompt": 243,
+      "answer": 42
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/1836",
+      "prompt": 235,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/GetWeather/1783",
+      "prompt": 237,
+      "answer": 19
+    },
+    {
+      "id": "snips/train/PlayMusic/1652",
+      "prompt": 238,
+      "answer": 20
+    },
+    {
+      "id": "snips/train/RateBook/1099",
+      "prompt": 245,
+      "answer": 50
+    },
+    {
+      "id": "snips/train/AddToPlaylist/1429",
+      "prompt": 238,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/695",
+      "prompt": 236,
+      "answer": 24
+    },
+    {
+      "id": "snips/train/PlayMusic/1244",
+      "prompt": 240,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/RateBook/1804",
+      "prompt": 236,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/SearchCreativeWork/64",
+      "prompt": 235,
+      "answer": 30
+    },
+    {
+      "id": "snips/train/PlayMusic/259",
+      "prompt": 246,
+      "answer": 36
+    },
+    {
+      "id": "snips/train/RateBook/634",
+      "prompt": 237,
+      "answer": 46
+    },
+    {
+      "id": "snips/train/RateBook/899",
+      "prompt": 236,
+      "answer": 40
+    },
+    {
+      "id": "snips/train/RateBook/782",
+      "prompt": 247,
+      "answer": 55
+    },
+    {
+      "id": "snips/train/PlayMusic/315",
+      "prompt": 235,
+      "answer": 29
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1524",
+      "prompt": 240,
+      "answer": 43
+    },
+    {
+      "id": "snips/train/SearchScreeningEvent/1236",
+      "prompt": 239,
+      "answer": 33
+    },
+    {
+      "id": "snips/train/GetWeather/1375",
+      "prompt": 250,
+      "answer": 51
+    },
+    {
+      "id": "snips/train/PlayMusic/1200",
+      "prompt": 244,
+      "answer": 41
+    },
+    {
+      "id": "snips/train/GetWeather/1150",
+      "prompt": 246,
+      "answer": 37
+    },
+    {
+      "id": "snips/train/PlayMusic/1313",
+      "prompt": 241,
+      "answer": 32
+    },
+    {
+      "id": "snips/train/PlayMusic/257",
+      "prompt": 247,
+      "answer": 40
+    }
+  ],
+  "steps": [
+    {
+      "examples_seen": 8,
+      "loss": 1.6622579097747803,
+      "grad_norm": 7.1922688484191895,
+      "elapsed_seconds": 1.9706758750253357
+    },
+    {
+      "examples_seen": 16,
+      "loss": 1.3058186769485474,
+      "grad_norm": 4.643290996551514,
+      "elapsed_seconds": 4.071802583988756
+    },
+    {
+      "examples_seen": 24,
+      "loss": 0.7423869371414185,
+      "grad_norm": 4.146701812744141,
+      "elapsed_seconds": 5.836931042023934
+    },
+    {
+      "examples_seen": 32,
+      "loss": 0.5865060091018677,
+      "grad_norm": 5.11279821395874,
+      "elapsed_seconds": 7.609559292031918
+    },
+    {
+      "examples_seen": 40,
+      "loss": 0.5527952909469604,
+      "grad_norm": 5.332263469696045,
+      "elapsed_seconds": 9.416124709008727
+    },
+    {
+      "examples_seen": 48,
+      "loss": 0.23649567365646362,
+      "grad_norm": 5.3784074783325195,
+      "elapsed_seconds": 11.206851917027961
+    },
+    {
+      "examples_seen": 56,
+      "loss": 0.2844422161579132,
+      "grad_norm": 2.997086763381958,
+      "elapsed_seconds": 13.026418625027873
+    },
+    {
+      "examples_seen": 64,
+      "loss": 0.19267673790454865,
+      "grad_norm": 1.5606141090393066,
+      "elapsed_seconds": 14.885832042025868
+    },
+    {
+      "examples_seen": 72,
+      "loss": 0.29830554127693176,
+      "grad_norm": 2.5639395713806152,
+      "elapsed_seconds": 16.794644459034316
+    },
+    {
+      "examples_seen": 80,
+      "loss": 0.2789842486381531,
+      "grad_norm": 1.7219510078430176,
+      "elapsed_seconds": 18.709822667005938
+    },
+    {
+      "examples_seen": 88,
+      "loss": 0.3313571512699127,
+      "grad_norm": 2.187885046005249,
+      "elapsed_seconds": 20.787883749988396
+    },
+    {
+      "examples_seen": 96,
+      "loss": 0.22133922576904297,
+      "grad_norm": 1.959318995475769,
+      "elapsed_seconds": 22.888360167038627
+    },
+    {
+      "examples_seen": 104,
+      "loss": 0.25687482953071594,
+      "grad_norm": 1.5862319469451904,
+      "elapsed_seconds": 24.963603499985766
+    },
+    {
+      "examples_seen": 112,
+      "loss": 0.19100035727024078,
+      "grad_norm": 1.5537269115447998,
+      "elapsed_seconds": 26.661649584013503
+    },
+    {
+      "examples_seen": 120,
+      "loss": 0.23935115337371826,
+      "grad_norm": 1.8275201320648193,
+      "elapsed_seconds": 28.537713750032708
+    },
+    {
+      "examples_seen": 128,
+      "loss": 0.16432830691337585,
+      "grad_norm": 1.2910027503967285,
+      "elapsed_seconds": 30.32478954200633
+    },
+    {
+      "examples_seen": 136,
+      "loss": 0.1768687516450882,
+      "grad_norm": 1.6463044881820679,
+      "elapsed_seconds": 32.537733000004664
+    },
+    {
+      "examples_seen": 144,
+      "loss": 0.1744483858346939,
+      "grad_norm": 1.2274930477142334,
+      "elapsed_seconds": 34.39446662500268
+    },
+    {
+      "examples_seen": 152,
+      "loss": 0.268785685300827,
+      "grad_norm": 2.2541635036468506,
+      "elapsed_seconds": 36.04193120903801
+    },
+    {
+      "examples_seen": 160,
+      "loss": 0.20998515188694,
+      "grad_norm": 1.4221376180648804,
+      "elapsed_seconds": 37.584145208995324
+    },
+    {
+      "examples_seen": 168,
+      "loss": 0.22708660364151,
+      "grad_norm": 2.574131488800049,
+      "elapsed_seconds": 39.65797487500822
+    },
+    {
+      "examples_seen": 176,
+      "loss": 0.08451145142316818,
+      "grad_norm": 1.5650007724761963,
+      "elapsed_seconds": 41.660830625041854
+    },
+    {
+      "examples_seen": 184,
+      "loss": 0.16495417058467865,
+      "grad_norm": 1.7838129997253418,
+      "elapsed_seconds": 43.51871375000337
+    },
+    {
+      "examples_seen": 192,
+      "loss": 0.2142188847064972,
+      "grad_norm": 1.3893237113952637,
+      "elapsed_seconds": 45.41138204198796
+    },
+    {
+      "examples_seen": 200,
+      "loss": 0.14917857944965363,
+      "grad_norm": 1.6019419431686401,
+      "elapsed_seconds": 46.853515750030056
+    },
+    {
+      "examples_seen": 208,
+      "loss": 0.2569939196109772,
+      "grad_norm": 1.8789633512496948,
+      "elapsed_seconds": 48.84451975004049
+    },
+    {
+      "examples_seen": 216,
+      "loss": 0.2531608045101166,
+      "grad_norm": 1.6573412418365479,
+      "elapsed_seconds": 51.07139575004112
+    },
+    {
+      "examples_seen": 224,
+      "loss": 0.2001858949661255,
+      "grad_norm": 1.3362970352172852,
+      "elapsed_seconds": 52.83328112500021
+    },
+    {
+      "examples_seen": 232,
+      "loss": 0.27615711092948914,
+      "grad_norm": 1.8402034044265747,
+      "elapsed_seconds": 54.59769016702194
+    },
+    {
+      "examples_seen": 240,
+      "loss": 0.1788294017314911,
+      "grad_norm": 1.5922449827194214,
+      "elapsed_seconds": 56.11968404200161
+    },
+    {
+      "examples_seen": 248,
+      "loss": 0.18932437896728516,
+      "grad_norm": 1.4765514135360718,
+      "elapsed_seconds": 58.07762554200599
+    },
+    {
+      "examples_seen": 256,
+      "loss": 0.12042810022830963,
+      "grad_norm": 1.0231074094772339,
+      "elapsed_seconds": 59.825597291986924
+    },
+    {
+      "examples_seen": 264,
+      "loss": 0.19722425937652588,
+      "grad_norm": 1.4732533693313599,
+      "elapsed_seconds": 61.61080679204315
+    },
+    {
+      "examples_seen": 272,
+      "loss": 0.23120620846748352,
+      "grad_norm": 2.285634994506836,
+      "elapsed_seconds": 63.796331833989825
+    },
+    {
+      "examples_seen": 280,
+      "loss": 0.18194079399108887,
+      "grad_norm": 1.3296414613723755,
+      "elapsed_seconds": 65.51838283403777
+    },
+    {
+      "examples_seen": 288,
+      "loss": 0.21611803770065308,
+      "grad_norm": 1.3866772651672363,
+      "elapsed_seconds": 67.26084454200463
+    },
+    {
+      "examples_seen": 296,
+      "loss": 0.15030121803283691,
+      "grad_norm": 1.1191959381103516,
+      "elapsed_seconds": 68.9037030840409
+    },
+    {
+      "examples_seen": 304,
+      "loss": 0.21196654438972473,
+      "grad_norm": 1.4204981327056885,
+      "elapsed_seconds": 70.5226016670349
+    },
+    {
+      "examples_seen": 312,
+      "loss": 0.15144126117229462,
+      "grad_norm": 1.1537011861801147,
+      "elapsed_seconds": 72.31033562502125
+    },
+    {
+      "examples_seen": 320,
+      "loss": 0.08131314814090729,
+      "grad_norm": 0.8251211047172546,
+      "elapsed_seconds": 74.06574616703438
+    },
+    {
+      "examples_seen": 328,
+      "loss": 0.11281583458185196,
+      "grad_norm": 1.2284893989562988,
+      "elapsed_seconds": 75.70163866702933
+    },
+    {
+      "examples_seen": 336,
+      "loss": 0.14952728152275085,
+      "grad_norm": 1.1994842290878296,
+      "elapsed_seconds": 77.40453791699838
+    },
+    {
+      "examples_seen": 344,
+      "loss": 0.12677741050720215,
+      "grad_norm": 1.1682758331298828,
+      "elapsed_seconds": 78.92680279200431
+    },
+    {
+      "examples_seen": 352,
+      "loss": 0.20799894630908966,
+      "grad_norm": 1.9970003366470337,
+      "elapsed_seconds": 80.91632066702005
+    },
+    {
+      "examples_seen": 360,
+      "loss": 0.26028910279273987,
+      "grad_norm": 1.6848284006118774,
+      "elapsed_seconds": 82.80526070902124
+    },
+    {
+      "examples_seen": 368,
+      "loss": 0.13922898471355438,
+      "grad_norm": 1.2333182096481323,
+      "elapsed_seconds": 84.34276016702643
+    },
+    {
+      "examples_seen": 376,
+      "loss": 0.14622902870178223,
+      "grad_norm": 1.3091596364974976,
+      "elapsed_seconds": 86.13024520903127
+    },
+    {
+      "examples_seen": 384,
+      "loss": 0.15746921300888062,
+      "grad_norm": 1.0173654556274414,
+      "elapsed_seconds": 87.6192218750366
+    },
+    {
+      "examples_seen": 392,
+      "loss": 0.1107068881392479,
+      "grad_norm": 1.107825756072998,
+      "elapsed_seconds": 89.26227079203818
+    },
+    {
+      "examples_seen": 400,
+      "loss": 0.20416709780693054,
+      "grad_norm": 1.3717683553695679,
+      "elapsed_seconds": 90.87808304198552
+    },
+    {
+      "examples_seen": 408,
+      "loss": 0.1475975662469864,
+      "grad_norm": 0.937324047088623,
+      "elapsed_seconds": 92.52979150001192
+    },
+    {
+      "examples_seen": 416,
+      "loss": 0.13062205910682678,
+      "grad_norm": 1.4020026922225952,
+      "elapsed_seconds": 94.20177929202328
+    },
+    {
+      "examples_seen": 424,
+      "loss": 0.1849130243062973,
+      "grad_norm": 1.1771209239959717,
+      "elapsed_seconds": 96.25187675002962
+    },
+    {
+      "examples_seen": 432,
+      "loss": 0.08857815712690353,
+      "grad_norm": 0.737808108329773,
+      "elapsed_seconds": 98.04173183400417
+    },
+    {
+      "examples_seen": 440,
+      "loss": 0.14877952635288239,
+      "grad_norm": 1.2128688097000122,
+      "elapsed_seconds": 99.62656066700583
+    },
+    {
+      "examples_seen": 448,
+      "loss": 0.1164279654622078,
+      "grad_norm": 1.2807163000106812,
+      "elapsed_seconds": 101.19299579202197
+    },
+    {
+      "examples_seen": 456,
+      "loss": 0.14711546897888184,
+      "grad_norm": 1.8363957405090332,
+      "elapsed_seconds": 102.55878912500339
+    },
+    {
+      "examples_seen": 464,
+      "loss": 0.09149764478206635,
+      "grad_norm": 1.2932932376861572,
+      "elapsed_seconds": 104.0397009170265
+    },
+    {
+      "examples_seen": 472,
+      "loss": 0.1172804906964302,
+      "grad_norm": 0.8338971138000488,
+      "elapsed_seconds": 105.95504208403872
+    },
+    {
+      "examples_seen": 480,
+      "loss": 0.15203875303268433,
+      "grad_norm": 1.4397318363189697,
+      "elapsed_seconds": 108.0738390419865
+    },
+    {
+      "examples_seen": 488,
+      "loss": 0.14467598497867584,
+      "grad_norm": 1.0740617513656616,
+      "elapsed_seconds": 109.81423558399547
+    },
+    {
+      "examples_seen": 496,
+      "loss": 0.11892469227313995,
+      "grad_norm": 1.089051365852356,
+      "elapsed_seconds": 111.43856229202356
+    },
+    {
+      "examples_seen": 504,
+      "loss": 0.10098378360271454,
+      "grad_norm": 1.0331535339355469,
+      "elapsed_seconds": 112.89752729202155
+    },
+    {
+      "examples_seen": 512,
+      "loss": 0.1667850762605667,
+      "grad_norm": 1.358735203742981,
+      "elapsed_seconds": 114.41820337501122
+    },
+    {
+      "examples_seen": 520,
+      "loss": 0.13518227636814117,
+      "grad_norm": 1.335248589515686,
+      "elapsed_seconds": 116.22790137503762
+    },
+    {
+      "examples_seen": 528,
+      "loss": 0.10618232190608978,
+      "grad_norm": 1.0284515619277954,
+      "elapsed_seconds": 117.83747037500143
+    },
+    {
+      "examples_seen": 536,
+      "loss": 0.10945548862218857,
+      "grad_norm": 0.6859069466590881,
+      "elapsed_seconds": 119.64212229201803
+    },
+    {
+      "examples_seen": 544,
+      "loss": 0.16703684628009796,
+      "grad_norm": 1.0454093217849731,
+      "elapsed_seconds": 121.40323558403179
+    },
+    {
+      "examples_seen": 552,
+      "loss": 0.059610750526189804,
+      "grad_norm": 0.7165560126304626,
+      "elapsed_seconds": 123.05514879198745
+    },
+    {
+      "examples_seen": 560,
+      "loss": 0.06737486273050308,
+      "grad_norm": 0.7455490827560425,
+      "elapsed_seconds": 124.60338195902295
+    },
+    {
+      "examples_seen": 568,
+      "loss": 0.1346997171640396,
+      "grad_norm": 1.2760862112045288,
+      "elapsed_seconds": 126.69816079200245
+    },
+    {
+      "examples_seen": 576,
+      "loss": 0.17743617296218872,
+      "grad_norm": 1.1204200983047485,
+      "elapsed_seconds": 128.37868529203115
+    },
+    {
+      "examples_seen": 584,
+      "loss": 0.0669834315776825,
+      "grad_norm": 0.9385852217674255,
+      "elapsed_seconds": 130.04121620900696
+    },
+    {
+      "examples_seen": 592,
+      "loss": 0.17645873129367828,
+      "grad_norm": 1.1545840501785278,
+      "elapsed_seconds": 131.87920316698728
+    },
+    {
+      "examples_seen": 600,
+      "loss": 0.07401945441961288,
+      "grad_norm": 0.7674221992492676,
+      "elapsed_seconds": 133.8078974590171
+    },
+    {
+      "examples_seen": 608,
+      "loss": 0.117344930768013,
+      "grad_norm": 1.1752535104751587,
+      "elapsed_seconds": 135.96899066702463
+    },
+    {
+      "examples_seen": 616,
+      "loss": 0.1259770691394806,
+      "grad_norm": 1.4106062650680542,
+      "elapsed_seconds": 137.8140610420378
+    },
+    {
+      "examples_seen": 624,
+      "loss": 0.15165051817893982,
+      "grad_norm": 1.3567508459091187,
+      "elapsed_seconds": 139.49189895903692
+    },
+    {
+      "examples_seen": 632,
+      "loss": 0.08018970489501953,
+      "grad_norm": 0.9121366739273071,
+      "elapsed_seconds": 141.2387719170074
+    },
+    {
+      "examples_seen": 640,
+      "loss": 0.053167447447776794,
+      "grad_norm": 0.7198752760887146,
+      "elapsed_seconds": 142.58881395903882
+    },
+    {
+      "examples_seen": 648,
+      "loss": 0.09844662249088287,
+      "grad_norm": 0.9343367218971252,
+      "elapsed_seconds": 144.34993479202967
+    },
+    {
+      "examples_seen": 656,
+      "loss": 0.08277298510074615,
+      "grad_norm": 1.1456122398376465,
+      "elapsed_seconds": 146.09925729199313
+    },
+    {
+      "examples_seen": 664,
+      "loss": 0.07991974800825119,
+      "grad_norm": 0.8691635131835938,
+      "elapsed_seconds": 147.68255195900565
+    },
+    {
+      "examples_seen": 672,
+      "loss": 0.10987559705972672,
+      "grad_norm": 1.182127594947815,
+      "elapsed_seconds": 149.340591959015
+    },
+    {
+      "examples_seen": 680,
+      "loss": 0.10382352024316788,
+      "grad_norm": 1.1346925497055054,
+      "elapsed_seconds": 151.18383029202232
+    },
+    {
+      "examples_seen": 688,
+      "loss": 0.07572818547487259,
+      "grad_norm": 0.8180685043334961,
+      "elapsed_seconds": 152.78531429200666
+    },
+    {
+      "examples_seen": 696,
+      "loss": 0.11760018765926361,
+      "grad_norm": 1.076845645904541,
+      "elapsed_seconds": 154.55955425003776
+    },
+    {
+      "examples_seen": 704,
+      "loss": 0.043785400688648224,
+      "grad_norm": 0.7653220891952515,
+      "elapsed_seconds": 156.47367400000803
+    },
+    {
+      "examples_seen": 712,
+      "loss": 0.09325043112039566,
+      "grad_norm": 1.5969091653823853,
+      "elapsed_seconds": 158.06016970903147
+    },
+    {
+      "examples_seen": 720,
+      "loss": 0.12386079132556915,
+      "grad_norm": 0.8985008597373962,
+      "elapsed_seconds": 159.73142308404204
+    },
+    {
+      "examples_seen": 728,
+      "loss": 0.12452846765518188,
+      "grad_norm": 1.4684131145477295,
+      "elapsed_seconds": 161.44207229203312
+    },
+    {
+      "examples_seen": 736,
+      "loss": 0.13657286763191223,
+      "grad_norm": 1.1681244373321533,
+      "elapsed_seconds": 163.45697887503775
+    },
+    {
+      "examples_seen": 744,
+      "loss": 0.14096786081790924,
+      "grad_norm": 1.1482490301132202,
+      "elapsed_seconds": 165.4934578340035
+    },
+    {
+      "examples_seen": 752,
+      "loss": 0.06272079795598984,
+      "grad_norm": 0.711112380027771,
+      "elapsed_seconds": 167.20244591700612
+    },
+    {
+      "examples_seen": 760,
+      "loss": 0.08342938870191574,
+      "grad_norm": 1.0988585948944092,
+      "elapsed_seconds": 169.0205827089958
+    },
+    {
+      "examples_seen": 768,
+      "loss": 0.13988465070724487,
+      "grad_norm": 1.1370822191238403,
+      "elapsed_seconds": 170.60019662498962
+    },
+    {
+      "examples_seen": 776,
+      "loss": 0.08656308799982071,
+      "grad_norm": 0.902532160282135,
+      "elapsed_seconds": 172.3929132919875
+    },
+    {
+      "examples_seen": 784,
+      "loss": 0.1377718299627304,
+      "grad_norm": 1.012583613395691,
+      "elapsed_seconds": 174.03185033402406
+    },
+    {
+      "examples_seen": 792,
+      "loss": 0.1549730747938156,
+      "grad_norm": 1.1206570863723755,
+      "elapsed_seconds": 175.75252641702536
+    },
+    {
+      "examples_seen": 800,
+      "loss": 0.1448322832584381,
+      "grad_norm": 1.4034956693649292,
+      "elapsed_seconds": 177.11196491704322
+    },
+    {
+      "examples_seen": 808,
+      "loss": 0.10737919807434082,
+      "grad_norm": 1.0649231672286987,
+      "elapsed_seconds": 178.9154082920286
+    },
+    {
+      "examples_seen": 816,
+      "loss": 0.1522781103849411,
+      "grad_norm": 1.1162923574447632,
+      "elapsed_seconds": 181.09745079203276
+    },
+    {
+      "examples_seen": 824,
+      "loss": 0.09717795252799988,
+      "grad_norm": 0.7773509621620178,
+      "elapsed_seconds": 182.9256400000304
+    },
+    {
+      "examples_seen": 832,
+      "loss": 0.0972934439778328,
+      "grad_norm": 0.9497714042663574,
+      "elapsed_seconds": 184.65944554202724
+    },
+    {
+      "examples_seen": 840,
+      "loss": 0.10973227769136429,
+      "grad_norm": 1.055806279182434,
+      "elapsed_seconds": 186.26863700000104
+    },
+    {
+      "examples_seen": 848,
+      "loss": 0.10586327314376831,
+      "grad_norm": 0.9753579497337341,
+      "elapsed_seconds": 188.80397504201392
+    },
+    {
+      "examples_seen": 856,
+      "loss": 0.05261896550655365,
+      "grad_norm": 0.5669571757316589,
+      "elapsed_seconds": 190.62774691701634
+    },
+    {
+      "examples_seen": 864,
+      "loss": 0.11012423038482666,
+      "grad_norm": 1.1481600999832153,
+      "elapsed_seconds": 192.8211047500372
+    },
+    {
+      "examples_seen": 872,
+      "loss": 0.10903232544660568,
+      "grad_norm": 0.9487286806106567,
+      "elapsed_seconds": 194.31062462500995
+    },
+    {
+      "examples_seen": 880,
+      "loss": 0.10271508991718292,
+      "grad_norm": 0.8705578446388245,
+      "elapsed_seconds": 195.9862620420172
+    },
+    {
+      "examples_seen": 888,
+      "loss": 0.09280957281589508,
+      "grad_norm": 0.9860650897026062,
+      "elapsed_seconds": 197.76569395902334
+    },
+    {
+      "examples_seen": 896,
+      "loss": 0.04092566668987274,
+      "grad_norm": 0.5151805877685547,
+      "elapsed_seconds": 199.4167457090225
+    },
+    {
+      "examples_seen": 904,
+      "loss": 0.14023791253566742,
+      "grad_norm": 0.992049515247345,
+      "elapsed_seconds": 201.50026070902823
+    },
+    {
+      "examples_seen": 912,
+      "loss": 0.0851442888379097,
+      "grad_norm": 0.7799626588821411,
+      "elapsed_seconds": 203.21199812501436
+    },
+    {
+      "examples_seen": 920,
+      "loss": 0.04279283806681633,
+      "grad_norm": 0.6286357641220093,
+      "elapsed_seconds": 205.25179145904258
+    },
+    {
+      "examples_seen": 928,
+      "loss": 0.11338087171316147,
+      "grad_norm": 0.8669679760932922,
+      "elapsed_seconds": 207.530009042006
+    },
+    {
+      "examples_seen": 936,
+      "loss": 0.056753601878881454,
+      "grad_norm": 0.8967099189758301,
+      "elapsed_seconds": 209.1534583750181
+    },
+    {
+      "examples_seen": 944,
+      "loss": 0.17486600577831268,
+      "grad_norm": 1.2350062131881714,
+      "elapsed_seconds": 211.5709115419886
+    },
+    {
+      "examples_seen": 952,
+      "loss": 0.09780699759721756,
+      "grad_norm": 0.7955278158187866,
+      "elapsed_seconds": 213.4358764589997
+    },
+    {
+      "examples_seen": 960,
+      "loss": 0.10466258972883224,
+      "grad_norm": 1.0895367860794067,
+      "elapsed_seconds": 215.4746896669967
+    },
+    {
+      "examples_seen": 968,
+      "loss": 0.08625341206789017,
+      "grad_norm": 1.0342509746551514,
+      "elapsed_seconds": 217.49801437504357
+    },
+    {
+      "examples_seen": 976,
+      "loss": 0.07930194586515427,
+      "grad_norm": 0.7582213282585144,
+      "elapsed_seconds": 219.15673687501112
+    },
+    {
+      "examples_seen": 984,
+      "loss": 0.06273474544286728,
+      "grad_norm": 0.6767299771308899,
+      "elapsed_seconds": 220.49765583401313
+    },
+    {
+      "examples_seen": 992,
+      "loss": 0.08964864909648895,
+      "grad_norm": 0.8046499490737915,
+      "elapsed_seconds": 222.24295587500092
+    },
+    {
+      "examples_seen": 1000,
+      "loss": 0.09194008260965347,
+      "grad_norm": 1.0867228507995605,
+      "elapsed_seconds": 223.85249295900576
+    },
+    {
+      "examples_seen": 1008,
+      "loss": 0.07768093049526215,
+      "grad_norm": 0.972814679145813,
+      "elapsed_seconds": 225.39821537502576
+    },
+    {
+      "examples_seen": 1016,
+      "loss": 0.07125917822122574,
+      "grad_norm": 0.7975063920021057,
+      "elapsed_seconds": 227.11862820899114
+    },
+    {
+      "examples_seen": 1024,
+      "loss": 0.10625935345888138,
+      "grad_norm": 0.8056852221488953,
+      "elapsed_seconds": 229.5824142920319
+    },
+    {
+      "examples_seen": 1032,
+      "loss": 0.0922439768910408,
+      "grad_norm": 0.8720712065696716,
+      "elapsed_seconds": 231.35823766700923
+    },
+    {
+      "examples_seen": 1040,
+      "loss": 0.17162249982357025,
+      "grad_norm": 1.7064250707626343,
+      "elapsed_seconds": 233.59284566703718
+    },
+    {
+      "examples_seen": 1048,
+      "loss": 0.07378935813903809,
+      "grad_norm": 0.9944499731063843,
+      "elapsed_seconds": 235.5178267500014
+    },
+    {
+      "examples_seen": 1056,
+      "loss": 0.1230676919221878,
+      "grad_norm": 0.8065476417541504,
+      "elapsed_seconds": 237.2978014590335
+    },
+    {
+      "examples_seen": 1064,
+      "loss": 0.10552787780761719,
+      "grad_norm": 0.7810555696487427,
+      "elapsed_seconds": 239.5901266669971
+    },
+    {
+      "examples_seen": 1072,
+      "loss": 0.07821991294622421,
+      "grad_norm": 0.8106257319450378,
+      "elapsed_seconds": 241.70452725002542
+    },
+    {
+      "examples_seen": 1080,
+      "loss": 0.11586525291204453,
+      "grad_norm": 0.8235706686973572,
+      "elapsed_seconds": 243.6668383750366
+    },
+    {
+      "examples_seen": 1088,
+      "loss": 0.13880585134029388,
+      "grad_norm": 1.1018201112747192,
+      "elapsed_seconds": 245.41729595902143
+    },
+    {
+      "examples_seen": 1096,
+      "loss": 0.10338139533996582,
+      "grad_norm": 1.048383355140686,
+      "elapsed_seconds": 247.33974062500056
+    },
+    {
+      "examples_seen": 1104,
+      "loss": 0.11162029206752777,
+      "grad_norm": 0.5846024751663208,
+      "elapsed_seconds": 248.9636231670156
+    },
+    {
+      "examples_seen": 1112,
+      "loss": 0.09305737912654877,
+      "grad_norm": 0.9262915849685669,
+      "elapsed_seconds": 250.650048584037
+    },
+    {
+      "examples_seen": 1120,
+      "loss": 0.1783333718776703,
+      "grad_norm": 1.0595752000808716,
+      "elapsed_seconds": 252.36039970902493
+    },
+    {
+      "examples_seen": 1128,
+      "loss": 0.052654463797807693,
+      "grad_norm": 0.5319518446922302,
+      "elapsed_seconds": 253.9236849170411
+    },
+    {
+      "examples_seen": 1136,
+      "loss": 0.09200458973646164,
+      "grad_norm": 0.8670473694801331,
+      "elapsed_seconds": 255.83564570901217
+    },
+    {
+      "examples_seen": 1144,
+      "loss": 0.047842931002378464,
+      "grad_norm": 0.6276301145553589,
+      "elapsed_seconds": 257.65446679200977
+    },
+    {
+      "examples_seen": 1152,
+      "loss": 0.17458215355873108,
+      "grad_norm": 1.1971343755722046,
+      "elapsed_seconds": 259.24404666700866
+    },
+    {
+      "examples_seen": 1160,
+      "loss": 0.15818169713020325,
+      "grad_norm": 1.0574270486831665,
+      "elapsed_seconds": 261.1736307500396
+    },
+    {
+      "examples_seen": 1168,
+      "loss": 0.14908194541931152,
+      "grad_norm": 0.9703845977783203,
+      "elapsed_seconds": 264.0281219999888
+    },
+    {
+      "examples_seen": 1176,
+      "loss": 0.05921333283185959,
+      "grad_norm": 0.7097682952880859,
+      "elapsed_seconds": 265.82160600001225
+    },
+    {
+      "examples_seen": 1184,
+      "loss": 0.08790027350187302,
+      "grad_norm": 0.8177458643913269,
+      "elapsed_seconds": 267.6131617919891
+    },
+    {
+      "examples_seen": 1192,
+      "loss": 0.07247091829776764,
+      "grad_norm": 0.7766653299331665,
+      "elapsed_seconds": 269.54160191700794
+    },
+    {
+      "examples_seen": 1200,
+      "loss": 0.066439189016819,
+      "grad_norm": 0.7514945268630981,
+      "elapsed_seconds": 271.77712929202244
+    },
+    {
+      "examples_seen": 1208,
+      "loss": 0.09638267010450363,
+      "grad_norm": 0.8679167628288269,
+      "elapsed_seconds": 273.5926393340342
+    },
+    {
+      "examples_seen": 1216,
+      "loss": 0.07997933030128479,
+      "grad_norm": 0.7009605765342712,
+      "elapsed_seconds": 275.52400854200823
+    },
+    {
+      "examples_seen": 1224,
+      "loss": 0.04564419388771057,
+      "grad_norm": 0.5579311847686768,
+      "elapsed_seconds": 277.19504358404083
+    },
+    {
+      "examples_seen": 1232,
+      "loss": 0.10032637417316437,
+      "grad_norm": 1.1382184028625488,
+      "elapsed_seconds": 278.6021145840059
+    },
+    {
+      "examples_seen": 1240,
+      "loss": 0.05838465690612793,
+      "grad_norm": 0.9289453625679016,
+      "elapsed_seconds": 280.0465572089888
+    },
+    {
+      "examples_seen": 1248,
+      "loss": 0.08620526641607285,
+      "grad_norm": 1.0210222005844116,
+      "elapsed_seconds": 281.69956754200393
+    },
+    {
+      "examples_seen": 1256,
+      "loss": 0.0599171444773674,
+      "grad_norm": 0.7548109292984009,
+      "elapsed_seconds": 283.65281691699056
+    },
+    {
+      "examples_seen": 1264,
+      "loss": 0.08579783141613007,
+      "grad_norm": 1.04684317111969,
+      "elapsed_seconds": 285.39225050003733
+    },
+    {
+      "examples_seen": 1272,
+      "loss": 0.11101484298706055,
+      "grad_norm": 0.9635098576545715,
+      "elapsed_seconds": 287.89736837503733
+    },
+    {
+      "examples_seen": 1280,
+      "loss": 0.08093472570180893,
+      "grad_norm": 0.9278032779693604,
+      "elapsed_seconds": 290.4589874999947
+    },
+    {
+      "examples_seen": 1288,
+      "loss": 0.05521272122859955,
+      "grad_norm": 0.6778519749641418,
+      "elapsed_seconds": 292.35074954200536
+    },
+    {
+      "examples_seen": 1296,
+      "loss": 0.10333909094333649,
+      "grad_norm": 0.9916666150093079,
+      "elapsed_seconds": 294.1729540420347
+    },
+    {
+      "examples_seen": 1304,
+      "loss": 0.05419289693236351,
+      "grad_norm": 0.7211092710494995,
+      "elapsed_seconds": 295.978101292043
+    },
+    {
+      "examples_seen": 1312,
+      "loss": 0.0723743811249733,
+      "grad_norm": 0.6717475652694702,
+      "elapsed_seconds": 297.82706845900975
+    },
+    {
+      "examples_seen": 1320,
+      "loss": 0.10732763260602951,
+      "grad_norm": 1.2188072204589844,
+      "elapsed_seconds": 299.49091212503845
+    },
+    {
+      "examples_seen": 1328,
+      "loss": 0.10048525780439377,
+      "grad_norm": 0.8055424690246582,
+      "elapsed_seconds": 301.4525597090251
+    },
+    {
+      "examples_seen": 1336,
+      "loss": 0.10872916132211685,
+      "grad_norm": 0.9437533617019653,
+      "elapsed_seconds": 303.16029808402527
+    },
+    {
+      "examples_seen": 1344,
+      "loss": 0.04786171391606331,
+      "grad_norm": 0.6015841364860535,
+      "elapsed_seconds": 304.9424036249984
+    },
+    {
+      "examples_seen": 1352,
+      "loss": 0.11725420504808426,
+      "grad_norm": 1.0004295110702515,
+      "elapsed_seconds": 307.1709080840228
+    },
+    {
+      "examples_seen": 1360,
+      "loss": 0.06954365223646164,
+      "grad_norm": 0.7194766402244568,
+      "elapsed_seconds": 309.15606512501836
+    },
+    {
+      "examples_seen": 1368,
+      "loss": 0.04104536771774292,
+      "grad_norm": 0.8339712023735046,
+      "elapsed_seconds": 310.96413212502375
+    },
+    {
+      "examples_seen": 1376,
+      "loss": 0.08416124433279037,
+      "grad_norm": 0.887965977191925,
+      "elapsed_seconds": 312.65899766702205
+    },
+    {
+      "examples_seen": 1384,
+      "loss": 0.07787767052650452,
+      "grad_norm": 0.9580182433128357,
+      "elapsed_seconds": 314.33442145900335
+    },
+    {
+      "examples_seen": 1392,
+      "loss": 0.03561408817768097,
+      "grad_norm": 0.5150586366653442,
+      "elapsed_seconds": 316.40172716701636
+    },
+    {
+      "examples_seen": 1400,
+      "loss": 0.07864956557750702,
+      "grad_norm": 0.9743400812149048,
+      "elapsed_seconds": 318.67446641699644
+    },
+    {
+      "examples_seen": 1408,
+      "loss": 0.03218463063240051,
+      "grad_norm": 0.3757823407649994,
+      "elapsed_seconds": 320.71334975003265
+    },
+    {
+      "examples_seen": 1416,
+      "loss": 0.07025524973869324,
+      "grad_norm": 0.7906234860420227,
+      "elapsed_seconds": 322.97926329204347
+    },
+    {
+      "examples_seen": 1424,
+      "loss": 0.09013659507036209,
+      "grad_norm": 0.8947874307632446,
+      "elapsed_seconds": 325.29587483400246
+    },
+    {
+      "examples_seen": 1432,
+      "loss": 0.08262306451797485,
+      "grad_norm": 0.9991533160209656,
+      "elapsed_seconds": 327.34819633403094
+    },
+    {
+      "examples_seen": 1440,
+      "loss": 0.07953083515167236,
+      "grad_norm": 1.032588005065918,
+      "elapsed_seconds": 329.046230417036
+    },
+    {
+      "examples_seen": 1448,
+      "loss": 0.13936330378055573,
+      "grad_norm": 1.194946050643921,
+      "elapsed_seconds": 331.527374917001
+    },
+    {
+      "examples_seen": 1456,
+      "loss": 0.04936594516038895,
+      "grad_norm": 0.5975720882415771,
+      "elapsed_seconds": 333.0927022920223
+    },
+    {
+      "examples_seen": 1464,
+      "loss": 0.0684695616364479,
+      "grad_norm": 0.6590391397476196,
+      "elapsed_seconds": 334.8977600840153
+    },
+    {
+      "examples_seen": 1472,
+      "loss": 0.05305306240916252,
+      "grad_norm": 0.5579184889793396,
+      "elapsed_seconds": 336.64430620899657
+    },
+    {
+      "examples_seen": 1480,
+      "loss": 0.11052398383617401,
+      "grad_norm": 0.9161332249641418,
+      "elapsed_seconds": 338.3420478749904
+    },
+    {
+      "examples_seen": 1488,
+      "loss": 0.09684554487466812,
+      "grad_norm": 1.0500566959381104,
+      "elapsed_seconds": 339.9134184590075
+    },
+    {
+      "examples_seen": 1496,
+      "loss": 0.05964226648211479,
+      "grad_norm": 0.7997997403144836,
+      "elapsed_seconds": 341.6064490000135
+    },
+    {
+      "examples_seen": 1504,
+      "loss": 0.07904400676488876,
+      "grad_norm": 0.7458117604255676,
+      "elapsed_seconds": 343.439637375006
+    },
+    {
+      "examples_seen": 1512,
+      "loss": 0.05758798494935036,
+      "grad_norm": 0.6077834963798523,
+      "elapsed_seconds": 345.01968950004084
+    },
+    {
+      "examples_seen": 1520,
+      "loss": 0.11900391429662704,
+      "grad_norm": 1.123342752456665,
+      "elapsed_seconds": 346.82347350002965
+    },
+    {
+      "examples_seen": 1528,
+      "loss": 0.06592104583978653,
+      "grad_norm": 0.8010730147361755,
+      "elapsed_seconds": 348.66806533402996
+    },
+    {
+      "examples_seen": 1536,
+      "loss": 0.05992872640490532,
+      "grad_norm": 0.6093423962593079,
+      "elapsed_seconds": 350.4975172090344
+    }
+  ],
+  "task_tokens": 428400,
+  "supervised_answer_tokens": 57947,
+  "training_seconds": 350.4976178340148,
+  "run_seconds": 362.93207587499637,
+  "peak_mlx_bytes": 7260271728
+}

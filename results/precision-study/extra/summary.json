@@ -1,0 +1,1351 @@
+{
+  "interim": false,
+  "inference_path": "last-position-head-v1",
+  "scope": "Batch-eight free generation on 192 fresh Work-dev requests per dataset. The separate 16-request overlap checks decoded UTF-8 output equality and strict-score agreement against batch-one inference with identical checkpoint and precision. Batch-dependent outputs can differ. Read latency only from the separate timed, single-request study.",
+  "uncertainty": "Pointwise 95% percentile intervals from 4,000 paired request bootstrap resamples (seed 17) on the fresh panel. The 16 overlap requests are excluded from these estimates.",
+  "studies": {
+    "massive-strong": {
+      "seed": "local-m4/work-dev/v1",
+      "overlap_offset": 288,
+      "overlap_ids": [
+        "148",
+        "10022",
+        "8697",
+        "9874",
+        "16744",
+        "2693",
+        "15219",
+        "16448",
+        "4065",
+        "8068",
+        "2949",
+        "5968",
+        "9660",
+        "13462",
+        "7867",
+        "13842"
+      ],
+      "fresh_offset": 304,
+      "fresh_ids": [
+        "15297",
+        "3464",
+        "476",
+        "1334",
+        "5376",
+        "8270",
+        "6414",
+        "2161",
+        "11857",
+        "1277",
+        "11370",
+        "298",
+        "10614",
+        "14865",
+        "16027",
+        "1827",
+        "8491",
+        "7804",
+        "9069",
+        "5884",
+        "9489",
+        "8783",
+        "6607",
+        "9375",
+        "1910",
+        "14764",
+        "16026",
+        "6760",
+        "14527",
+        "10041",
+        "6990",
+        "10969",
+        "7731",
+        "2303",
+        "2598",
+        "14541",
+        "15596",
+        "2790",
+        "582",
+        "6520",
+        "16396",
+        "17102",
+        "2125",
+        "14796",
+        "11283",
+        "13797",
+        "11363",
+        "9123",
+        "15630",
+        "13037",
+        "8258",
+        "523",
+        "1771",
+        "16144",
+        "975",
+        "7131",
+        "10496",
+        "13198",
+        "15695",
+        "5943",
+        "9189",
+        "9287",
+        "3088",
+        "10629",
+        "4198",
+        "16570",
+        "12181",
+        "12667",
+        "4497",
+        "3940",
+        "11109",
+        "4705",
+        "11200",
+        "13139",
+        "13316",
+        "1934",
+        "8895",
+        "2353",
+        "12919",
+        "14755",
+        "10361",
+        "10157",
+        "7945",
+        "2590",
+        "10324",
+        "2919",
+        "295",
+        "11716",
+        "13339",
+        "8069",
+        "11553",
+        "9783",
+        "12149",
+        "1566",
+        "11196",
+        "2179",
+        "16487",
+        "14593",
+        "3551",
+        "617",
+        "12414",
+        "3094",
+        "13587",
+        "3394",
+        "14882",
+        "5189",
+        "12854",
+        "4131",
+        "16294",
+        "1902",
+        "12554",
+        "6808",
+        "7541",
+        "13658",
+        "11503",
+        "16030",
+        "10138",
+        "710",
+        "15903",
+        "3194",
+        "2073",
+        "4558",
+        "15265",
+        "11463",
+        "7310",
+        "2553",
+        "8953",
+        "13643",
+        "3151",
+        "16184",
+        "4775",
+        "16611",
+        "15090",
+        "14010",
+        "13490",
+        "13349",
+        "7782",
+        "12185",
+        "15460",
+        "15921",
+        "4243",
+        "763",
+        "10797",
+        "13373",
+        "2851",
+        "16025",
+        "7734",
+        "3865",
+        "4318",
+        "2740",
+        "9615",
+        "2518",
+        "5653",
+        "3148",
+        "5518",
+        "13118",
+        "15798",
+        "9982",
+        "8834",
+        "16945",
+        "9442",
+        "13756",
+        "616",
+        "4546",
+        "14267",
+        "10555",
+        "14390",
+        "10364",
+        "12764",
+        "6198",
+        "2323",
+        "4941",
+        "4752",
+        "6599",
+        "8263",
+        "10279",
+        "1687",
+        "6262",
+        "3285",
+        "16929",
+        "6115",
+        "16478",
+        "11077",
+        "9518",
+        "15930",
+        "8272",
+        "10291",
+        "15388",
+        "1196",
+        "13846",
+        "12888",
+        "16007"
+      ],
+      "complete": true,
+      "arms": {
+        "adapted-bf16": {
+          "overlap": {
+            "scalar_study": "massive-strong",
+            "samples": 16,
+            "same_output_bytes": 16,
+            "same_strict_score": 16,
+            "scalar_exact": 12,
+            "batched_exact": 12,
+            "byte_mismatches": []
+          },
+          "fresh": {
+            "samples": 192,
+            "exact": 108,
+            "intent_correct": 155,
+            "schema_valid": 192,
+            "eos": 192,
+            "with_slots": 137,
+            "exact_with_slots": 75,
+            "input_tokens": 95829,
+            "output_tokens": 3930,
+            "strict_accuracy": 0.5625,
+            "slot_metrics": {
+              "correct_slots": 133,
+              "predicted_slots": 193,
+              "gold_slots": 186,
+              "slot_micro_f1": 0.7018469656992085,
+              "missed_all_when_slots_expected": 10
+            }
+          },
+          "weight_bytes": 3441149952,
+          "checkpoint": "massive-bf16-lora6144",
+          "checkpoint_files_sha256": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "model.safetensors": "3633c76746c83681a35a01e9629fcc835816a9107a94482bd54e830af86bc79b"
+          },
+          "overlay_sha256": null,
+          "packed_bit_counts": {},
+          "precision_mask_sha256": null
+        },
+        "adapted-w8": {
+          "overlap": {
+            "scalar_study": "massive-strong",
+            "samples": 16,
+            "same_output_bytes": 15,
+            "same_strict_score": 16,
+            "scalar_exact": 12,
+            "batched_exact": 12,
+            "byte_mismatches": [
+              {
+                "id": "7867",
+                "scalar_exact": false,
+                "batch_exact": false
+              }
+            ]
+          },
+          "fresh": {
+            "samples": 192,
+            "exact": 112,
+            "intent_correct": 156,
+            "schema_valid": 192,
+            "eos": 192,
+            "with_slots": 137,
+            "exact_with_slots": 78,
+            "input_tokens": 95829,
+            "output_tokens": 3902,
+            "strict_accuracy": 0.5833333333333334,
+            "slot_metrics": {
+              "correct_slots": 136,
+              "predicted_slots": 190,
+              "gold_slots": 186,
+              "slot_micro_f1": 0.723404255319149,
+              "missed_all_when_slots_expected": 9
+            }
+          },
+          "weight_bytes": 2075904000,
+          "checkpoint": "massive-bf16-lora6144",
+          "checkpoint_files_sha256": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "model.safetensors": "3633c76746c83681a35a01e9629fcc835816a9107a94482bd54e830af86bc79b"
+          },
+          "overlay_sha256": null,
+          "packed_bit_counts": {
+            "8": 196
+          },
+          "precision_mask_sha256": null
+        },
+        "adapted-w6": {
+          "overlap": {
+            "scalar_study": "massive-strong",
+            "samples": 16,
+            "same_output_bytes": 16,
+            "same_strict_score": 16,
+            "scalar_exact": 12,
+            "batched_exact": 12,
+            "byte_mismatches": []
+          },
+          "fresh": {
+            "samples": 192,
+            "exact": 108,
+            "intent_correct": 155,
+            "schema_valid": 192,
+            "eos": 192,
+            "with_slots": 137,
+            "exact_with_slots": 77,
+            "input_tokens": 95829,
+            "output_tokens": 3967,
+            "strict_accuracy": 0.5625,
+            "slot_metrics": {
+              "correct_slots": 135,
+              "predicted_slots": 197,
+              "gold_slots": 186,
+              "slot_micro_f1": 0.7049608355091384,
+              "missed_all_when_slots_expected": 7
+            }
+          },
+          "weight_bytes": 1723582464,
+          "checkpoint": "massive-bf16-lora6144",
+          "checkpoint_files_sha256": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "model.safetensors": "3633c76746c83681a35a01e9629fcc835816a9107a94482bd54e830af86bc79b"
+          },
+          "overlay_sha256": null,
+          "packed_bit_counts": {
+            "6": 196
+          },
+          "precision_mask_sha256": null
+        },
+        "adapted-w4": {
+          "overlap": {
+            "scalar_study": "massive-strong",
+            "samples": 16,
+            "same_output_bytes": 16,
+            "same_strict_score": 16,
+            "scalar_exact": 13,
+            "batched_exact": 13,
+            "byte_mismatches": []
+          },
+          "fresh": {
+            "samples": 192,
+            "exact": 99,
+            "intent_correct": 149,
+            "schema_valid": 188,
+            "eos": 192,
+            "with_slots": 137,
+            "exact_with_slots": 63,
+            "input_tokens": 95829,
+            "output_tokens": 3723,
+            "strict_accuracy": 0.515625,
+            "slot_metrics": {
+              "correct_slots": 113,
+              "predicted_slots": 169,
+              "gold_slots": 186,
+              "slot_micro_f1": 0.6366197183098592,
+              "missed_all_when_slots_expected": 19
+            }
+          },
+          "weight_bytes": 1371260928,
+          "checkpoint": "massive-bf16-lora6144",
+          "checkpoint_files_sha256": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "model.safetensors": "3633c76746c83681a35a01e9629fcc835816a9107a94482bd54e830af86bc79b"
+          },
+          "overlay_sha256": null,
+          "packed_bit_counts": {
+            "4": 196
+          },
+          "precision_mask_sha256": null
+        },
+        "original-bf16": {
+          "overlap": {
+            "scalar_study": "massive-strong",
+            "samples": 16,
+            "same_output_bytes": 16,
+            "same_strict_score": 16,
+            "scalar_exact": 4,
+            "batched_exact": 4,
+            "byte_mismatches": []
+          },
+          "fresh": {
+            "samples": 192,
+            "exact": 26,
+            "intent_correct": 109,
+            "schema_valid": 181,
+            "eos": 192,
+            "with_slots": 137,
+            "exact_with_slots": 1,
+            "input_tokens": 95829,
+            "output_tokens": 3099,
+            "strict_accuracy": 0.13541666666666666,
+            "slot_metrics": {
+              "correct_slots": 4,
+              "predicted_slots": 12,
+              "gold_slots": 186,
+              "slot_micro_f1": 0.04040404040404041,
+              "missed_all_when_slots_expected": 131
+            }
+          },
+          "weight_bytes": 3441149952,
+          "checkpoint": "Qwen3-1.7B",
+          "checkpoint_files_sha256": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "overlay_sha256": null,
+          "packed_bit_counts": {},
+          "precision_mask_sha256": null
+        },
+        "adapted-mixed": {
+          "overlap": {
+            "scalar_study": "massive-strong",
+            "samples": 16,
+            "same_output_bytes": 15,
+            "same_strict_score": 16,
+            "scalar_exact": 12,
+            "batched_exact": 12,
+            "byte_mismatches": [
+              {
+                "id": "9874",
+                "scalar_exact": false,
+                "batch_exact": false
+              }
+            ]
+          },
+          "fresh": {
+            "samples": 192,
+            "exact": 110,
+            "intent_correct": 155,
+            "schema_valid": 192,
+            "eos": 192,
+            "with_slots": 137,
+            "exact_with_slots": 73,
+            "input_tokens": 95829,
+            "output_tokens": 3872,
+            "strict_accuracy": 0.5729166666666666,
+            "slot_metrics": {
+              "correct_slots": 130,
+              "predicted_slots": 188,
+              "gold_slots": 186,
+              "slot_micro_f1": 0.6951871657754011,
+              "missed_all_when_slots_expected": 11
+            }
+          },
+          "weight_bytes": 1547421696,
+          "checkpoint": "massive-bf16-lora6144",
+          "checkpoint_files_sha256": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "model.safetensors": "3633c76746c83681a35a01e9629fcc835816a9107a94482bd54e830af86bc79b"
+          },
+          "overlay_sha256": null,
+          "packed_bit_counts": {
+            "4": 84,
+            "8": 112
+          },
+          "precision_mask_sha256": null
+        },
+        "adapted-w4-control": {
+          "overlap": {
+            "scalar_study": "massive-strong",
+            "samples": 16,
+            "same_output_bytes": 16,
+            "same_strict_score": 16,
+            "scalar_exact": 9,
+            "batched_exact": 9,
+            "byte_mismatches": []
+          },
+          "fresh": {
+            "samples": 192,
+            "exact": 74,
+            "intent_correct": 147,
+            "schema_valid": 192,
+            "eos": 192,
+            "with_slots": 137,
+            "exact_with_slots": 40,
+            "input_tokens": 95829,
+            "output_tokens": 3371,
+            "strict_accuracy": 0.3854166666666667,
+            "slot_metrics": {
+              "correct_slots": 82,
+              "predicted_slots": 140,
+              "gold_slots": 186,
+              "slot_micro_f1": 0.5030674846625767,
+              "missed_all_when_slots_expected": 39
+            }
+          },
+          "weight_bytes": 1371260928,
+          "checkpoint": "massive-bf16-lora6144",
+          "checkpoint_files_sha256": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "model.safetensors": "3633c76746c83681a35a01e9629fcc835816a9107a94482bd54e830af86bc79b"
+          },
+          "overlay_sha256": "7ad57a121434165d634d393fed91fe5fea76de9229bb716e08729faf7901d95f",
+          "packed_bit_counts": {
+            "4": 196
+          },
+          "precision_mask_sha256": null
+        },
+        "adapted-w4-qat": {
+          "overlap": {
+            "scalar_study": "massive-strong",
+            "samples": 16,
+            "same_output_bytes": 16,
+            "same_strict_score": 16,
+            "scalar_exact": 9,
+            "batched_exact": 9,
+            "byte_mismatches": []
+          },
+          "fresh": {
+            "samples": 192,
+            "exact": 74,
+            "intent_correct": 147,
+            "schema_valid": 192,
+            "eos": 192,
+            "with_slots": 137,
+            "exact_with_slots": 41,
+            "input_tokens": 95829,
+            "output_tokens": 3279,
+            "strict_accuracy": 0.3854166666666667,
+            "slot_metrics": {
+              "correct_slots": 79,
+              "predicted_slots": 132,
+              "gold_slots": 186,
+              "slot_micro_f1": 0.4968553459119497,
+              "missed_all_when_slots_expected": 41
+            }
+          },
+          "weight_bytes": 1371260928,
+          "checkpoint": "massive-bf16-lora6144",
+          "checkpoint_files_sha256": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "model.safetensors": "3633c76746c83681a35a01e9629fcc835816a9107a94482bd54e830af86bc79b"
+          },
+          "overlay_sha256": "7a99d2478e459acbe82cf988a019800c82cb1d04c2ecc015baca1f15f8ccecac",
+          "packed_bit_counts": {
+            "4": 196
+          },
+          "precision_mask_sha256": null
+        },
+        "adapted-w4-emb4": {
+          "overlap": {
+            "scalar_study": "massive-strong",
+            "samples": 16,
+            "same_output_bytes": 16,
+            "same_strict_score": 16,
+            "scalar_exact": 11,
+            "batched_exact": 11,
+            "byte_mismatches": []
+          },
+          "fresh": {
+            "samples": 192,
+            "exact": 96,
+            "intent_correct": 148,
+            "schema_valid": 183,
+            "eos": 192,
+            "with_slots": 137,
+            "exact_with_slots": 62,
+            "input_tokens": 95829,
+            "output_tokens": 3733,
+            "strict_accuracy": 0.5,
+            "slot_metrics": {
+              "correct_slots": 110,
+              "predicted_slots": 166,
+              "gold_slots": 186,
+              "slot_micro_f1": 0.625,
+              "missed_all_when_slots_expected": 22
+            }
+          },
+          "weight_bytes": 914237440,
+          "checkpoint": "massive-bf16-lora6144",
+          "checkpoint_files_sha256": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "model.safetensors": "3633c76746c83681a35a01e9629fcc835816a9107a94482bd54e830af86bc79b"
+          },
+          "overlay_sha256": null,
+          "packed_bit_counts": {
+            "4": 196
+          },
+          "precision_mask_sha256": null
+        },
+        "adapted-selected": {
+          "overlap": {
+            "scalar_study": "massive-strong",
+            "samples": 16,
+            "same_output_bytes": 15,
+            "same_strict_score": 16,
+            "scalar_exact": 13,
+            "batched_exact": 13,
+            "byte_mismatches": [
+              {
+                "id": "9874",
+                "scalar_exact": false,
+                "batch_exact": false
+              }
+            ]
+          },
+          "fresh": {
+            "samples": 192,
+            "exact": 106,
+            "intent_correct": 152,
+            "schema_valid": 190,
+            "eos": 192,
+            "with_slots": 137,
+            "exact_with_slots": 69,
+            "input_tokens": 95829,
+            "output_tokens": 3695,
+            "strict_accuracy": 0.5520833333333334,
+            "slot_metrics": {
+              "correct_slots": 119,
+              "predicted_slots": 168,
+              "gold_slots": 186,
+              "slot_micro_f1": 0.672316384180791,
+              "missed_all_when_slots_expected": 16
+            }
+          },
+          "weight_bytes": 1421592576,
+          "checkpoint": "massive-bf16-lora6144",
+          "checkpoint_files_sha256": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "model.safetensors": "3633c76746c83681a35a01e9629fcc835816a9107a94482bd54e830af86bc79b"
+          },
+          "overlay_sha256": null,
+          "packed_bit_counts": {
+            "4": 164,
+            "8": 32
+          },
+          "precision_mask_sha256": "e82abbeb65b3de58362127c3945544a05207994ef1e65e546cb0ab27eb5a8652"
+        }
+      },
+      "comparisons": [
+        {
+          "reference": "adapted-bf16",
+          "candidate": "adapted-w8",
+          "paired_samples": 192,
+          "reference_exact": 108,
+          "candidate_exact": 112,
+          "regained": 5,
+          "lost": 1,
+          "accuracy_change_pp": 2.083333333333333,
+          "accuracy_change_95pct_pp": [
+            0.0,
+            4.6875
+          ]
+        },
+        {
+          "reference": "adapted-bf16",
+          "candidate": "adapted-w6",
+          "paired_samples": 192,
+          "reference_exact": 108,
+          "candidate_exact": 108,
+          "regained": 3,
+          "lost": 3,
+          "accuracy_change_pp": 0.0,
+          "accuracy_change_95pct_pp": [
+            -2.604166666666667,
+            2.604166666666667
+          ]
+        },
+        {
+          "reference": "adapted-bf16",
+          "candidate": "adapted-w4",
+          "paired_samples": 192,
+          "reference_exact": 108,
+          "candidate_exact": 99,
+          "regained": 11,
+          "lost": 20,
+          "accuracy_change_pp": -4.6875,
+          "accuracy_change_95pct_pp": [
+            -10.416666666666668,
+            1.0416666666666665
+          ]
+        },
+        {
+          "reference": "adapted-bf16",
+          "candidate": "adapted-mixed",
+          "paired_samples": 192,
+          "reference_exact": 108,
+          "candidate_exact": 110,
+          "regained": 10,
+          "lost": 8,
+          "accuracy_change_pp": 1.0416666666666665,
+          "accuracy_change_95pct_pp": [
+            -3.125,
+            5.208333333333334
+          ]
+        },
+        {
+          "reference": "adapted-bf16",
+          "candidate": "adapted-w4-control",
+          "paired_samples": 192,
+          "reference_exact": 108,
+          "candidate_exact": 74,
+          "regained": 14,
+          "lost": 48,
+          "accuracy_change_pp": -17.708333333333336,
+          "accuracy_change_95pct_pp": [
+            -25.520833333333332,
+            -10.416666666666668
+          ]
+        },
+        {
+          "reference": "adapted-bf16",
+          "candidate": "adapted-w4-qat",
+          "paired_samples": 192,
+          "reference_exact": 108,
+          "candidate_exact": 74,
+          "regained": 15,
+          "lost": 49,
+          "accuracy_change_pp": -17.708333333333336,
+          "accuracy_change_95pct_pp": [
+            -25.520833333333332,
+            -9.895833333333332
+          ]
+        },
+        {
+          "reference": "adapted-bf16",
+          "candidate": "adapted-w4-emb4",
+          "paired_samples": 192,
+          "reference_exact": 108,
+          "candidate_exact": 96,
+          "regained": 10,
+          "lost": 22,
+          "accuracy_change_pp": -6.25,
+          "accuracy_change_95pct_pp": [
+            -11.979166666666668,
+            -0.5208333333333333
+          ]
+        },
+        {
+          "reference": "adapted-bf16",
+          "candidate": "adapted-selected",
+          "paired_samples": 192,
+          "reference_exact": 108,
+          "candidate_exact": 106,
+          "regained": 9,
+          "lost": 11,
+          "accuracy_change_pp": -1.0416666666666665,
+          "accuracy_change_95pct_pp": [
+            -5.729166666666666,
+            3.125
+          ]
+        },
+        {
+          "reference": "original-bf16",
+          "candidate": "adapted-bf16",
+          "paired_samples": 192,
+          "reference_exact": 26,
+          "candidate_exact": 108,
+          "regained": 86,
+          "lost": 4,
+          "accuracy_change_pp": 42.70833333333333,
+          "accuracy_change_95pct_pp": [
+            35.41666666666667,
+            50.0
+          ]
+        },
+        {
+          "reference": "original-bf16",
+          "candidate": "adapted-w4",
+          "paired_samples": 192,
+          "reference_exact": 26,
+          "candidate_exact": 99,
+          "regained": 75,
+          "lost": 2,
+          "accuracy_change_pp": 38.02083333333333,
+          "accuracy_change_95pct_pp": [
+            30.729166666666668,
+            44.79166666666667
+          ]
+        },
+        {
+          "reference": "adapted-w4",
+          "candidate": "adapted-w4-qat",
+          "paired_samples": 192,
+          "reference_exact": 99,
+          "candidate_exact": 74,
+          "regained": 16,
+          "lost": 41,
+          "accuracy_change_pp": -13.020833333333334,
+          "accuracy_change_95pct_pp": [
+            -20.833333333333336,
+            -5.208333333333334
+          ]
+        },
+        {
+          "reference": "adapted-w4-control",
+          "candidate": "adapted-w4-qat",
+          "paired_samples": 192,
+          "reference_exact": 74,
+          "candidate_exact": 74,
+          "regained": 2,
+          "lost": 2,
+          "accuracy_change_pp": 0.0,
+          "accuracy_change_95pct_pp": [
+            -2.083333333333333,
+            2.083333333333333
+          ]
+        },
+        {
+          "reference": "adapted-w4",
+          "candidate": "adapted-w4-control",
+          "paired_samples": 192,
+          "reference_exact": 99,
+          "candidate_exact": 74,
+          "regained": 15,
+          "lost": 40,
+          "accuracy_change_pp": -13.020833333333334,
+          "accuracy_change_95pct_pp": [
+            -20.3125,
+            -5.729166666666666
+          ]
+        }
+      ]
+    },
+    "snips-adapted": {
+      "seed": "local-m4/snips-work-dev/v1",
+      "overlap_offset": 32,
+      "overlap_ids": [
+        "snips/train/BookRestaurant/1597",
+        "snips/train/GetWeather/553",
+        "snips/train/PlayMusic/20",
+        "snips/train/BookRestaurant/1147",
+        "snips/train/GetWeather/1398",
+        "snips/train/PlayMusic/491",
+        "snips/train/SearchCreativeWork/1566",
+        "snips/train/GetWeather/1083",
+        "snips/train/BookRestaurant/1290",
+        "snips/train/PlayMusic/803",
+        "snips/train/GetWeather/916",
+        "snips/train/GetWeather/978",
+        "snips/train/AddToPlaylist/1418",
+        "snips/train/BookRestaurant/200",
+        "snips/train/PlayMusic/1060",
+        "snips/train/AddToPlaylist/242"
+      ],
+      "fresh_offset": 48,
+      "fresh_ids": [
+        "snips/train/PlayMusic/530",
+        "snips/train/SearchScreeningEvent/1292",
+        "snips/train/AddToPlaylist/1720",
+        "snips/train/SearchCreativeWork/90",
+        "snips/train/PlayMusic/964",
+        "snips/train/SearchScreeningEvent/1266",
+        "snips/train/SearchCreativeWork/985",
+        "snips/train/SearchScreeningEvent/1180",
+        "snips/train/SearchScreeningEvent/662",
+        "snips/train/AddToPlaylist/1928",
+        "snips/train/AddToPlaylist/1496",
+        "snips/train/PlayMusic/833",
+        "snips/train/BookRestaurant/31",
+        "snips/train/SearchCreativeWork/1510",
+        "snips/train/SearchScreeningEvent/266",
+        "snips/train/BookRestaurant/737",
+        "snips/train/RateBook/1463",
+        "snips/train/RateBook/1924",
+        "snips/train/PlayMusic/43",
+        "snips/train/PlayMusic/1195",
+        "snips/train/PlayMusic/1535",
+        "snips/train/SearchCreativeWork/296",
+        "snips/train/BookRestaurant/1845",
+        "snips/train/RateBook/857",
+        "snips/train/PlayMusic/1834",
+        "snips/train/AddToPlaylist/1454",
+        "snips/train/SearchCreativeWork/741",
+        "snips/train/GetWeather/1667",
+        "snips/train/SearchCreativeWork/1070",
+        "snips/train/RateBook/396",
+        "snips/train/SearchScreeningEvent/1450",
+        "snips/train/SearchScreeningEvent/242",
+        "snips/train/RateBook/628",
+        "snips/train/PlayMusic/856",
+        "snips/train/BookRestaurant/1031",
+        "snips/train/SearchScreeningEvent/907",
+        "snips/train/AddToPlaylist/314",
+        "snips/train/SearchScreeningEvent/1105",
+        "snips/train/AddToPlaylist/632",
+        "snips/train/PlayMusic/677",
+        "snips/train/SearchScreeningEvent/849",
+        "snips/train/BookRestaurant/1432",
+        "snips/train/SearchCreativeWork/1165",
+        "snips/train/AddToPlaylist/1243",
+        "snips/train/SearchScreeningEvent/1530",
+        "snips/train/PlayMusic/1289",
+        "snips/train/RateBook/996",
+        "snips/train/RateBook/1370",
+        "snips/train/RateBook/680",
+        "snips/train/AddToPlaylist/1726",
+        "snips/train/GetWeather/436",
+        "snips/train/GetWeather/1654",
+        "snips/train/SearchScreeningEvent/314",
+        "snips/train/RateBook/1597",
+        "snips/train/SearchCreativeWork/1874",
+        "snips/train/SearchCreativeWork/675",
+        "snips/train/RateBook/1240",
+        "snips/train/AddToPlaylist/1913",
+        "snips/train/AddToPlaylist/840",
+        "snips/train/SearchScreeningEvent/1828",
+        "snips/train/RateBook/320",
+        "snips/train/SearchCreativeWork/763",
+        "snips/train/AddToPlaylist/1097",
+        "snips/train/PlayMusic/1884",
+        "snips/train/RateBook/317",
+        "snips/train/SearchScreeningEvent/1941",
+        "snips/train/PlayMusic/1636",
+        "snips/train/SearchCreativeWork/46",
+        "snips/train/PlayMusic/327",
+        "snips/train/RateBook/1745",
+        "snips/train/RateBook/972",
+        "snips/train/PlayMusic/1618",
+        "snips/train/SearchScreeningEvent/1209",
+        "snips/train/BookRestaurant/1175",
+        "snips/train/PlayMusic/1682",
+        "snips/train/BookRestaurant/522",
+        "snips/train/AddToPlaylist/1574",
+        "snips/train/BookRestaurant/291",
+        "snips/train/GetWeather/1233",
+        "snips/train/PlayMusic/1307",
+        "snips/train/RateBook/597",
+        "snips/train/AddToPlaylist/1403",
+        "snips/train/BookRestaurant/1293",
+        "snips/train/SearchScreeningEvent/211",
+        "snips/train/AddToPlaylist/803",
+        "snips/train/SearchScreeningEvent/390",
+        "snips/train/PlayMusic/1395",
+        "snips/train/PlayMusic/1297",
+        "snips/train/SearchScreeningEvent/1546",
+        "snips/train/SearchScreeningEvent/1127",
+        "snips/train/SearchScreeningEvent/342",
+        "snips/train/SearchScreeningEvent/808",
+        "snips/train/SearchCreativeWork/711",
+        "snips/train/AddToPlaylist/1420",
+        "snips/train/GetWeather/1828",
+        "snips/train/SearchScreeningEvent/772",
+        "snips/train/SearchCreativeWork/19",
+        "snips/train/AddToPlaylist/1491",
+        "snips/train/SearchCreativeWork/761",
+        "snips/train/AddToPlaylist/1739",
+        "snips/train/RateBook/678",
+        "snips/train/SearchCreativeWork/48",
+        "snips/train/SearchScreeningEvent/698",
+        "snips/train/RateBook/447",
+        "snips/train/PlayMusic/592",
+        "snips/train/GetWeather/1429",
+        "snips/train/PlayMusic/326",
+        "snips/train/PlayMusic/1371",
+        "snips/train/AddToPlaylist/1861",
+        "snips/train/GetWeather/805",
+        "snips/train/BookRestaurant/14",
+        "snips/train/SearchCreativeWork/315",
+        "snips/train/GetWeather/687",
+        "snips/train/SearchCreativeWork/1160",
+        "snips/train/AddToPlaylist/336",
+        "snips/train/RateBook/169",
+        "snips/train/GetWeather/850",
+        "snips/train/SearchCreativeWork/1632",
+        "snips/train/PlayMusic/1720",
+        "snips/train/AddToPlaylist/1527",
+        "snips/train/BookRestaurant/258",
+        "snips/train/PlayMusic/1069",
+        "snips/train/SearchScreeningEvent/1839",
+        "snips/train/SearchScreeningEvent/663",
+        "snips/train/PlayMusic/84",
+        "snips/train/BookRestaurant/118",
+        "snips/train/PlayMusic/1428",
+        "snips/train/GetWeather/666",
+        "snips/train/PlayMusic/1066",
+        "snips/train/RateBook/1371",
+        "snips/train/RateBook/960",
+        "snips/train/BookRestaurant/1763",
+        "snips/train/SearchCreativeWork/545",
+        "snips/train/BookRestaurant/466",
+        "snips/train/SearchCreativeWork/559",
+        "snips/train/SearchScreeningEvent/525",
+        "snips/train/GetWeather/218",
+        "snips/train/GetWeather/1171",
+        "snips/train/SearchScreeningEvent/340",
+        "snips/train/BookRestaurant/505",
+        "snips/train/GetWeather/909",
+        "snips/train/AddToPlaylist/929",
+        "snips/train/GetWeather/707",
+        "snips/train/GetWeather/410",
+        "snips/train/GetWeather/1301",
+        "snips/train/SearchScreeningEvent/350",
+        "snips/train/AddToPlaylist/544",
+        "snips/train/SearchScreeningEvent/429",
+        "snips/train/GetWeather/1936",
+        "snips/train/SearchCreativeWork/1337",
+        "snips/train/AddToPlaylist/345",
+        "snips/train/SearchCreativeWork/1088",
+        "snips/train/AddToPlaylist/1252",
+        "snips/train/BookRestaurant/179",
+        "snips/train/GetWeather/1403",
+        "snips/train/SearchScreeningEvent/982",
+        "snips/train/PlayMusic/972",
+        "snips/train/SearchCreativeWork/1198",
+        "snips/train/PlayMusic/412",
+        "snips/train/GetWeather/280",
+        "snips/train/AddToPlaylist/442",
+        "snips/train/SearchCreativeWork/371",
+        "snips/train/RateBook/1803",
+        "snips/train/AddToPlaylist/1328",
+        "snips/train/AddToPlaylist/49",
+        "snips/train/SearchCreativeWork/1078",
+        "snips/train/RateBook/8",
+        "snips/train/BookRestaurant/882",
+        "snips/train/PlayMusic/1076",
+        "snips/train/BookRestaurant/380",
+        "snips/train/PlayMusic/485",
+        "snips/train/SearchCreativeWork/1302",
+        "snips/train/BookRestaurant/402",
+        "snips/train/GetWeather/1703",
+        "snips/train/RateBook/727",
+        "snips/train/BookRestaurant/484",
+        "snips/train/BookRestaurant/699",
+        "snips/train/RateBook/1448",
+        "snips/train/SearchCreativeWork/867",
+        "snips/train/SearchCreativeWork/1910",
+        "snips/train/GetWeather/1092",
+        "snips/train/SearchScreeningEvent/621",
+        "snips/train/BookRestaurant/865",
+        "snips/train/GetWeather/1353",
+        "snips/train/RateBook/1193",
+        "snips/train/RateBook/427",
+        "snips/train/PlayMusic/1585",
+        "snips/train/PlayMusic/1188",
+        "snips/train/RateBook/602",
+        "snips/train/PlayMusic/789",
+        "snips/train/AddToPlaylist/320",
+        "snips/train/SearchScreeningEvent/212"
+      ],
+      "complete": true,
+      "arms": {
+        "original-bf16": {
+          "overlap": {
+            "scalar_study": "snips",
+            "samples": 16,
+            "same_output_bytes": 15,
+            "same_strict_score": 16,
+            "scalar_exact": 0,
+            "batched_exact": 0,
+            "byte_mismatches": [
+              {
+                "id": "snips/train/BookRestaurant/200",
+                "scalar_exact": false,
+                "batch_exact": false
+              }
+            ]
+          },
+          "fresh": {
+            "samples": 192,
+            "exact": 0,
+            "intent_correct": 176,
+            "schema_valid": 149,
+            "eos": 190,
+            "with_slots": 192,
+            "exact_with_slots": 0,
+            "input_tokens": 46263,
+            "output_tokens": 4535,
+            "strict_accuracy": 0.0,
+            "slot_metrics": {
+              "correct_slots": 11,
+              "predicted_slots": 26,
+              "gold_slots": 498,
+              "slot_micro_f1": 0.04198473282442748,
+              "missed_all_when_slots_expected": 181
+            }
+          },
+          "weight_bytes": 3441149952,
+          "checkpoint": "Qwen3-1.7B",
+          "checkpoint_files_sha256": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+            "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+          },
+          "overlay_sha256": null,
+          "packed_bit_counts": {},
+          "precision_mask_sha256": null
+        },
+        "adapted-bf16": {
+          "overlap": {
+            "scalar_study": "snips-adapted",
+            "samples": 16,
+            "same_output_bytes": 16,
+            "same_strict_score": 16,
+            "scalar_exact": 4,
+            "batched_exact": 4,
+            "byte_mismatches": []
+          },
+          "fresh": {
+            "samples": 192,
+            "exact": 96,
+            "intent_correct": 186,
+            "schema_valid": 191,
+            "eos": 192,
+            "with_slots": 192,
+            "exact_with_slots": 96,
+            "input_tokens": 46263,
+            "output_tokens": 7072,
+            "strict_accuracy": 0.5,
+            "slot_metrics": {
+              "correct_slots": 380,
+              "predicted_slots": 477,
+              "gold_slots": 498,
+              "slot_micro_f1": 0.7794871794871795,
+              "missed_all_when_slots_expected": 1
+            }
+          },
+          "weight_bytes": 3441149952,
+          "checkpoint": "snips-bf16-lora1536",
+          "checkpoint_files_sha256": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "model.safetensors": "9a51e27ef16307bbd7dabc0a7d0aab9006c6793eaade3e4a7c80c09bfddf0613"
+          },
+          "overlay_sha256": null,
+          "packed_bit_counts": {},
+          "precision_mask_sha256": null
+        },
+        "adapted-w8": {
+          "overlap": {
+            "scalar_study": "snips-adapted",
+            "samples": 16,
+            "same_output_bytes": 16,
+            "same_strict_score": 16,
+            "scalar_exact": 4,
+            "batched_exact": 4,
+            "byte_mismatches": []
+          },
+          "fresh": {
+            "samples": 192,
+            "exact": 94,
+            "intent_correct": 186,
+            "schema_valid": 191,
+            "eos": 192,
+            "with_slots": 192,
+            "exact_with_slots": 94,
+            "input_tokens": 46263,
+            "output_tokens": 7098,
+            "strict_accuracy": 0.4895833333333333,
+            "slot_metrics": {
+              "correct_slots": 378,
+              "predicted_slots": 479,
+              "gold_slots": 498,
+              "slot_micro_f1": 0.7737973387922211,
+              "missed_all_when_slots_expected": 1
+            }
+          },
+          "weight_bytes": 2075904000,
+          "checkpoint": "snips-bf16-lora1536",
+          "checkpoint_files_sha256": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "model.safetensors": "9a51e27ef16307bbd7dabc0a7d0aab9006c6793eaade3e4a7c80c09bfddf0613"
+          },
+          "overlay_sha256": null,
+          "packed_bit_counts": {
+            "8": 196
+          },
+          "precision_mask_sha256": null
+        },
+        "adapted-w4": {
+          "overlap": {
+            "scalar_study": "snips-adapted",
+            "samples": 16,
+            "same_output_bytes": 15,
+            "same_strict_score": 16,
+            "scalar_exact": 1,
+            "batched_exact": 1,
+            "byte_mismatches": [
+              {
+                "id": "snips/train/BookRestaurant/200",
+                "scalar_exact": false,
+                "batch_exact": false
+              }
+            ]
+          },
+          "fresh": {
+            "samples": 192,
+            "exact": 51,
+            "intent_correct": 186,
+            "schema_valid": 192,
+            "eos": 192,
+            "with_slots": 192,
+            "exact_with_slots": 51,
+            "input_tokens": 46263,
+            "output_tokens": 6806,
+            "strict_accuracy": 0.265625,
+            "slot_metrics": {
+              "correct_slots": 303,
+              "predicted_slots": 451,
+              "gold_slots": 498,
+              "slot_micro_f1": 0.6385669125395153,
+              "missed_all_when_slots_expected": 0
+            }
+          },
+          "weight_bytes": 1371260928,
+          "checkpoint": "snips-bf16-lora1536",
+          "checkpoint_files_sha256": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "model.safetensors": "9a51e27ef16307bbd7dabc0a7d0aab9006c6793eaade3e4a7c80c09bfddf0613"
+          },
+          "overlay_sha256": null,
+          "packed_bit_counts": {
+            "4": 196
+          },
+          "precision_mask_sha256": null
+        },
+        "adapted-w4-emb4": {
+          "overlap": {
+            "scalar_study": "snips-adapted",
+            "samples": 16,
+            "same_output_bytes": 15,
+            "same_strict_score": 16,
+            "scalar_exact": 1,
+            "batched_exact": 1,
+            "byte_mismatches": [
+              {
+                "id": "snips/train/PlayMusic/1060",
+                "scalar_exact": false,
+                "batch_exact": false
+              }
+            ]
+          },
+          "fresh": {
+            "samples": 192,
+            "exact": 48,
+            "intent_correct": 185,
+            "schema_valid": 190,
+            "eos": 192,
+            "with_slots": 192,
+            "exact_with_slots": 48,
+            "input_tokens": 46263,
+            "output_tokens": 6974,
+            "strict_accuracy": 0.25,
+            "slot_metrics": {
+              "correct_slots": 304,
+              "predicted_slots": 454,
+              "gold_slots": 498,
+              "slot_micro_f1": 0.6386554621848739,
+              "missed_all_when_slots_expected": 2
+            }
+          },
+          "weight_bytes": 914237440,
+          "checkpoint": "snips-bf16-lora1536",
+          "checkpoint_files_sha256": {
+            "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+            "model.safetensors": "9a51e27ef16307bbd7dabc0a7d0aab9006c6793eaade3e4a7c80c09bfddf0613"
+          },
+          "overlay_sha256": null,
+          "packed_bit_counts": {
+            "4": 196
+          },
+          "precision_mask_sha256": null
+        }
+      },
+      "comparisons": [
+        {
+          "reference": "adapted-bf16",
+          "candidate": "adapted-w8",
+          "paired_samples": 192,
+          "reference_exact": 96,
+          "candidate_exact": 94,
+          "regained": 4,
+          "lost": 6,
+          "accuracy_change_pp": -1.0416666666666665,
+          "accuracy_change_95pct_pp": [
+            -4.166666666666666,
+            2.083333333333333
+          ]
+        },
+        {
+          "reference": "adapted-bf16",
+          "candidate": "adapted-w4",
+          "paired_samples": 192,
+          "reference_exact": 96,
+          "candidate_exact": 51,
+          "regained": 7,
+          "lost": 52,
+          "accuracy_change_pp": -23.4375,
+          "accuracy_change_95pct_pp": [
+            -30.208333333333332,
+            -16.145833333333336
+          ]
+        },
+        {
+          "reference": "adapted-bf16",
+          "candidate": "adapted-w4-emb4",
+          "paired_samples": 192,
+          "reference_exact": 96,
+          "candidate_exact": 48,
+          "regained": 7,
+          "lost": 55,
+          "accuracy_change_pp": -25.0,
+          "accuracy_change_95pct_pp": [
+            -32.29166666666667,
+            -17.708333333333336
+          ]
+        },
+        {
+          "reference": "original-bf16",
+          "candidate": "adapted-bf16",
+          "paired_samples": 192,
+          "reference_exact": 0,
+          "candidate_exact": 96,
+          "regained": 96,
+          "lost": 0,
+          "accuracy_change_pp": 50.0,
+          "accuracy_change_95pct_pp": [
+            42.70833333333333,
+            56.770833333333336
+          ]
+        },
+        {
+          "reference": "original-bf16",
+          "candidate": "adapted-w4",
+          "paired_samples": 192,
+          "reference_exact": 0,
+          "candidate_exact": 51,
+          "regained": 51,
+          "lost": 0,
+          "accuracy_change_pp": 26.5625,
+          "accuracy_change_95pct_pp": [
+            20.3125,
+            32.8125
+          ]
+        }
+      ]
+    }
+  }
+}

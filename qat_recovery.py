@@ -19,6 +19,7 @@ from mlx_lm.models.base import create_attention_mask
 from mlx_lm.utils import load_model
 from transformers import AutoTokenizer
 
+from checkpoint_provenance import checkpoint_files, file_digest, tokenizer_files
 from mlx_backend import quantize_projections
 from workload import messages_for, stable_order, target_answer
 
@@ -161,6 +162,10 @@ def main():
     log_path = args.output_dir / "training.json"
     if any(p.exists() for p in [log_path, *outputs]):
         parser.error("Training outputs already exist. Choose a new output directory.")
+    source_hashes = checkpoint_files(args.checkpoint)
+    tokenizer_hashes = tokenizer_files(args.checkpoint)
+    training_sha256 = file_digest(args.train)
+    ontology_sha256 = file_digest(args.ontology)
     mx.set_default_device(mx.gpu)
     model, config = load_model(args.checkpoint, lazy=True)
     if config.get("model_type") != "qwen3" or not model.args.tie_word_embeddings:
@@ -189,7 +194,9 @@ def main():
     consumed = [ledger[i % len(ledger)] for i in range(args.steps)]
     report = {
         "method": "Single final MLP down projection; incoming activations shared from all-INT4 backbone",
-        "checkpoint_directory": args.checkpoint.name, "training_file_sha256": hashlib.sha256(args.train.read_bytes()).hexdigest(),
+        "checkpoint_directory": args.checkpoint.name, "source_checkpoint_files_sha256": source_hashes,
+        "source_tokenizer_files_sha256": tokenizer_hashes, "training_file_sha256": training_sha256,
+        "ontology_sha256": ontology_sha256,
         "initial_qat_vs_packed_projection_max_abs_error": initial_projection_error,
         "seed": args.seed, "lr": args.lr, "clip_grad_norm": args.clip, "optimizer": "AdamW, no weight decay",
         "student_nonpadding_task_tokens_per_arm": sum(r["prompt_tokens"] + r["answer_tokens"] for r in consumed),

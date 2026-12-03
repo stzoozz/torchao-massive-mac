@@ -1,0 +1,37 @@
+{
+  "measurement": "batched quality screen",
+  "backend": "mlx",
+  "mode": "bf16",
+  "inference_path": "last-position-head-v1",
+  "samples": 208,
+  "batch_size": 8,
+  "offset": 32,
+  "seed": "local-m4/snips-work-dev/v1",
+  "max_new_tokens": 192,
+  "panel_sha256": "e12bf9acfcfd894a85e7cf31cd82bf947d7a1f1f9ff860e2087d06ed4224a95a",
+  "data_sha256": "1216baf07a6e8eca019545946e2e3a3bd90dfeef178179989978fcc1b726997c",
+  "ontology_sha256": "28ed772bf5c2a19b8dfc91cd92bafc5e1f0cb7d91fe0ec185fb7b8e7be1856c1",
+  "tokenizer_files_sha256": {
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+  },
+  "checkpoint": "snips-bf16-lora1536",
+  "checkpoint_files_sha256": {
+    "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+    "model.safetensors": "9a51e27ef16307bbd7dabc0a7d0aab9006c6793eaade3e4a7c80c09bfddf0613"
+  },
+  "overlay_sha256": null,
+  "weight_bytes": 3441149952,
+  "packed_bit_counts": {},
+  "with_slots": 208,
+  "exact_with_slots": 100,
+  "eos": 208,
+  "wall_seconds": 143.31153875001473,
+  "requests_per_second": 1.4513834811502826,
+  "exact": 100,
+  "intent_correct": 201,
+  "schema_valid": 207,
+  "input_tokens": 50121,
+  "output_tokens": 7669
+}

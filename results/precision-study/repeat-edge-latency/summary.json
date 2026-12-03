@@ -1,0 +1,233 @@
+{
+  "plan": {
+    "dataset": "MASSIVE en-US Work-dev",
+    "seed": "local-m4/work-dev/v1",
+    "offset": 496,
+    "ordered_panel_ids": [
+      "5667",
+      "11631",
+      "638",
+      "1943",
+      "2470",
+      "4579",
+      "16971",
+      "9065",
+      "5232",
+      "13938",
+      "13202",
+      "3665",
+      "3463",
+      "3588",
+      "11933",
+      "9228",
+      "12317",
+      "5699",
+      "707",
+      "11876",
+      "2757",
+      "6513",
+      "9889",
+      "2863"
+    ],
+    "panel_sha256": "eb719d39bd9f87163ebaf7afa02113f83718837f1d3f17f7519353840b7bb714",
+    "ordered_warmup_ids": [
+      "13804",
+      "6452",
+      "5105"
+    ],
+    "checkpoint": "massive-bf16-lora6144",
+    "inference_path": "last-position-head-v1",
+    "order": [
+      [
+        "bf16",
+        "w8",
+        "w6"
+      ],
+      [
+        "w8",
+        "w6",
+        "bf16"
+      ],
+      [
+        "w6",
+        "bf16",
+        "w8"
+      ]
+    ],
+    "batch_size": 1,
+    "max_new_tokens": 192
+  },
+  "shared_provenance": {
+    "backend": "mlx",
+    "inference_path": "last-position-head-v1",
+    "checkpoint": "massive-bf16-lora6144",
+    "checkpoint_files_sha256": {
+      "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+      "model.safetensors": "3633c76746c83681a35a01e9629fcc835816a9107a94482bd54e830af86bc79b"
+    },
+    "overlay": null,
+    "overlay_sha256": null,
+    "seed": "local-m4/work-dev/v1",
+    "split": "validation",
+    "offset": 496,
+    "samples": 24,
+    "warmup": 3,
+    "max_new_tokens": 192,
+    "tokenizer_files_sha256": {
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+    },
+    "data_sha256": "2cf40768fd52af664915b90bf0995503a9be9aa1603a7e5a7635f663b68e2e5f",
+    "ontology_sha256": "2f07100252a1f4b5f91cf7e3aa163af5e8680af4d849e24751300462afba6b75"
+  },
+  "runtime": {
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "transformers": "5.25.1",
+      "tokenizers": "0.23.3"
+    },
+    "platform": "macOS-15.7.4-arm64-arm-64bit",
+    "source_sha256": {
+      "adapted_benchmark.py": "a7a5fe79839fca19a015f7e2be34d1c81a058b64a26069b2449994746498c7e9",
+      "mlx_backend.py": "e1515c9e9ed04bf73da76cbc955592eba10c9c58d3dd121d2b7ec8116cecf5d5",
+      "request_timing.py": "0c658efb9866696ee405ea4ff554f50a5a509f5003a109bd43fabc30b14aab72",
+      "workload.py": "1b68f428f29e65d2144e37857cbbfd9388135ef44a5f94735bc4e6f0c1a26bf0"
+    }
+  },
+  "modes": {
+    "bf16": {
+      "weight_bytes": 3441149952,
+      "round_p95_ms": [
+        1930.4766249842942,
+        1775.5241250270046,
+        1779.1943330084905
+      ],
+      "median_round_p95_ms": 1779.1943330084905,
+      "p95_range_ms": 154.95249995728955,
+      "median_per_request_max_minus_min_ms": 55.519645946333185,
+      "same_output_three_rounds": 24,
+      "same_correctness_three_rounds": 24,
+      "round_exact": [
+        11,
+        11,
+        11
+      ],
+      "round_generated_tokens": [
+        457,
+        457,
+        457
+      ],
+      "round_power_source": [
+        [
+          "Now drawing from 'Battery Power'",
+          "Now drawing from 'Battery Power'"
+        ],
+        [
+          "Now drawing from 'Battery Power'",
+          "Now drawing from 'Battery Power'"
+        ],
+        [
+          "Now drawing from 'Battery Power'",
+          "Now drawing from 'Battery Power'"
+        ]
+      ],
+      "median_block_p95_speedup_vs_bf16": 1.0,
+      "round_speedup_vs_bf16": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rounds_faster_than_bf16": 0
+    },
+    "w8": {
+      "weight_bytes": 2075904000,
+      "round_p95_ms": [
+        1461.2144580460154,
+        1455.8027079910971,
+        1431.3936249818653
+      ],
+      "median_round_p95_ms": 1455.8027079910971,
+      "p95_range_ms": 29.820833064150065,
+      "median_per_request_max_minus_min_ms": 57.44999952730723,
+      "same_output_three_rounds": 24,
+      "same_correctness_three_rounds": 24,
+      "round_exact": [
+        11,
+        11,
+        11
+      ],
+      "round_generated_tokens": [
+        457,
+        457,
+        457
+      ],
+      "round_power_source": [
+        [
+          "Now drawing from 'Battery Power'",
+          "Now drawing from 'Battery Power'"
+        ],
+        [
+          "Now drawing from 'Battery Power'",
+          "Now drawing from 'Battery Power'"
+        ],
+        [
+          "Now drawing from 'Battery Power'",
+          "Now drawing from 'Battery Power'"
+        ]
+      ],
+      "median_block_p95_speedup_vs_bf16": 1.22213973311236,
+      "round_speedup_vs_bf16": [
+        1.3211453078323574,
+        1.2196186442578474,
+        1.2429804785745302
+      ],
+      "rounds_faster_than_bf16": 3
+    },
+    "w6": {
+      "weight_bytes": 1723582464,
+      "round_p95_ms": [
+        1348.5197920235805,
+        1380.8122919872403,
+        1435.774624987971
+      ],
+      "median_round_p95_ms": 1380.8122919872403,
+      "p95_range_ms": 87.25483296439052,
+      "median_per_request_max_minus_min_ms": 54.93410400231369,
+      "same_output_three_rounds": 24,
+      "same_correctness_three_rounds": 24,
+      "round_exact": [
+        11,
+        11,
+        11
+      ],
+      "round_generated_tokens": [
+        460,
+        460,
+        460
+      ],
+      "round_power_source": [
+        [
+          "Now drawing from 'Battery Power'",
+          "Now drawing from 'Battery Power'"
+        ],
+        [
+          "Now drawing from 'Battery Power'",
+          "Now drawing from 'Battery Power'"
+        ],
+        [
+          "Now drawing from 'Battery Power'",
+          "Now drawing from 'Battery Power'"
+        ]
+      ],
+      "median_block_p95_speedup_vs_bf16": 1.2885128147634795,
+      "round_speedup_vs_bf16": [
+        1.4315523112103774,
+        1.2858548083112022,
+        1.2391877541528473
+      ],
+      "rounds_faster_than_bf16": 3
+    }
+  }
+}

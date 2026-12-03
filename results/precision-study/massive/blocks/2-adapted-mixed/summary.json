@@ -1,0 +1,56 @@
+{
+  "backend": "mlx",
+  "inference_path": "last-position-head-v1",
+  "mode": "w4-mlp-w8-attn",
+  "split": "validation",
+  "seed": "local-m4/work-dev/v1",
+  "offset": 208,
+  "checkpoint": "massive-bf16-lora768",
+  "checkpoint_files_sha256": {
+    "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+    "model.safetensors": "08e18460e8ea8e8e945cb78e6802a7bd7ea1afc4ad8d8c26fc5482a895b40d0e"
+  },
+  "tokenizer_files_sha256": {
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+  },
+  "data_sha256": "2cf40768fd52af664915b90bf0995503a9be9aa1603a7e5a7635f663b68e2e5f",
+  "ontology_sha256": "2f07100252a1f4b5f91cf7e3aa163af5e8680af4d849e24751300462afba6b75",
+  "overlay": null,
+  "overlay_sha256": null,
+  "load_s": 0.2425404170062393,
+  "group_size": 128,
+  "packed_bit_counts": {
+    "4": 84,
+    "8": 112
+  },
+  "samples": 24,
+  "warmup": 3,
+  "max_new_tokens": 192,
+  "packages": {
+    "mlx": "0.32.5",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.25.1",
+    "tokenizers": "0.23.3"
+  },
+  "platform": "macOS-15.7.4-arm64-arm-64bit",
+  "power_source_start": "Now drawing from 'AC Power'",
+  "power_source_end": "Now drawing from 'AC Power'",
+  "weight_bytes": 1547421696,
+  "packed_linear_count": 196,
+  "peak_device_bytes": 2181122260,
+  "memory_method": "MLX Metal peak active memory after warmup",
+  "process_lifetime_peak_rss_bytes": 3663757312,
+  "panel_sha256": "b49b8e8892fc2b7cc14b63016fbd45d5221f9963771f3033097aded1936a8aa0",
+  "exact": 4,
+  "intent_correct": 12,
+  "schema_valid": 24,
+  "eos": 24,
+  "output_tokens": 356,
+  "with_slots": 20,
+  "exact_with_slots": 2,
+  "p50_ms": 1005.41029201122,
+  "p95_ms": 1252.66954198014,
+  "mean_ms": 1056.177258627334
+}

@@ -1,0 +1,60 @@
+{
+  "backend": "torch",
+  "mode": "w8-native",
+  "dataset": "MASSIVE en-US",
+  "split": "validation",
+  "seed": "local-m4/work-dev/v1",
+  "offset": 256,
+  "warmup_ids": [
+    "13804",
+    "6452",
+    "5105"
+  ],
+  "inference_path": "last-position-head-v1",
+  "mps_fallback": false,
+  "checkpoint": "massive-bf16-lora6144",
+  "checkpoint_files_sha256": {
+    "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+    "model.safetensors": "3633c76746c83681a35a01e9629fcc835816a9107a94482bd54e830af86bc79b"
+  },
+  "data_sha256": "2cf40768fd52af664915b90bf0995503a9be9aa1603a7e5a7635f663b68e2e5f",
+  "ontology_sha256": "2f07100252a1f4b5f91cf7e3aa163af5e8680af4d849e24751300462afba6b75",
+  "tokenizer_files_sha256": {
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+  },
+  "w8_native_probe_relative_error": {
+    "1": 0.0019277515821158886,
+    "16": 0.0016623497940599918
+  },
+  "weight_layout": "torchao symmetric per-channel INT8, ATen native weight-int8pack-mm",
+  "samples": 24,
+  "warmup": 3,
+  "max_new_tokens": 192,
+  "packages": {
+    "torch": "2.7.1",
+    "torchao": "0.11.0",
+    "transformers": "4.51.3",
+    "tokenizers": "0.21.1"
+  },
+  "platform": "macOS-15.7.4-arm64-arm-64bit",
+  "power_source_start": "Now drawing from 'Battery Power'",
+  "power_source_end": "Now drawing from 'Battery Power'",
+  "weight_bytes": 2033010688,
+  "packed_linear_count": 196,
+  "peak_device_bytes": null,
+  "memory_method": "MPS peak allocation unavailable in PyTorch 2.7.1",
+  "process_lifetime_peak_rss_bytes": 1015463936,
+  "panel_sha256": "cffde28b2e22138a3b64d62719d111edf3889a249f96942b4c90fde22e4ec7c5",
+  "exact": 16,
+  "intent_correct": 23,
+  "schema_valid": 24,
+  "eos": 24,
+  "output_tokens": 505,
+  "with_slots": 17,
+  "exact_with_slots": 10,
+  "p50_ms": 1839.6006250404753,
+  "p95_ms": 2583.913665963337,
+  "mean_ms": 1964.3875052061048
+}

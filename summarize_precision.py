@@ -13,7 +13,7 @@ import numpy as np
 from benchmark import MAX_TOKENS, Prompt, percentile, raw_jsonl, scored
 from compare_runs import load_run, slot_stats
 from run_precision_study import ASSETS, FUSED, ORIGINAL, OUT, ROOT, STUDIES
-from workload import stable_order
+from workload import PRECISION_INFERENCE_PATH, stable_order, target_answer
 
 
 @cache
@@ -59,7 +59,7 @@ def checkpoint_hashes(checkpoint, training, check_disk):
     return {"config.json": digest(checkpoint / "config.json"), **weights}
 
 
-def layout(config, mode):
+def layout(config, mode, high_precision=()):
     """Independently derive storage from Qwen3 geometry, two BF16 parameters per group."""
     h, d, layers = (config[k] for k in ("hidden_size", "head_dim", "num_hidden_layers"))
     if not config["tie_word_embeddings"] or config.get("attention_bias"):
@@ -73,7 +73,12 @@ def layout(config, mode):
         return 2*parameters if bits == 16 else parameters*bits//8 + (parameters//128)*4
 
     embedding_bits = 16
-    if mode.startswith("w4-emb"):
+    if mode == "w4-selected-w8":
+        allowed = {f"model.layers.{i}.{g}" for i in range(layers) for g in ("mlp","self_attn")}
+        if len(set(high_precision)) != 8 or not set(high_precision).issubset(allowed):
+            raise ValueError("Need eight unique decoder groups for the W4/W8 selected layout")
+        attn_bits = mlp_bits = 4
+    elif mode.startswith("w4-emb"):
         embedding_bits = int(mode.removeprefix("w4-emb"))
         attn_bits = mlp_bits = 4
     elif mode == "w4-mlp-w8-attn":
@@ -88,10 +93,52 @@ def layout(config, mode):
                                 layers*(storage(attn,attn_bits) + storage(mlp,mlp_bits)),
                 "packed_bit_counts": bit_counts, "packed_linear_count": sum(bit_counts.values()),
                 "group_size": 128 if bit_counts else None}
+    if mode == "w4-selected-w8":
+        a = sum(g.endswith(".self_attn") for g in high_precision)
+        m = len(high_precision)-a
+        n8 = 4*a + 3*m
+        expected["weight_bytes"] += a*(storage(attn,8)-storage(attn,4)) + m*(storage(mlp,8)-storage(mlp,4))
+        expected["packed_bit_counts"] = {"4":7*layers-n8, "8":n8}
     if embedding_bits != 16:
         expected.update(embedding_bits=embedding_bits, embedding_group_size=128, shared_embedding_output_head=True,
                         embedding_weight_bytes=storage(vocab,embedding_bits))
     return expected
+
+
+def expected_layout(checkpoint, mode, checkpoint_hashes):
+    cfg = read(checkpoint/"config.json")
+    if mode != "w4-selected-w8":
+        return layout(cfg,mode)
+    mask_path = OUT/"strong-mixed-mask.json"
+    mask = read(mask_path)
+    data = ASSETS/"massive"/"work"
+    train_path = data/"train.jsonl"
+    bf_record = ROOT/"results"/f"{checkpoint.name}-training.json"
+    recovery = OUT/"strong-w4-training.json"
+    adapted, recovered = read(bf_record), read(recovery)
+    param_hashes = {k:v for k,v in checkpoint_hashes.items() if k.endswith(".safetensors")}
+    if param_hashes != adapted["model_sha256"] or param_hashes != recovered["source_adapted_weight_sha256"]:
+        raise ValueError("Mask calibration exclusion ledgers belong to a different model")
+    excluded = {r["id"] for r in adapted["training_records"]} | {r["id"] for r in recovered["training_records_in_order"]}
+    train = {r["id"]:r for r in raw_jsonl(train_path)}
+    ids = stable_order(train.keys()-excluded,"mlx-massive-strong-group-calibration/v1")[:16]
+    tokenize = Prompt(ORIGINAL,read(data/"ontology.json")).tokenizer
+    positions = sum(len(tokenize.encode(target_answer(train[i]),add_special_tokens=False).ids)+1 for i in ids)
+    ranks = mask["rankings"]
+    names = [r["group"] for r in ranks]
+    allowed = {f"model.layers.{i}.{g}" for i in range(cfg["num_hidden_layers"]) for g in ("self_attn","mlp")}
+    if len(ranks) != 56 or set(names) != allowed or ranks != sorted(ranks,key=lambda r:(-r["relative_squared_error"],r["group"])):
+        raise ValueError("Invalid mixed precision group ranking")
+    for row in ranks:
+        diff, energy, ratio = (row[k] for k in ("squared_error","reference_energy","relative_squared_error"))
+        if not (math.isfinite(diff) and math.isfinite(energy) and diff >= 0 and energy > 0 and ratio == diff/energy):
+            raise ValueError("Invalid local-error measurement in precision mask")
+    check_fields(mask,{"schema":"mlx-w4-sublayer-relative-error-v1","checkpoint":checkpoint.name,
+                       "checkpoint_files_sha256":checkpoint_hashes,"training_ids":ids,
+                       "training_file_sha256":digest(train_path), "distinct_excluded_ids":len(excluded),
+                       "excluded_training_ledgers_sha256":{p.name:digest(p) for p in (bf_record,recovery)},
+                       "answer_prediction_positions":positions, "keep_groups":names[:8]},mask_path)
+    return {**layout(cfg,mode,names[:8]), "precision_mask_sha256":digest(mask_path)}
 
 
 def verified_block(folder, expected, gold, prompt_lengths, expected_ids):
@@ -117,11 +164,11 @@ def aggregate(blocks):
     rows = [r for _, block in blocks for r in block]
     reports = [s for s, _ in blocks]
     result = counts(rows)
-    fixed = ("checkpoint", "checkpoint_files_sha256", "overlay", "overlay_sha256", "mode", "weight_bytes",
+    fixed = ("inference_path", "checkpoint", "checkpoint_files_sha256", "overlay", "overlay_sha256", "mode", "weight_bytes",
              "packed_bit_counts", "packages", "platform", "group_size", "tokenizer_files_sha256",
              "data_sha256", "ontology_sha256")
     reference = {k: reports[0][k] for k in fixed}
-    for key in ("embedding_bits", "embedding_weight_bytes", "embedding_group_size", "shared_embedding_output_head"):
+    for key in ("precision_mask_sha256", "embedding_bits", "embedding_weight_bytes", "embedding_group_size", "shared_embedding_output_head"):
         if key in reports[0]:
             reference[key] = reports[0][key]
     for report in reports[1:]:
@@ -147,6 +194,7 @@ def compare(reference_name, candidate_name, reference_blocks, candidate_blocks):
     diff = np.array([int(y["exact"]) - int(x["exact"]) for x, y in zip(left, right)])
     times_ref = np.array([r["latency_ms"] for r in left])
     times_cand = np.array([r["latency_ms"] for r in right])
+    both_exact = np.array([x["exact"] and y["exact"] for x, y in zip(left, right)])
     # Resample the same request indices for both arms, retaining each timing block's size.
     rng = np.random.default_rng(17)
     idx = np.concatenate([i * block_size + rng.integers(block_size, size=(4000, block_size))
@@ -170,6 +218,10 @@ def compare(reference_name, candidate_name, reference_blocks, candidate_blocks):
         "accuracy_change_pp": float(100 * diff.mean()),
         "accuracy_change_95pct_pp": np.quantile(differences, [.025,.975], method="inverted_cdf").tolist(),
         "p95_speedup": float(np.sort(times_ref)[k] / np.sort(times_cand)[k]),
+        "both_exact_requests": int(both_exact.sum()),
+        "both_exact_median_paired_speedup": (
+            float(np.median(times_ref[both_exact] / times_cand[both_exact])) if both_exact.any() else None
+        ),
         "p95_speedup_95pct": np.quantile(speed_ratios, [.025,.975], method="inverted_cdf").tolist(),
         "weight_saving_pct": 100 * (1-candidate_blocks[0][0]["weight_bytes"]/reference_blocks[0][0]["weight_bytes"]),
         "changed_examples": examples,
@@ -203,7 +255,8 @@ def summarize_study(study, partial):
     planned = order[start:start+blocks*size]
     lengths = {i:len(prompt.encode(gold[i]["text"])) for i in planned}
     common_fields = {
-        "backend":"mlx", "seed":seed, "split":"validation", "samples":size, "warmup":3,
+        "backend":"mlx", "inference_path":PRECISION_INFERENCE_PATH, "seed":seed,
+        "split":"validation", "samples":size, "warmup":3,
         "max_new_tokens":MAX_TOKENS, "data_sha256":digest(data/"validation.jsonl"),
         "ontology_sha256":digest(data/"ontology.json"),
         "tokenizer_files_sha256":{n:digest(ORIGINAL/n) for n in ("tokenizer.json","tokenizer_config.json","generation_config.json")},
@@ -228,7 +281,7 @@ def summarize_study(study, partial):
                 if fitted & gold.keys() or len(fitted) != len(training["training_records"]):
                     raise ValueError(f"Repeated or held-out training ID in {checkpoint.name}")
             start_at = start + block*size
-            want = {**common_fields, **layout(read(checkpoint/"config.json"),mode), "mode":mode,
+            want = {**common_fields, **expected_layout(checkpoint,mode,weights), "mode":mode,
                     "checkpoint":checkpoint.name, "checkpoint_files_sha256":weights, "offset":start_at,
                     "overlay":overlay.name if overlay else None, "overlay_sha256":digest(overlay) if overlay else None}
             if overlay:
@@ -298,7 +351,7 @@ def external_baselines(studies, runs):
                 if not target:
                     continue
                 source_meta, target_meta = source[0][0], target[0][0]
-                fields = ("platform", "packages", "data_sha256", "tokenizer_files_sha256", "ontology_sha256")
+                fields = ("inference_path", "platform", "packages", "data_sha256", "tokenizer_files_sha256", "ontology_sha256")
                 check_fields(target_meta, {k:source_meta[k] for k in fields}, f"{other} → {name}")
                 paired = compare(f"{other}/original-bf16", f"{name}/{candidate}", source, target)
                 paired["timing_note"] = "Recorded in separate experiment passes on the same request identities."
@@ -348,7 +401,7 @@ def main():
         studies[name], runs[name] = summarize_study(name,args.partial)
     external_baselines(studies,runs)
     result = {
-        "interim":args.partial,
+        "interim":args.partial, "inference_path":PRECISION_INFERENCE_PATH,
         "timing":"Nearest-rank P95 across all included raw-text-to-decoded-output requests, after three excluded warmups per block.",
         "intervals":"Pointwise 95% percentile bootstrap intervals from 4,000 paired request resamples stratified by block, seeded at 17. They quantify request-sampling uncertainty; delay drift, machine variation and selection over multiple candidates are outside these intervals.",
         "pareto_definition":"On a shared request panel, maximize strict exact accuracy and minimize model tensor bytes and P95. Another arm dominates if it is at least as good on all three and strictly better on one. Pareto membership describes observed point estimates.",

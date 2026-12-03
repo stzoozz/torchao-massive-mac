@@ -1,0 +1,11 @@
+{
+  "n": 32,
+  "identical_token_sequences": 32,
+  "same_strict_score": 32,
+  "same_eos": 32,
+  "baseline_exact": 17,
+  "cached_exact": 17,
+  "differences": [],
+  "cached_prefix_tokens": 482,
+  "cached_requests_per_second": 2.627979460308625
+}
