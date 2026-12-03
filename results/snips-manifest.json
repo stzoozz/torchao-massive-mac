@@ -1,0 +1,185 @@
+{
+  "dataset": "Snips NLU benchmark, June 2017 custom intent engines, English",
+  "source": "https://github.com/snipsco/nlu-benchmark/tree/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines",
+  "source_revision": "b86ac7f1577868c42158d0dec77db50956046696",
+  "license": "CC0-1.0",
+  "license_url": "https://github.com/snipsco/nlu-benchmark/blob/b86ac7f1577868c42158d0dec77db50956046696/LICENSE",
+  "citation": "Coucke, Alice, et al. (2018). Snips Voice Platform: an embedded Spoken Language Understanding system for private-by-design voice interfaces. https://arxiv.org/abs/1805.10190",
+  "protocol": "Local joint intent and all-slot exact match on all seven intents with the MASSIVE scoring code. Source benchmark metrics used separate per-intent systems.",
+  "serialization": "Concatenate upstream text segments verbatim; annotated entity and segment text become slot name and copied value. Restore UTF-8/CESU-8 Unicode scalars.",
+  "partitioning": "Remove ambiguous normalized inputs globally. Deduplicate normalized utterances, preserving validation then training source order. Assign 100 records per intent from original training to Work development by SHA256 order (snips/work-dev/v1). Reserve all cleaned official validation for Judge. The upstream does not provide a test split here.",
+  "ambiguous_normalized_inputs_removed": 0,
+  "inputs": {
+    "train_AddToPlaylist_full.json": {
+      "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/AddToPlaylist/train_AddToPlaylist_full.json",
+      "rows": 1942,
+      "git_blob": "ef7187d56c0f043ff5fe729613e2f376c9af3abd",
+      "sha256": "fee1b4645352e70ed8a40f1f87c3b53fc3bf75f8ebc82252a22b82c107e75b01"
+    },
+    "validate_AddToPlaylist.json": {
+      "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/AddToPlaylist/validate_AddToPlaylist.json",
+      "rows": 100,
+      "git_blob": "2b92bb09182bbb253ff8282afa69ac62d1167b90",
+      "sha256": "14cc9ee49ae477b1452632a6e835498cf4c32da397b16967c82abb3e50403e83"
+    },
+    "train_BookRestaurant_full.json": {
+      "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/BookRestaurant/train_BookRestaurant_full.json",
+      "rows": 1973,
+      "git_blob": "c911b9ce8acf0ea9ecae067476d2644e2f389887",
+      "sha256": "7677e82cd6e9a8191f0a4502568c786278c984900b4796d3628e46f1abf73ef4"
+    },
+    "validate_BookRestaurant.json": {
+      "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/BookRestaurant/validate_BookRestaurant.json",
+      "rows": 100,
+      "git_blob": "74c37e372facdff494e0dcb900cef2c9721dde2c",
+      "sha256": "4f7258ccc768b777b2eb8916532db9aa50dbd058ddf1ffb0dc59218963e7442a"
+    },
+    "train_GetWeather_full.json": {
+      "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/GetWeather/train_GetWeather_full.json",
+      "rows": 2000,
+      "git_blob": "2ffc13b91c5676a34db11978cc0d1ff5d5813aac",
+      "sha256": "86f414b2ad8a993134d85d16e25e5d337beae47cef993c0af2a5f440405c60f6"
+    },
+    "validate_GetWeather.json": {
+      "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/GetWeather/validate_GetWeather.json",
+      "rows": 100,
+      "git_blob": "0dceb1a008d7e52c0b51cd4e5d5b23136624b5ca",
+      "sha256": "60c095e193655d6ca92be220fed3926ca25e18cd70c85664145efe25d80993af"
+    },
+    "train_PlayMusic_full.json": {
+      "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/PlayMusic/train_PlayMusic_full.json",
+      "rows": 2000,
+      "git_blob": "5edfe98915eec8b920c120e6396e93c81ff39556",
+      "sha256": "901ddbe9781d1fdb8196e789c543f80df3d29ca6e237da64947905adcc0312e4"
+    },
+    "validate_PlayMusic.json": {
+      "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/PlayMusic/validate_PlayMusic.json",
+      "rows": 100,
+      "git_blob": "d041130c5a4080a45449a357430f01241c3fb593",
+      "sha256": "922212775e26259d5bffeaf79b6048d070ca017d229df00b2cc9800f71c75d20"
+    },
+    "train_RateBook_full.json": {
+      "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/RateBook/train_RateBook_full.json",
+      "rows": 1956,
+      "git_blob": "8d8357fa18c1691398f7946e4c029fb6423e6dd4",
+      "sha256": "bb43e4b74134300d5766f6b420d0357a63402987a225f6dc92c806c9c040ce04"
+    },
+    "validate_RateBook.json": {
+      "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/RateBook/validate_RateBook.json",
+      "rows": 100,
+      "git_blob": "1bf3c57098d1388387982cab156dfcd281745129",
+      "sha256": "c1f8b4114da0bb5e8afd78a8062766e18b2eabb0e717539598db01b09d04619b"
+    },
+    "train_SearchCreativeWork_full.json": {
+      "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/SearchCreativeWork/train_SearchCreativeWork_full.json",
+      "rows": 1954,
+      "git_blob": "48564af826e0471c8baf921db3046f2f53c9c927",
+      "sha256": "87b3432de48c71c205aa5238b41d9e3f2d70bdfcd0bea2427544fb9e4bd5e5bb"
+    },
+    "validate_SearchCreativeWork.json": {
+      "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/SearchCreativeWork/validate_SearchCreativeWork.json",
+      "rows": 100,
+      "git_blob": "d9fb087d5be5590db61ae733fa261b541f01f3e6",
+      "sha256": "8a5e830eddb185d3e4a9d27ded140a145d04766bdce0e58834676ede32d13e77"
+    },
+    "train_SearchScreeningEvent_full.json": {
+      "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/SearchScreeningEvent/train_SearchScreeningEvent_full.json",
+      "rows": 1959,
+      "git_blob": "4cdf0679de1ff75d6cc5d9a88a964a0972413d1a",
+      "sha256": "5447e9440c02e2fb08c3ae16b9f58a4d1332b4bc77fd34691402b02aa4399765"
+    },
+    "validate_SearchScreeningEvent.json": {
+      "url": "https://raw.githubusercontent.com/snipsco/nlu-benchmark/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/SearchScreeningEvent/validate_SearchScreeningEvent.json",
+      "rows": 100,
+      "git_blob": "76d0d098b2c33282993bbd8b299d04e88df4cc92",
+      "sha256": "81e1445713e03c7c3e615353c5f3fee05f369fe9834100b9b9735900a96b9498"
+    }
+  },
+  "outputs": {
+    "work/train.jsonl": {
+      "rows": 12867,
+      "unique_normalized_inputs": 12867,
+      "distinct_intents": 7,
+      "distinct_slot_names": 39,
+      "rows_without_slots": 0,
+      "rows_with_repeated_slot_names": 60,
+      "min_rows_among_present_intents": 1743,
+      "max_rows_among_present_intents": 1890,
+      "sha256": "19430cae8e7505fa928d2a91dc4da61524af2e7ca3b8dc28dbd51c2b646fbbeb"
+    },
+    "work/validation.jsonl": {
+      "rows": 700,
+      "unique_normalized_inputs": 700,
+      "distinct_intents": 7,
+      "distinct_slot_names": 39,
+      "rows_without_slots": 0,
+      "rows_with_repeated_slot_names": 1,
+      "min_rows_among_present_intents": 100,
+      "max_rows_among_present_intents": 100,
+      "sha256": "1216baf07a6e8eca019545946e2e3a3bd90dfeef178179989978fcc1b726997c"
+    },
+    "judge/test.jsonl": {
+      "rows": 695,
+      "unique_normalized_inputs": 695,
+      "distinct_intents": 7,
+      "distinct_slot_names": 39,
+      "rows_without_slots": 0,
+      "rows_with_repeated_slot_names": 0,
+      "min_rows_among_present_intents": 98,
+      "max_rows_among_present_intents": 100,
+      "sha256": "a647ffe7ce5f79640547cfac9f817545d514d5748d21fd960459c241fd6d0281"
+    }
+  },
+  "ontology": {
+    "intents": [
+      "AddToPlaylist",
+      "BookRestaurant",
+      "GetWeather",
+      "PlayMusic",
+      "RateBook",
+      "SearchCreativeWork",
+      "SearchScreeningEvent"
+    ],
+    "slot_names": [
+      "album",
+      "artist",
+      "best_rating",
+      "city",
+      "condition_description",
+      "condition_temperature",
+      "country",
+      "cuisine",
+      "current_location",
+      "entity_name",
+      "facility",
+      "genre",
+      "geographic_poi",
+      "location_name",
+      "movie_name",
+      "movie_type",
+      "music_item",
+      "object_location_type",
+      "object_name",
+      "object_part_of_series_type",
+      "object_select",
+      "object_type",
+      "party_size_description",
+      "party_size_number",
+      "playlist",
+      "playlist_owner",
+      "poi",
+      "rating_unit",
+      "rating_value",
+      "restaurant_name",
+      "restaurant_type",
+      "served_dish",
+      "service",
+      "sort",
+      "spatial_relation",
+      "state",
+      "timeRange",
+      "track",
+      "year"
+    ]
+  }
+}

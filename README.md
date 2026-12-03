@@ -4,6 +4,8 @@ This local experiment measures how 4-bit weights change the size, accuracy and r
 
 Read the [Chinese experiment report](REPORT.zh-CN.md) or the [measured results](RESULTS.md). Each measured directory in [results](results) contains the measurements for individual requests, the model footprint, the exact software versions and the evaluated sample-panel hash.
 
+The [follow-up precision study](PRECISION-STUDY.zh-CN.md) starts from BF16 task adaptation, compares 8-, 6-, 4-bit and mixed deployments, and adds the seven-intent SNIPS task.
+
 ## Environment and data
 
 The measurements use an Apple M4 with 32 GB of unified memory, macOS 15.7.4, and Python 3.12.2. Run the two environments separately so each backend uses its tested dependency versions.
