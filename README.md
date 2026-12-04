@@ -1,90 +1,82 @@
 # Mixed-precision Qwen3 on an Apple M4
 
-This local experiment measures how 4-bit weights change the size, accuracy and request latency of Qwen3-1.7B on short English instructions. It compares native torchao on the PyTorch Metal backend (MPS) with Apple MLX, then evaluates mixed precision and small supervised recovery runs. The implementation and runs were carried out locally with Codex using public Amazon MASSIVE data.
+How much memory and request latency can quantization save while preserving a small language model’s ability to follow an instruction? These experiments measure Qwen3-1.7B on English intent classification and slot extraction. A request counts as correct when the generated JSON matches both the intent and every slot.
 
-Read the [Chinese experiment report](REPORT.zh-CN.md) or the [measured results](RESULTS.md). Each measured directory in [results](results) contains the measurements for individual requests, the model footprint, the exact software versions and the evaluated sample-panel hash.
+The [pilot](docs/REPORT.zh-CN.md) compares BF16, INT4 post-training quantization (PTQ), and INT4 quantization-aware training (QAT) on MASSIVE using MLX and PyTorch/torchao. The [follow-up study](docs/PRECISION-STUDY.zh-CN.md) fine-tunes a BF16 baseline first, then compares 8-, 6-, 4-bit and mixed-precision deployments. It also evaluates the seven-intent SNIPS dataset. See the [pilot tables](docs/RESULTS.md) and [follow-up findings](results/precision-study/findings.md) for measured accuracy, model bytes and latency.
 
-The [follow-up precision study](PRECISION-STUDY.zh-CN.md) starts from BF16 task adaptation, compares 8-, 6-, 4-bit and mixed deployments, and adds the seven-intent SNIPS task.
+## Repository layout
 
-| Follow-up entry point | Purpose |
+| Location | Contents |
 |---|---|
-| [adapt_bf16.py](adapt_bf16.py) | Train answer-only LoRA adapters on Work training examples, fuse them, and verify the exported dense checkpoint. |
-| [recover_adapted_w4.py](recover_adapted_w4.py) | Run matched additional training with and without quantized forward passes from the same adapted model. |
-| [run_precision_study.py](run_precision_study.py) | Run actual batch-one latency, memory and quality measurements per precision and device. |
-| [summarize_precision.py](summarize_precision.py) | Rescore raw outputs and report paired comparisons and accuracy/size/latency trade-offs. |
-| [extended_precision.py](extended_precision.py) | Measure accuracy on a larger fresh sample and check batch versus scalar agreement on overlapping requests. |
+| [src/quantstudy/data](src/quantstudy/data) | Pinned checkpoint download, MASSIVE and SNIPS preparation. |
+| [backends](src/quantstudy/backends), [quantization](src/quantstudy/quantization), [training](src/quantstudy/training) | MLX and torchao inference, precision calibration and export, BF16 adaptation and QAT recovery. |
+| [evaluation](src/quantstudy/evaluation), [studies](src/quantstudy/studies) | Single-run measurements, paired experiment definitions and multi-run orchestration. |
+| [analysis](src/quantstudy/analysis), [validation](src/quantstudy/validation) | Paired comparisons, reports, plots, and checks against saved outputs and local artifacts. |
+| [tests](tests), [requirements](requirements) | Regression tests and backend-specific dependencies. |
+| [docs](docs), [results](results) | Experiment guides and reports, per-request generations, timing records, training manifests, and figures. |
+| `assets/`, `rerun/` | Local checkpoints, prepared data, and fresh run outputs. Both directories are ignored by Git. |
 
-The follow-up [measured results](results/precision-study/findings.md) include the same 192 fresh quality requests per dataset for every candidate. The [packed W8 export receipt](results/precision-study/massive-strong-w8-export.json) records its model and tokenizer bytes and three scalar generations verified after loading directly from disk. The [native PyTorch measurements](results/precision-study/torch-strong24) use a separate 24-request MPS panel. [Recovery replay](recover_adapted_w4.py) compares the packed weight, scale and bias tensors in both arms against an independent training run.
+To add a precision recipe, implement the packing and inference behavior in the relevant backend, then register the candidate alongside its BF16 reference in [the study definitions](src/quantstudy/studies/design.py). The study runner invokes the same [single-request evaluation protocol](src/quantstudy/evaluation/protocol.py) for each candidate.
 
 ## Environment and data
 
-The measurements use an Apple M4 with 32 GB of unified memory, macOS 15.7.4, and Python 3.12.2. Run the two environments separately so each backend uses its tested dependency versions.
+Run the commands from the repository root. The recorded measurements used an Apple M4 with 32 GB unified memory, macOS 15.7.4 and Python 3.12.2. MLX and PyTorch use different Transformers versions. Install the environment for each backend you plan to run.
+
+**MLX** (also used for data preparation and the regression suite)
 
 ```sh
 uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python -r requirements-mlx.txt
+uv pip install --python .venv/bin/python -r requirements/mlx.txt
+uv pip install --python .venv/bin/python --no-deps -e .
+```
+
+**PyTorch with torchao on MPS**
+
+```sh
 uv venv --python 3.12 .venv-torch
-uv pip install --python .venv-torch/bin/python -r requirements-torch.txt
-.venv/bin/python fetch_checkpoint.py
-.venv/bin/python prepare_massive.py --output-dir assets/massive --report-json assets/data-manifest.json
+uv pip install --python .venv-torch/bin/python -r requirements/torch.txt
+uv pip install --python .venv-torch/bin/python --no-deps -e .
+```
+
+**Prepare the model and MASSIVE**. The fetcher verifies the tokenizer, model shards and metadata against the pinned revision. Data preparation writes disjoint Work and Judge partitions. The experiments use Work training and development examples. MASSIVE en-US is licensed under CC BY 4.0. [Qwen3-1.7B checkpoint](https://huggingface.co/Qwen/Qwen3-1.7B/tree/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e) · [MASSIVE source](https://huggingface.co/datasets/AmazonScience/massive/tree/ed58ac423a2f4121720918bf5301577edce4ffd3/en-US) · [Data license](https://creativecommons.org/licenses/by/4.0/)
+
+```sh
+.venv/bin/python -m quantstudy.data.fetch_checkpoint
+.venv/bin/python -m quantstudy.data.massive --output-dir assets/massive --report-json assets/data-manifest.json
 cmp assets/data-manifest.json results/data_manifest.json
 ```
 
-The download script verifies the two original weight shards, tokenizer and metadata for [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B/tree/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e). MASSIVE 1.1 en-US is sourced from [Amazon Science](https://huggingface.co/datasets/AmazonScience/massive/tree/ed58ac423a2f4121720918bf5301577edce4ffd3/en-US) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Preparation converts annotated spans, excludes duplicate or conflicting examples, and splits validation by a deterministic ID hash. We use only the training and visible development partitions in these experiments. The independent Judge partitions generated by the preparation script are reserved.
+## Run a paired benchmark
 
-## BF16 and post-training quantization
-
-Run the commands below from the repository root. Choose a fresh output directory for each experiment. The example uses `rerun/` to keep a reproduction separate from the recorded measurements. Set `--mode bf16`, `int4`, or `int4-mlp` for the original checkpoint, all decoder projections quantized, or only MLP projections quantized. Quantized weights are physically packed. Group size is 128 and activations stay in BF16. The shared input embedding and output head stay BF16.
+Use fresh output directories. These commands compare BF16 and INT4 on the same 64 MASSIVE development requests, using the same backend and batch size of one. The comparison reports the paired accuracy change, P95 speedup and reduction in model bytes.
 
 ```sh
-PYTORCH_ENABLE_MPS_FALLBACK=0 .venv-torch/bin/python benchmark.py --backend torch --mode bf16 --count 64 --out rerun/torch-bf16
-PYTORCH_ENABLE_MPS_FALLBACK=0 .venv-torch/bin/python benchmark.py --backend torch --mode int4 --count 64 --out rerun/torch-int4
-.venv/bin/python benchmark.py --backend mlx --mode bf16 --count 64 --out rerun/mlx-bf16
-.venv/bin/python benchmark.py --backend mlx --mode int4 --count 64 --out rerun/mlx-int4
-.venv/bin/python compare_runs.py rerun/torch-bf16 rerun/torch-int4
+.venv/bin/python -m quantstudy.evaluation.pilot --backend mlx --mode bf16 --count 64 --out rerun/mlx-bf16
+.venv/bin/python -m quantstudy.evaluation.pilot --backend mlx --mode int4 --count 64 --out rerun/mlx-int4
+.venv/bin/python -m quantstudy.analysis.compare rerun/mlx-bf16 rerun/mlx-int4
 ```
 
-Each call uses a fresh KV cache, the official non-thinking chat template, greedy decoding, batch one, and a 192-token limit. The ontology lists 60 intents and 55 slot names. Strict accuracy requires the exact intent and every slot in a correctly structured JSON object. A separate diagnostic reads the intent label even when the slots structure is invalid. Inference runs are sequential. Each model warms up on four other requests, then processes identical evaluation IDs in the same order. Each latency starts with raw text and includes prompt tokenization, model execution and output decoding. Model loading, packing and scoring are excluded. The reported size counts unique model tensor storage including quantization metadata. MLX also reports peak active Metal allocations after warm-up. PyTorch 2.7.1 exposes no equivalent resettable MPS peak counter. Process RSS is a separate OS metric and is recorded for diagnostics.
+The [pilot reproduction guide](docs/PILOT.md) covers torchao/MPS, QAT with a matched recovery control, and the confirmation panel. The [precision study reproduction steps](docs/PRECISION-STUDY.zh-CN.md#复现) cover BF16 LoRA adaptation, W4 recovery, mixed-precision calibration, and evaluation on MASSIVE and SNIPS.
 
-The [torchao 0.11 layout](https://github.com/pytorch/ao/blob/f34b473e56b2e406d5a0ce5a0cea8453aaf87cb3/torchao/dtypes/uintx/tensor_core_tiled_layout.py) dispatches to PyTorch's [packed MPS operators](https://github.com/pytorch/pytorch/blob/v2.7.1/aten/src/ATen/native/mps/operations/Quantized.mm). The loader checks for MPS registrations, BF16 model loading, count of packed projections and Metal placement of packed weights and quantization parameters. MLX uses its own groupwise affine quantized linear implementation. Comparing each backend to its own BF16 and direct PTQ controls preserves the numerical baseline. The A100 proposal uses a [different torchao 0.17 conversion](https://github.com/pytorch/ao/blob/02105d46c61dc80a8c9d39d5836e827ba3af8439/torchao/quantization/quantize_/workflows/int4/int4_tile_packed_to_4d_tensor.py#L112-L130) with a CUDA capability check. Its speed and numerical behavior require a separate CUDA run.
+## Verify the results
 
-## Supervised recovery and matched control
-
-Both arms start from the same original projection and frozen INT4 backbone. The trainable component is the last decoder block's MLP output projection. For the control, training uses the BF16 projection, followed by packing. For QAT, the forward pass computes the actual packed projection, and the backward pass uses a straight-through gradient. The PyTorch run uses torchao's weight fake quantizer for that gradient. Both use the same training rows, targets, answer-only cross-entropy, FP32 optimizer state and AdamW parameters. Identical frozen input activations are cached at answer-prediction positions. Packed-only overlays are reloaded into a fresh inference model. The optimizer and recovery-training buffers never contribute to deployment bytes. In the live experiment we used 48 distinct training examples twice, 96 updates per arm, and a learning rate of 0.0001.
+Run the regression suite in the MLX environment. To inspect recorded measurements directly, the paired comparison reads only the two archived result directories.
 
 ```sh
-PYTORCH_ENABLE_MPS_FALLBACK=0 .venv-torch/bin/python torch_qat.py --checkpoint assets/Qwen3-1.7B --train assets/massive/work/train.jsonl --ontology assets/massive/work/ontology.json --examples 48 --steps 96 --lr 0.0001 --output-dir rerun/torch-recovery
-.venv/bin/python qat_recovery.py --checkpoint assets/Qwen3-1.7B --train assets/massive/work/train.jsonl --ontology assets/massive/work/ontology.json --examples 48 --steps 96 --lr 0.0001 --output-dir rerun/mlx-recovery
-PYTORCH_ENABLE_MPS_FALLBACK=0 .venv-torch/bin/python benchmark.py --backend torch --mode int4 --overlay rerun/torch-recovery/qat.safetensors --count 64 --out rerun/torch-qat
-PYTORCH_ENABLE_MPS_FALLBACK=0 .venv-torch/bin/python benchmark.py --backend torch --mode int4 --overlay rerun/torch-recovery/control.safetensors --count 64 --out rerun/torch-control
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python -m quantstudy.analysis.compare results/mlx-bf16-dev64 results/mlx-int4-dev64
 ```
 
-Use `.venv/bin/python`, `--backend mlx` and the MLX overlays to score the corresponding MLX arms. Training JSON records list training IDs, token budgets, losses, gradient norms and overlay hashes. The local overlays live under `assets/{torch,mlx}-recovery48/`; the repository stores code and measurement records.
-
-## Layer sensitivity and latency diagnostics
-
-The torchao calibration ranks 56 attention/MLP groups using relative squared projection error. Dense and packed projections receive the same activations from the packed backbone. The selection uses only answer positions on 12 deterministic training utterances. The eight groups with the largest average relative squared error retain BF16. This heuristic targets average local distortion and its value must be tested on whole model outputs.
+With the prepared MASSIVE data and both pilot recovery overlays in `assets/`, run the full pilot audit. It recomputes scores and timing aggregates, checks request order, and verifies recovery artifact hashes.
 
 ```sh
-.venv-torch/bin/python torch_sensitivity.py --checkpoint assets/Qwen3-1.7B --train assets/massive/work/train.jsonl --ontology assets/massive/work/ontology.json --examples 12 --positions 8 --keep 8 --out rerun/sensitivity.json
-.venv-torch/bin/python benchmark.py --backend torch --mode int4-sensitive --mask rerun/sensitivity.json --count 64 --out rerun/torch-sensitive
-.venv/bin/python fixed_length.py --backend mlx --mode bf16 --count 12 --out rerun/mlx-bf16-fixed32.json
-.venv/bin/python fixed_length.py --backend mlx --mode int4 --count 12 --out rerun/mlx-int4-fixed32.json
+.venv/bin/python -m quantstudy.validation.pilot_results
 ```
 
-The fixed-length diagnostic uses identical inputs, an unreachable stop token and exactly 32 decoding steps. It times from token IDs to generated IDs. This helps distinguish inference speed at equal work from longer responses that a quantized model can generate on the actual task. Run `analyze_outputs.py` on a complete benchmark directory to inspect formatting failures and output lengths.
-
-## Confirmation and audit
-
-The [confirmation plan](results/confirmation-plan.json) fixes the next 96 visible development requests after the 64 used for exploration. The four arms rotate execution order across four blocks of 24 requests. Each model is loaded in a fresh process and warmed up before each block. The driver resumes completed blocks and retains interrupted raw observations locally. Create the training overlays under `assets/torch-recovery48` and `assets/mlx-recovery48` for this driver. To run a new timing block alongside the recorded results, call the benchmark CLI with `--offset 64 --count 96` and a fresh output path.
+To regenerate the figures from the saved summaries, install Matplotlib in the plotting environment.
 
 ```sh
-.venv/bin/python verify_tokenization.py
-.venv-torch/bin/python verify_tokenization.py
-.venv/bin/python confirm.py --backend mlx
-PYTORCH_ENABLE_MPS_FALLBACK=0 .venv-torch/bin/python confirm.py --backend torch
-.venv/bin/python summarize.py
-.venv/bin/python verify_results.py
+uv pip install --python .venv/bin/python matplotlib
+.venv/bin/python -m quantstudy.analysis.plot_pilot
+.venv/bin/python -m quantstudy.analysis.plot_precision --quality-summary results/precision-study/extra/summary.json
 ```
-
-The tokenizer check compares the inference template and training tokenizer, including EOS, on 48 training examples and the first 192 development examples. The result verifier checks exact scores from raw generations, paired IDs and order, gold labels, tensor artifact hashes, and timing aggregates. Development-set uncertainty intervals are descriptive. The timing workload and software stack measure this Apple device. No cloud GPU is used.
