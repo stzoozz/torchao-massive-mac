@@ -4,6 +4,22 @@ How much memory and request latency can quantization save while preserving a sma
 
 The [pilot](docs/REPORT.zh-CN.md) compares BF16, INT4 post-training quantization (PTQ), and INT4 quantization-aware training (QAT) on MASSIVE using MLX and PyTorch/torchao. The [follow-up study](docs/PRECISION-STUDY.zh-CN.md) fine-tunes a BF16 baseline first, then compares 8-, 6-, 4-bit and mixed-precision deployments. It also evaluates the seven-intent SNIPS dataset. See the [pilot tables](docs/RESULTS.md) and [follow-up findings](results/precision-study/findings.md) for measured accuracy, model bytes and latency.
 
+## What changed on the M4
+
+After BF16 LoRA tuning on 6,144 MASSIVE en-US training requests, Qwen3-1.7B answered 108 of 192 development requests correctly, up from 26 on the same panel. We then compressed the tuned model. Quality was measured on those 192 requests, and warm, end-to-end P95 latency on a separate panel of 48 requests at batch size one. Model size counts stored weight tensors and packing metadata. The measurements below use MLX.
+
+| Deployment | Correct / 192 | Model size (GB) | P95 (s) |
+|---|---:|---:|---:|
+| Tuned BF16 | 108 | 3.441 | 2.95 |
+| W6 PTQ | 108 | 1.724 | 2.00 |
+| W8 attention, W4 MLP | 110 | 1.547 | 2.22 |
+| W4 PTQ | 99 | 1.371 | 1.74 |
+| W4 with QAT on the last MLP output projection | 74 | 1.371 | 2.03 |
+
+W6 roughly halved model size. Its quality difference from tuned BF16 had a paired 95% interval of −2.6 to +2.6 percentage points. On 24 new requests, the median of three P95 measurements showed a 1.29× speedup. The narrower QAT experiment updated one projection and lost accuracy against direct W4. [Per-configuration findings and uncertainty](results/precision-study/findings.md) · [Repeated latency measurements](results/precision-study/repeat-edge-latency/summary.md)
+
+Shuting Zhao scoped this independent study and chose the compression methods and comparisons to investigate. Codex assisted with implementation, experiment execution, and reporting. The code and records use public model and dataset releases. [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) · [MASSIVE en-US](https://huggingface.co/datasets/AmazonScience/massive) · [Snips benchmark and source license](https://github.com/snipsco/nlu-benchmark/tree/b86ac7f1577868c42158d0dec77db50956046696)
+
 ## Repository layout
 
 | Location | Contents |
